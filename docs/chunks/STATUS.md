@@ -6,7 +6,7 @@ A row changes in the same change as the step's file.
 
 | Chunk | Lane | Step | Gate | Waiting on | Verifier rounds | Last commit |
 |---|---|---|---|---|---|---|
-| W0 - workflow foundation | full | 2 - Your turn | Your two files written by you, and the 44 guard tests passing | **You**: write `.claude/hooks/guard-rules.js` and `.claude/agents/chunk-verifier.md`, following `W0-workflow-foundation/your-turn.md`. | 0 | none yet; repository created 13 Dec 2026, nothing committed |
+| W0 - workflow foundation | full | 2 - Your turn | Your two files written by you, and the 44 guard tests passing | **You**: write `.claude/hooks/guard-rules.js` and `.claude/agents/chunk-verifier.md`, following `W0-workflow-foundation/your-turn.md`. | 0 | `a8acf15` (the AI's share of W0) |
 
 ## Log
 
