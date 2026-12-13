@@ -1,0 +1,11 @@
+# The workflow's generic pieces.
+# Everything listed here must work in any project, so it must not contain the project words named in profile.md.
+# These are the files that move out when the workflow becomes its own project.
+#
+# One path per line. A line ending in "/" means the whole folder.
+
+.claude/skills/chunk/
+.claude/agents/chunk-verifier.md
+.claude/hooks/guard.js
+.claude/hooks/guard-rules.js
+.claude/hooks/guard-rules.test.js

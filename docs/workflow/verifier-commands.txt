@@ -1,0 +1,9 @@
+# The exact commands the verifier agent may run.
+# A command is allowed only if it matches a line here character for character.
+# The verifier may also run a short fixed set of read-only git commands (status, diff, log, show).
+#
+# One command per line. Lines starting with "#" are ignored.
+# This file is the developer's. The AI proposes lines; the developer pastes and removes them.
+
+node --test .claude/hooks/guard-rules.test.js
+node --test examples/toy-chunk/slugify.test.js

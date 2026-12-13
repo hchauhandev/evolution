@@ -1,0 +1,60 @@
+# Project profile
+
+The facts about this project that the generic workflow needs.
+The workflow's own files never name this project; they read this file.
+
+## The project
+
+A free community web app for tracking a long-term plan as a themed journey.
+`PLAN.md` says what is built and in which chunks.
+`WORKFLOW.md` explains the workflow.
+
+## The developer
+
+Backend developer.
+Strong in core Java and in .NET.
+Knows Spring Boot from coursework, and is building a full project in it from scratch for the first time.
+Writes plain JavaScript.
+New to building skills, agents and hooks beyond one published plugin.
+
+## Commands
+
+| Purpose | Command | Since |
+|---|---|---|
+| Full check | `node --test .claude/hooks/guard-rules.test.js` | W0 |
+| Toy chunk check | `node --test examples/toy-chunk/slugify.test.js` | W0, removed after the toy run |
+
+The build, format, test and run commands for the application are added in chunks 0 and 1.
+
+## Saving work
+
+- Git, with small commits.
+- Conventional-commit messages: `feat:`, `fix:`, `test:`, `refactor:`, `docs:`, `chore:`.
+- No co-author lines.
+- The AI commits only when the developer has asked for commits in that chunk.
+- The developer commits their own reserved files.
+
+## Standards
+
+- Code and test standards: `PLAN.md` section 5.
+- Design patterns and when they are allowed: `PLAN.md` section 6.
+
+## Where records live
+
+| Record | Place |
+|---|---|
+| Decision records | `docs/decisions/` |
+| Patterns used | `docs/patterns.md` |
+| Diagrams | `docs/diagrams/` |
+| The developer's learning notes | `docs/learning-log.md` |
+
+## Never in the repository
+
+- `HANDOFF-full.md`
+- Any secret: `.env` files, keys, passwords, client secrets.
+
+## Project words
+
+Whole words that must not appear in the generic pieces listed in `generic-pieces.txt`:
+
+java, spring, maven, star, stars, theme, themes, tracker, astro, nebula

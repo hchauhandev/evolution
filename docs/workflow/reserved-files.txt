@@ -1,0 +1,8 @@
+# Files only the developer may edit right now.
+# The guard refuses AI edits to anything listed here.
+#
+# One path per line, relative to the project folder, with forward slashes.
+# A line ending in "/" reserves a whole folder.
+# Lines starting with "#" are ignored.
+#
+# This file is the developer's. The AI proposes lines; the developer pastes and removes them.
