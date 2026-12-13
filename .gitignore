@@ -1,0 +1,18 @@
+# Private context. The repository is public; this file must never be in it.
+HANDOFF-full.md
+
+# Secrets
+.env
+.env.*
+secrets/
+
+# Personal tool settings and working copies
+.claude/settings.local.json
+.claude/worktrees/
+
+# Editors and operating system
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
