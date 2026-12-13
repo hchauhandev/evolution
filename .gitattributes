@@ -1,0 +1,18 @@
+# Store every text file with the same line endings on every machine.
+# Why: scripts that run on Linux (the build wrapper, the deploy) break if stored with Windows line endings.
+* text=auto eol=lf
+
+# Windows command scripts are the exception: they need Windows line endings to run.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Never treat these as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.jar binary
