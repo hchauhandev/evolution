@@ -1,0 +1,647 @@
+# Astro Tracker - build plan
+
+Drafted 13 Dec 2026, reworked the same day around code quality, the Scaler backend curriculum, and an AI workflow that is built alongside the product.
+Status: draft, waiting for Harsh's review.
+Background and history live in `HANDOFF-full.md`.
+How AI is used to build this is described in `WORKFLOW.md`; this file describes what gets built.
+
+## 1. What we are building
+
+A free community web app for people working through a long-term plan.
+The user describes their goal to any AI chat tool using our generic prompt, gets a plan file back, and gives that file to our app.
+The app turns the file into a daily tracker with a themed journey (first theme: the life of a star).
+There is no AI inside the app.
+
+What makes it different:
+
+- It holds a long plan and moves unfinished work forward quietly.
+- Any work on a day earns that day's star. Nothing is ever shown as lost or broken.
+- The journey advances with the amount of work done, not with days passed.
+- The journey teaches something real along the way.
+- Small, clean animations make progress feel good.
+
+It is also your largest from-scratch Java project.
+The plan is built so the code can be shown with pride: the same concepts your LLD, HLD and Capstone modules teach, each used where the product really needs it.
+
+## 2. Decisions
+
+### Locked (you decided these)
+
+| # | Decision |
+|---|---|
+| L1 | Free community tool. No pricing, no revenue goal. |
+| L2 | Backend is Java Spring Boot. Front end is plain HTML, CSS and JavaScript. No front-end framework. |
+| L3 | Free hosting and free database. |
+| L4 | No AI inside the app for now. The design must not block adding it later. |
+| L5 | Plan creation is "our prompt + the user's own AI tool + a file given to our app". This is the first and main way in. |
+| L6 | Themes follow one fixed structure. You create theme content yourself with AI. No community theme packs. |
+| L7 | Show only true, positive things. No broken streaks, no red, no "missed" labels. "Tasks to go" is shown gently. |
+| L8 | Journey progress depends on work done, not on the calendar. |
+| L9 | Animations are small and clean. CSS comes first. One small, light animation library is allowed where it makes an animation simpler, as long as it puts no real load on the page. The rules are in chunk 13. |
+| L10 | You stay involved at every step. Each chunk is its own piece of learning. |
+| L11 | Code quality is a first-class goal. Design patterns and backend concepts from the Scaler curriculum are used wherever they are relevant, and never forced. |
+| L12 | The project is built with an AI workflow of skills, agents and hooks. A skill is created whenever a task repeats. Skills you already have are reused. Learning to work with AI is a goal alongside learning Java. |
+| L13 | The AI workflow is built to a standard where it can become its own GitHub project that other people use on any stack. Its name is XLR8. |
+| L14 | Hosting is Google Cloud Run (Mumbai), with your card on file and cost guards set. Render stays as the fallback if the measured wake-up wait is too long. |
+| L15 | The code lives in a public GitHub repository. |
+| L16 | A plan supports parallel tracks from the start: at least one, at most three. |
+| L17 | The journey's stage follows the share of work done. Each theme's storyline decides how many stages it has, so the number differs between themes (seven for the star's life). Our prompt has the user's work divided into that many stages, and the user may name the stages themselves. |
+| L18 | The plan file is JSON text, pasted or uploaded as a `.json` file. The importer is built so another file type can be added later. |
+| L19 | The public repository carries the MIT licence. |
+| L20 | The optional chunks (16, 17, 18) are decided when we reach them, not now. |
+
+### Proposed by me (please confirm or change)
+
+| # | Proposal | Reason |
+|---|---|---|
+| P2 | One Spring Boot app serves both the API and the static front end. | One thing to build, run and deploy. No cross-site cookie problems. |
+| P3 | Sign-in is Google only, through Spring Security, with a server-side session. | No passwords to store, no emails to send. Section 7 explains where JWT fits. |
+| P4 | PostgreSQL everywhere: Docker on your laptop, Neon (free) in production. | Same database in both places means fewer surprises. |
+| P5 | Maven with the Maven Wrapper (`mvnw`). | Most common build tool in Java interviews. Nothing extra to install. |
+| P6 | Start on the installed Java 17. Move to Java 25 in the deploy chunk. | Spring Boot 4.2 runs on Java 17. Java 25 is only needed for faster startup. |
+| P8 | The plan engine is plain Java with no Spring inside it. | It is the heart of the product and must be easy to test and explain. |
+| P9 | No "working days" setting. Whenever the user opens the app, Today shows the next piece of work. | You said no weekday is a rest day. |
+
+P1, P7 and P10 were confirmed on 13 Dec 2026 and are now L18, L14 and L15.
+
+## 3. How we work together
+
+Every chunk follows the same six steps, so you always know where we are and what the AI is doing.
+`WORKFLOW.md` describes each step in full; this is the short version.
+
+1. **Brief.** A short recall check on earlier chunks, then the concept. I ask the design questions before showing my design, and you answer in writing. Nothing is coded yet.
+2. **Your turn.** You write the files reserved for you. A hook stops the AI from editing them. My review gives questions and hints before answers.
+3. **Build.** I write the remaining code in small commits you can read in a few minutes.
+4. **Verify.** The automated checks pass, an independent read-only agent tests the chunk against its "done when" list, and you run the demo and write a short explain-back that includes one debugging exercise.
+5. **Record.** Decision records, the patterns file, diagrams, and your learning notes.
+6. **Improve.** A short retro on the workflow itself. A task done for the third time becomes a skill.
+
+Each step leaves a file in `docs/chunks/NN-name/`, and `docs/chunks/STATUS.md` shows where every chunk stands.
+A gate is passed by something written or run, never by a yes.
+
+Rules for the AI:
+
+- No code before the brief is agreed.
+- One chunk at a time. No work from a later chunk sneaks in.
+- Every commit is small and uses conventional-commit style (`feat:`, `fix:`, `test:`, `refactor:`, `docs:`).
+- If something needs your account, a secret, or a decision, I stop and ask.
+- Secrets are never typed into chat or committed.
+- Versions and library behaviour are checked against documentation, not recalled.
+
+Things only you can do:
+
+- Create and own the accounts: GitHub repository, Google Cloud, Neon, the Google sign-in client.
+- Put secrets into your local file and the host.
+- Create theme content with AI and check it reads well.
+
+## 4. The shape of the system
+
+```
+Browser (plain HTML / CSS / JS)
+        |
+        |  JSON over HTTPS, session cookie
+        v
+Spring Boot app
+  web          controllers, request and response objects, error handling
+  application  use cases: import a plan, get today, tick a task, rework a plan
+  domain       plain Java: plan, task, the engine, the journey rules
+  adapters     database (JPA), plan-file readers, theme files, outside services
+        |
+        v
+PostgreSQL (tables created by migration scripts)
+```
+
+The rule for dependencies: `domain` knows nothing about Spring, the database or the web.
+Everything else may depend on `domain`, never the other way round.
+An automated test enforces this rule, so it cannot quietly erode.
+
+Three ideas hold the design together:
+
+- **The file says what, the app decides when.** The plan file holds tracks, stages and tasks with minutes. The engine works out each day's work.
+- **Progress is never stored in the plan file.** Finished tasks and day logs live in the database under IDs the app creates.
+- **Two separate measures.** A calendar star means "you showed up that day". The journey position means "this share of the work is done".
+
+**Strict where the logic is, light where it is not.**
+The engine, the importer and the rework feature get the full treatment: pure domain code, patterns, heavy tests.
+Simple read-and-save features stay simple.
+Wrapping plain data access in extra layers would be forcing it.
+
+## 5. The engineering standard
+
+These apply to every chunk.
+
+### Code
+
+- SOLID principles, named and checked in each code review of yours and mine.
+- Small classes with one reason to change, constructor injection only, no hidden shared state.
+- Immutable values by default (Java records for data that only carries values).
+- Request and response objects are separate from database entities.
+- One consistent error format for the whole API, produced in one place.
+- Input is validated at the edge. The domain refuses invalid states by construction.
+- Comments explain why, not what.
+
+### Tests
+
+- **Unit tests** for domain code: fast, no Spring, no database.
+- **Slice tests** for controllers and repositories: only the needed part of Spring starts.
+- **Integration tests** against a real PostgreSQL in a throwaway container.
+- The engine is written test-first.
+- Bugs get a failing test before the fix.
+
+### Automated guards, set up in chunk 1 and run on every push
+
+| Guard | What it protects |
+|---|---|
+| Code formatter check | One consistent style, no style debates |
+| Test run with coverage report | The engine and importer stay well covered |
+| Architecture test | `domain` never imports Spring, web or database code |
+| Static analysis | Common bug patterns caught before review |
+
+Exact tools and versions are chosen and verified in chunk 1, not from memory.
+
+### Records that make the project explainable
+
+- `docs/decisions/` - one short page per important decision: the situation, the options, the choice, what we gave up. These are called architecture decision records.
+- `docs/patterns.md` - every design pattern used: the problem that appeared, the pattern, where it lives in the code, and what the code would look like without it.
+- `docs/diagrams/` - the database diagram and the class diagrams for the engine and importer, in the UML style from LLD 2.
+- `docs/learning-log.md` - your own notes per chunk.
+
+### The rule for patterns
+
+A pattern is added only when the problem it solves has shown up in our code.
+We write the plain version first when it is cheap, feel the problem, then refactor.
+That refactor is a commit of its own, so the before and after are both visible in the history.
+
+## 6. Design patterns and where they earn their place
+
+| Pattern | The real problem in this product | Chunk |
+|---|---|---|
+| Repository | Keep database access behind an interface the rest of the code speaks to. | 2 |
+| Builder | Tests need many slightly different plans and tasks without long constructor calls. | 2, 7 |
+| Adapter | Google's description of a person must become our own user. A plan file's shape must become our domain model. | 4, 6 |
+| Strategy | Different file types need different readers. Plan mode and log-only mode measure journey progress differently. | 6, 10, 11 |
+| Registry with a factory method | Pick the right file reader by file type. Look up a theme by its name. | 6, 10 |
+| Chain of small rule objects | Plan validation is many independent rules, each reporting its own clear message. | 6 |
+| Facade | Controllers call one use-case class instead of juggling the engine and several repositories. | 6, 8 |
+| Flyweight | One theme is loaded once and shared by every user. Each user's progress is kept outside it. | 10 |
+| Observer | Finishing a task may unlock a log, complete a stage and trigger an animation, without the tick code knowing about any of them. | 10 |
+| Command | A rework is a list of changes (add, change, archive) that can be previewed first and then applied. | 12 |
+| Memento | Undo a rework by restoring the plan as it was before. | 12 |
+| Decorator and proxy | Transactions, caching and security checks are wrapped around our methods by Spring. We study how, then use it knowingly. | 2, 4, 14 |
+| Singleton | Spring beans are single instances managed by the container. We learn why hand-written singletons are avoided. | 1 |
+
+Considered and left out, with the reason recorded:
+
+| Pattern | Why not |
+|---|---|
+| Prototype | Nothing in the product needs cloning of configured objects. |
+| State | A task is open, done or archived. Three values and two rules do not justify state classes. |
+| Abstract factory | There is one family of objects, not several interchangeable families. |
+
+## 7. Your Scaler curriculum, mapped to the build
+
+### Capstone
+
+| Capstone topic | Where it is used for real | Chunk |
+|---|---|---|
+| Spring framework and APIs, MVC | The whole app | 0, 1 |
+| Exceptions and error handling | One API-wide error format | 1, 6 |
+| Spring Data JPA | All storage | 2 |
+| UUIDs as IDs | App-created task IDs that appear in exported plan files | 2 |
+| JPA queries and repositories | Stars per month, today's tasks | 8, 9 |
+| Fetch types and modes | Loading a plan with its tracks, stages and tasks without the "N+1 queries" trap | 8 |
+| Inheritance in JPA | A free log and a side quest are both day entries. We compare an inheritance mapping with a simple type column and keep the better one. | 11 |
+| Auth vs authorization | Sign-in proves who you are. Ownership checks and an admin role decide what you may do. | 4, 14 |
+| OAuth2 | Google sign-in | 4 |
+| JWT | Google's identity token is a JWT. We open one, read its parts and see how Spring verifies it. | 4 |
+| Calling third-party APIs | Optional "sky today" card, with time-outs, a fallback and a cache | 16 (optional) |
+| Docker | Local database, the production image | 2, 3 |
+
+Two honest notes:
+
+- **Sessions, not our own JWTs, for the browser.** For a web app served from the same address as its API, a server session in a secure cookie is the safer and simpler choice. Issuing our own JWTs becomes right when a second kind of client appears, such as a mobile app. That is optional chunk 17, and the reasoning goes into a decision record you can quote in interviews.
+- **`RestClient`, not `RestTemplate`.** Spring has deprecated `RestTemplate` in favour of `RestClient`. Your course teaches the older one; the ideas carry over directly.
+
+### LLD
+
+| LLD topic | Where it is used |
+|---|---|
+| SOLID | The standard in section 5, checked in every review |
+| Design patterns from LLD 2 | Section 6 |
+| UML diagrams | Class and database diagrams drawn before chunks 2, 6, 7 and 12 |
+| LLD 3 approach: requirements, then classes, then code | The engine in chunk 7 is run exactly like a machine-coding round |
+
+### HLD
+
+| HLD topic | Where it is used for real | Chunk |
+|---|---|---|
+| SQL vs NoSQL | A decision record on why PostgreSQL, when a plan could also be stored as a document | 2 |
+| Indexes | Queries by user and date | 2, 9 |
+| Unique IDs | Time-ordered UUIDs created by the app | 2 |
+| Transactions and concurrent updates | The same user ticking on phone and laptop at once, handled with version checks | 8 |
+| Idempotent requests | Ticking the same task twice must be harmless | 8 |
+| Caching | Themes in memory, static files in the browser, the outside API's answer | 10, 14, 16 |
+| Stateless servers and load balancing | Sessions kept in the database, so any copy of the app can serve any request | 4 |
+| Rate limiter | Protecting the import endpoint. You write a token-bucket limiter yourself. | 14 |
+| Messaging (Kafka) | In-process events now. A decision record explains what would change if this became several services. | 10 |
+
+Deliberately not built, with the reason written down:
+
+| Topic | Why it does not belong here |
+|---|---|
+| Microservices | One small team and one small domain. Splitting it would add failure points and no benefit. |
+| Kafka | There is one app and no second consumer. In-process events do the job. |
+| Sharding and replication | A few KB per user. One small database is enough for years. |
+| Search engine | Nothing to search beyond a user's own short list. |
+
+Knowing why not to use something is as strong in an interview as knowing how to use it.
+
+## 8. The chunks
+
+Each chunk ends in something you can run and see.
+Each one teaches one clear topic, so you can stop after any chunk and still have learned something complete.
+
+### The AI side of each chunk
+
+| Chunk | AI topic you learn | Existing skills used | Skill likely to be extracted |
+|---|---|---|---|
+| W0 | The building blocks: instruction file, skill, subagent, hook, permission rule | `skill-creator` | the `chunk` loop itself |
+| 0 | What belongs in project instructions, and why short beats long | `init` | - |
+| 1 | Hooks as guarantees; the built-in "Learning" output style compared with our loop; the first retro | `engineering:testing-strategy`, `code-review` | - |
+| 2 | Subagents and fresh context; why an independent checker finds more | `engineering:architecture`, `senior-technical-advisor` | new migration (on the third one) |
+| 3 | Keeping secrets away from an agent | `neon`, `neon-postgres`, `engineering:deploy-checklist` | deploy |
+| 4 | AI-assisted security review | `security-review` | - |
+| 5 | Prompt engineering across three AI tools, tested with a fixed case set: your first eval set | `skill-creator` (for its eval method) | - |
+| 6 | Writing an eval suite for a skill and reading it against a baseline | `engineering:system-design`, `security-review` | new endpoint in house style |
+| 7 | AI as reviewer only: you drive, it questions | `engineering:code-review` | - |
+| 8 | An agent driving the browser to check a screen | `run`, `simplify` | new front-end module |
+| 9 | Reading a query plan with AI help | - | new entity with repository |
+| 10 | Agents in parallel, results combined | `engineering:system-design` | add a theme |
+| 11 | Comparing two designs with an agent arguing each side | `business-tech-debate` | - |
+| 12 | A multi-step agent procedure with preview and confirm | `engineering:system-design` | - |
+| 13 | An agent checking animation and reduced-motion behaviour in the browser | `run` | - |
+| 14 | A full multi-agent test pass | `qa`, `security-review`, `engineering:documentation` | - |
+| 15 | Verifying a one-off data migration with an independent agent | - | - |
+| After the product | Packaging, versioning, documenting and publishing an agent workflow | `skill-creator` | - |
+
+Nothing in the last column is built in advance.
+A skill is extracted on the third repetition, with test cases written first.
+
+### Chunk W0 - The workflow's foundation
+
+- **Goal:** the smallest working version of the workflow, proven on a throwaway example before any product code.
+- **You learn:** what a skill, a subagent, a hook and a permission rule are, and which job each one is right for.
+- **You:** write the verifier agent's instructions and the reserved-files hook script yourself, from the brief.
+- **AI:** writes the `chunk` skill with one reference file per step, the status file, and the project profile.
+- **Verify:** we run a toy chunk end to end. You watch the hook refuse an AI edit to a reserved file, and the verifier fail a deliberately broken change.
+- **Done when:** the loop runs once from Brief to Improve, and the generic pieces contain no project-specific words.
+
+### Chunk 0 - Workspace and project skeleton
+
+- **Goal:** an empty Spring Boot app that starts and answers on one test address.
+- **You learn:** how a Spring Boot project is laid out, what Maven does, what a starter is, how the app boots.
+- **You:** create the public GitHub repository. Generate the project from Spring Initializr yourself, with the brief beside you.
+- **AI:** explains each generated file, adds `.gitignore`, a README, the MIT licence file, a project `CLAUDE.md` with our conventions, and the `docs/` folders.
+- **Verify:** `./mvnw spring-boot:run` starts the app and the test address replies in the browser.
+- **Done when:** the first commit is pushed and you can explain what each top-level file is for.
+
+Because the repository is public from the first commit:
+
+- `HANDOFF-full.md` stays out of the repository. It holds your personal context and your own progress history. It is listed in `.gitignore` before the first commit.
+- Commits use GitHub's private "noreply" email address, so your real address is not published in the history.
+- GitHub's secret scanning and push protection are switched on, so a secret pushed by mistake is blocked.
+- The chunk folders (briefs, your answers, your explain-backs) are public too. That is the worked example of the workflow, and you can still keep any file out if you prefer.
+
+### Chunk 1 - First API slice, tests and the quality guards
+
+- **Goal:** one real endpoint built the way every later one will be, with the automated guards running on every push.
+- **You learn:** controllers, services, dependency injection, records, JUnit 5, the test pyramid, continuous integration.
+- **Course topics:** Spring MVC, exception handling, SOLID (single responsibility, dependency inversion).
+- **Pattern:** Singleton, through how Spring manages beans.
+- **You:** write the service class and its unit test yourself.
+- **AI:** sets up the formatter, coverage, architecture test, static analysis and the GitHub Actions pipeline, and adds the API-wide error format.
+- **Verify:** `./mvnw verify` is green. You break a rule on purpose and watch the right guard fail.
+- **Done when:** a push with a failing test or a broken architecture rule is rejected automatically.
+
+### Chunk 2 - Database and migrations
+
+- **Goal:** PostgreSQL in Docker, the first tables, and data saved and read back.
+- **You learn:** Docker Compose, migration scripts, JPA entities, repositories, indexes, testing against a real database.
+- **Course topics:** Spring Data JPA, UUIDs, SQL vs NoSQL, unique IDs, schema design as in LLD 3.
+- **Patterns:** Repository, Builder (for test data).
+- **You:** design the tables on paper before I show mine. Write one entity and one repository.
+- **AI:** draws the database diagram, writes the migration scripts and repository tests, and drafts the decision record on PostgreSQL.
+- **Verify:** you open the database, see the tables, and see a row the app wrote.
+- **Done when:** the app starts from an empty database and creates its own tables.
+
+Planned tables, to be challenged in this chunk:
+
+| Table | Holds |
+|---|---|
+| `app_user` | one row per signed-in person, with their settings |
+| `plan` | a user's plan: title, theme, and the highest stage reached |
+| `track` | one to three parallel tracks of a plan, each with its name and minutes per day |
+| `stage` | ordered stages of a plan, each with its title |
+| `task` | ordered tasks, each in one stage and one track: title, minutes, optional link, archived flag |
+| `task_completion` | which task was finished on which date |
+| `day_entry` | a free log or a side quest for a date |
+
+Stars are not a table.
+A day has a star if it has a task completion or a day entry.
+
+### Chunk 3 - Deploy the skeleton early
+
+- **Goal:** the nearly empty app running on the internet for free, with its database.
+- **You learn:** Dockerfiles, container images, environment variables and secrets, how a sleeping service wakes, reading production logs.
+- **Course topics:** Docker, cloud deployment basics.
+- **You:** create the Google Cloud and Neon accounts, set the cost guards, enter the secrets.
+- **AI:** writes the Dockerfile and the deploy steps, and walks you through each command.
+- **Verify:** you open the public address on your phone. We measure the wait after the app has been idle for an hour.
+- **Done when:** we have a real number for the wake-up wait and have decided: stay on Cloud Run, or switch to Render.
+
+This is early on purpose.
+The wake-up wait is the one unmeasured risk of the whole stack.
+
+Cost guards, since a card is on file:
+
+- A budget alert only sends an email. It does not stop spending.
+- The real cap is in the service settings: at most one running copy, and zero copies when idle.
+- Both are set before the first deploy, and the exact settings are checked against Google's documentation in this chunk's brief.
+
+### Chunk 4 - Sign-in and who may do what
+
+- **Goal:** "Sign in with Google", a session that survives restarts, and data that belongs to one user.
+- **You learn:** Spring Security's filter chain, OAuth2 login, sessions and cookies, CSRF protection, testing secured endpoints.
+- **Course topics:** auth vs authorization, OAuth2, JWT (reading and verifying Google's token), stateless servers.
+- **Patterns:** Adapter (Google's user becomes ours), proxy (how security wraps our methods).
+- **You:** create the Google sign-in client. Draw the sign-in flow in your own words. Decode a real identity token and label its parts.
+- **AI:** writes the security configuration, the tests proving user A cannot read user B's data, and the decision record on sessions vs our own JWTs.
+- **Verify:** you sign in on two browsers as two people and see separate data.
+- **Done when:** every endpoint except the landing page refuses an anonymous caller.
+
+### Chunk 5 - The plan file format and the generic prompt
+
+- **Goal:** the written contract for a plan file, and the prompt that makes any AI tool produce it.
+- **You learn:** designing a data contract, versioning it, and why strict formats beat flexible ones.
+- **Course topics:** API and contract design.
+- **You:** test the prompt on free ChatGPT, Claude and Gemini with three different goals, and bring back what each produced. One goal has three tracks, and in one run you name the stages yourself.
+- **AI:** drafts the format, the prompt, and a set of good and bad example files for later tests.
+- **Verify:** all three tools produce a matching file for all three goals, or we change the prompt until they do.
+- **Done when:** the format is in `docs/plan-format.md` and the prompt in `docs/prompt.md`.
+
+Draft shape, to be settled in this chunk:
+
+```json
+{
+  "formatVersion": 1,
+  "title": "Backend interview preparation",
+  "tracks": [
+    { "name": "DSA", "minutesPerDay": 90 },
+    { "name": "Course", "minutesPerDay": 60 }
+  ],
+  "stages": [
+    {
+      "title": "Foundations",
+      "tasks": [
+        { "track": "DSA", "title": "Two pointers 1-3", "minutes": 45, "link": "https://example.com/two-pointers" },
+        { "track": "Course", "title": "Singleton lecture", "minutes": 60 }
+      ]
+    }
+  ],
+  "stageCount": 1,
+  "taskCount": 2
+}
+```
+
+The example shows one stage to stay short.
+A real file has as many stages as its theme's storyline: seven for the star's life, a different number for another story.
+The format itself sets no fixed number, only a sensible lower and upper limit that we settle in this chunk.
+`stageCount` and `taskCount` let the app notice when the AI's reply was cut off.
+
+Tracks:
+
+- A plan has one, two or three tracks. Each has a name and its own minutes per day.
+- Every task names its track. A plan with a single stream of work simply has one track.
+- The order of a track's tasks is the order they appear in the file.
+- The file stays two levels deep (stages, then tasks). Deeper nesting is where AI tools make the most mistakes.
+
+Stages and the prompt:
+
+- The prompt is a template. The user picks a theme first, and the app fills in that theme's number of stages. The star's life prompt says seven; a solar system prompt would say its own number.
+- The prompt asks the user one question about stages: "Do you want to name the stages yourself, or shall I propose them?"
+- If the user names them, the AI fits the tasks into those stages. If not, the AI proposes that many meaningful phases of the goal.
+- The prompt asks for stages of roughly similar size, so the journey does not have one tiny stage and one huge one.
+- The prompt carries only the number of stages, not the theme's story. The same plan file then works under any theme with that number.
+- The prompt also asks for the tracks (up to three, with minutes per day each) and whether the plan is for 30, 60 or 90 days.
+
+### Chunk 6 - Importing a plan
+
+- **Goal:** paste or upload a plan file and get a saved plan, or a clear message about what is wrong.
+- **You learn:** validating untrusted input, turning JSON into Java objects safely, transactions, helpful error messages, upload limits.
+- **Course topics:** exception handling, transactions, open-closed principle.
+- **Patterns:** Strategy and Registry (one reader per file type), Adapter (file shape to domain model), a chain of rule objects (validation), Facade (one "import a plan" use case).
+- **You:** write the list of validation rules before I do. Write two rule classes and their tests.
+- **AI:** draws the class diagram, writes the import pipeline, and records each pattern in `docs/patterns.md`.
+- **Verify:** the good example files import. Each bad example file is refused with a message naming the place and the fix.
+- **Done when:** adding a new rule or a new file type means adding one class and changing no existing one.
+
+### Chunk 7 - The engine: today's work
+
+- **Goal:** plain Java code that answers "what should this person do today?".
+- **You learn:** modelling a domain, pure functions, test-first development, edge cases with dates and time zones.
+- **Course topics:** the LLD 3 approach, run as a machine-coding round: requirements, then classes, then code.
+- **Patterns:** Builder (test plans). Others only if the code asks for them.
+- **You:** this is the chunk to write mostly yourself. I give the rules and test cases; you write the code; I review.
+- **AI:** writes the test list with you, reviews against SOLID, and suggests simplifications.
+- **Verify:** the tests read like the product rules and all pass.
+- **Done when:** the engine handles a fresh plan, a half-done day, a week away, a three-track plan with one track already finished, and a finished plan, with no Spring import anywhere in it.
+
+Rules to start from:
+
+- Each track is its own queue. Today's work is, for each track, its next unfinished tasks in order, up to that track's minutes per day.
+- A track may run ahead of the others. Nothing holds it back at a stage boundary.
+- What happens to a finished track's daily time is a design question for you in this chunk's brief.
+- Unfinished work from earlier days is simply first in line, shown in a neutral style.
+- A day with nothing done is just blank. Nothing is recorded against it.
+- "To go" is a gentle number, for example "about 12 more days of work to stardust".
+
+### Chunk 8 - Today screen and ticking tasks
+
+- **Goal:** the first real screen: today's tasks with tick boxes that save.
+- **You learn:** REST design for a small action, `fetch` and ES modules in plain JavaScript, building page elements safely.
+- **Course topics:** fetch types and the N+1 queries trap, concurrent updates with version checks, idempotent requests.
+- **Pattern:** Facade (the "get today" and "tick a task" use cases).
+- **You:** design the tick endpoint (address, method, reply) before I show mine. Find the N+1 problem in the query log yourself.
+- **AI:** writes the HTML, CSS and JavaScript modules in the v4 mockup's style, and the test for two devices ticking at once.
+- **Verify:** you tick tasks on your phone, reload, and they are still ticked.
+- **Done when:** loading Today runs a fixed, small number of queries, and user text can never run as code in the page.
+
+### Chunk 9 - Stars and the calendar
+
+- **Goal:** the month calendar with a star on every day you showed up.
+- **You learn:** queries that group by date, time zones done properly, compact replies for a calendar.
+- **Course topics:** JPA queries, indexes.
+- **You:** write the query that returns the star days for a month, and check its plan uses the index.
+- **AI:** writes the calendar screen and the day-detail pop-up.
+- **Verify:** tick a task today and see the star appear. Days without work are simply empty.
+- **Done when:** a day counts as "today" by the user's own clock, not the server's.
+
+### Chunk 10 - Themes, the journey and events
+
+- **Goal:** the star's life journey that moves forward as work gets done.
+- **You learn:** loading and validating files at startup, keeping content separate from code, in-process events.
+- **Course topics:** caching, messaging concepts (with the decision record on why not Kafka).
+- **Patterns:** Flyweight (shared themes), Registry (theme lookup), Strategy (how progress is measured), Observer (task finished leads to log unlocked and stage reached).
+- **You:** create the first theme file from the handoff content. Write the stage calculation and one event listener.
+- **AI:** writes the theme loader, the journey calculation, the event wiring and the journey screen.
+- **Verify:** finish tasks and watch the marker move along the route and a new log unlock.
+- **Done when:** adding a second theme with a different number of stages needs only a new folder with one theme file and its pictures, and no code change. A test theme with a different number proves it.
+
+Journey rule: position equals minutes of finished work divided by total minutes of the plan.
+A 30-day plan with 10 days of work left sits two thirds of the way along, however many calendar days have passed.
+
+Stage rules (decision L17):
+
+- One measure only: the journey position above. The current stage is read from that position.
+- The plan's own stages set where each stage begins and ends. A stage holding 20% of the plan's minutes takes 20% of the route.
+- Each theme's storyline sets its own number of stages. The theme file states them, and no code assumes seven.
+- A plan made with a theme's prompt has that theme's number of stages, so they pair up one to one. The screen shows both names, for example "Protostar - Foundations".
+- Changing to a theme with a different number of stages is a normal thing to do, and it works at once: the new theme's stages take equal shares of the route, and the user's own stages appear as small flags along it. Nothing is refused and no progress moves backwards.
+- The app then offers, gently and only once, to regroup the plan for the new story: export the plan, run the new theme's prompt, and bring it back through the rework flow of chunk 12. Tasks keep their identity, so every tick and star stays.
+- A stage once reached is never taken back, even if a rework moves the boundaries. The highest stage reached is stored.
+- Log-only mode has no plan stages, so the theme's stages take equal shares of the 30, 60 or 90 stars.
+- With several tracks, one track running ahead simply adds to the minutes done. There is still one position and one stage.
+
+### Chunk 11 - Side quests and log-only mode
+
+- **Goal:** log work that was not in the plan, and let someone use the app with no plan at all.
+- **You learn:** extending a model without bending it, backfilling past dates.
+- **Course topics:** inheritance in JPA, compared honestly against a simple type column.
+- **Pattern:** Strategy (log-only mode measures the journey in stars, not minutes).
+- **You:** write the day-entry endpoints with tests. Argue for one of the two mappings before I give my view.
+- **AI:** writes the "log a side quest" and "tap a day to log" screens, and the side-discovery cards.
+- **Verify:** log a side quest and see the violet dot on the day and a new discovery in the codex.
+- **Done when:** a user with no plan can pick 30, 60 or 90 stars as their journey and advance one step per star.
+
+### Chunk 12 - Reworking a plan
+
+- **Goal:** export the plan, change it with an AI tool, bring it back, and lose nothing. This also covers regrouping a plan into a new theme's stages.
+- **You learn:** matching old and new records, previewing before changing data, undo.
+- **Course topics:** transactions, data integrity.
+- **Patterns:** Command (each change is an object that can be previewed and applied), Memento (undo).
+- **You:** write down, before the brief, everything that could go wrong when an AI rewrites a file. Write one command class.
+- **AI:** draws the class diagram, writes the export, the comparison step and the preview screen.
+- **Verify:** re-import a changed plan. The preview lists added, changed and removed tasks, and every earlier star is still there.
+- **Done when:** a finished task can never be deleted by an import, only archived, and a stage already reached is still shown as reached.
+
+### Chunk 13 - Animations
+
+- **Goal:** the small moments: a star appearing, a stage completing (the milestone moment), the space background gently alive.
+- **You learn:** CSS transitions and keyframes, animating SVG, the browser's built-in animation API, respecting the "reduce motion" setting, and how to judge a dependency before adding it.
+- **You:** pick which three moments matter most and describe how each should feel. Build one of them twice, once in plain CSS and once with the library, and decide which code you would rather maintain.
+- **AI:** writes each animation as a small separate module.
+- **Verify:** it runs smoothly on your phone and stays calm when "reduce motion" is on.
+- **Done when:** the page still loads fast and the animation budget below is met.
+
+Animation library rules:
+
+- **CSS first.** Simple moments (a fade, a glow, a gentle drift in the background) stay in CSS, which costs nothing to download.
+- **One library at most**, used only where CSS gets awkward: several steps in sequence, such as a star being created.
+- **First candidate: Motion's small `animate` function.** Its own documentation puts it at about 2.5 to 3.3 kB, and it runs on the browser's built-in animation API, so the browser does the heavy work.
+- **Fallback: Anime.js version 4.** MIT licence and split into small modules, for the case where we need richer timelines. I found no official size figure, so we measure it before choosing.
+- **Not chosen: GSAP.** It is free now, but it is about 27 kB at minimum and its licence is a custom one, not an open-source one.
+- **No particle library for the space background.** A few lines of CSS or canvas are enough, and particle libraries are far heavier than everything above.
+- **Served from our own app,** as one file copied into the project at a fixed version. No outside network request at runtime, which also keeps the security headers in chunk 14 simple.
+- **Budget:** the library plus all our own animation code stays under 15 kB compressed. We measure it in this chunk.
+- **Wrapped.** Our code calls the library through one small module of our own (the Adapter pattern again), so the library can be swapped or removed without touching the screens.
+- The exact file to copy is confirmed in this chunk's brief, because the project has no build step and the file we copy is the file every user downloads.
+
+### Chunk 14 - Hardening and launch
+
+- **Goal:** safe to share with other people.
+- **You learn:** security headers, health checks, readable logs, metrics, backups, a privacy notice, deleting an account.
+- **Course topics:** rate limiter, caching of static files, authorization with an admin role.
+- **Patterns:** Decorator and proxy (how caching and security wrap our methods).
+- **You:** write a token-bucket rate limiter yourself, with tests. Write the privacy notice from my outline.
+- **AI:** adds the protections, the admin-only status endpoint, and a short runbook for when the app is down.
+- **Verify:** we run through a launch checklist together.
+- **Done when:** a stranger can sign in, import a plan, tick a task and delete their account.
+
+### Chunk 15 - Bring your own tracker in
+
+- **Goal:** you become the first real user, with your full history.
+- **You learn:** one-off data migration, verified carefully.
+- **You:** check every past cross, tick and side quest against the handoff after the import.
+- **AI:** writes your plan as a plan file and a one-off import of your history.
+- **Verify:** every date in section 4.2 of the handoff shows its star, and the portfolio days show their side quest.
+- **Done when:** nothing from the old tracker is missing and you switch over.
+
+### Chunk 16 (optional) - "Sky today": calling an outside service
+
+- **Goal:** a small card showing a real astronomy item of the day from a public space-agency service.
+- **You learn:** calling a third-party API with `RestClient`, time-outs, a fallback when it is down, caching the answer for a day.
+- **Course topics:** calling third-party APIs, exception handling, caching.
+- **Pattern:** Adapter (their reply becomes our own small object), so the provider can be swapped.
+- **Why optional:** the product works without it. It fits the theme and covers a capstone topic nothing else in the product needs.
+- **Check first:** the usage terms and image rights of the service.
+
+### Chunk 17 (optional) - Token access for a second client
+
+- **Goal:** let a non-browser client, such as a future mobile app, use the API with JWT bearer tokens.
+- **You learn:** issuing and validating JWTs, token lifetimes and refresh, a resource server in Spring Security.
+- **Course topics:** JWT generation and validation, the `UserAuthService` idea from your capstone.
+- **Why optional:** only worth building when a second kind of client is real.
+
+### Chunk 18 (optional) - An MCP server for the tracker
+
+- **Goal:** a user's own AI tool sends the finished plan straight to the app, with no copy and paste.
+- **You learn:** the Model Context Protocol, which is the standard way AI tools call outside systems, and how to expose a safe, narrow tool.
+- **Why optional:** the paste flow already works. This is the natural first step if AI is ever brought closer to the product, and it is directly useful for the AI-engineering path you want.
+
+### The workflow as its own project, after the product
+
+The AI workflow stays inside this repository and is used for every chunk.
+It is turned into its own GitHub project only after the product is finished and you judge the workflow good enough.
+`WORKFLOW.md` section 7 has the detail.
+
+| Stage | Result |
+|---|---|
+| Decision | You decide whether the workflow is worth publishing |
+| Extract | The generic pieces move to their own repository as a plugin, with a README and an eval suite |
+| Second-project test | The workflow is run on a small project in a different stack with no changes to the workflow itself |
+| Release | Version 1.0 under the MIT licence, with this project's history as the worked example |
+
+## 9. Tooling on this machine (checked 13 Dec 2026)
+
+| Tool | Found | Needed for |
+|---|---|---|
+| Java | 17 (Amazon Corretto) | all chunks; Java 25 added at chunk 3 if we use faster startup |
+| Git | 2.49 | all chunks |
+| Docker | 29.4 | chunk 2 onward |
+| Maven | not installed | not needed, the project carries its own wrapper |
+| Google Cloud command-line tool | not installed | chunk 3 |
+| Git repository in this folder | not yet | chunk 0 |
+
+## 10. Risks I am watching
+
+| Risk | Where it gets settled |
+|---|---|
+| The app takes too long to wake on free hosting. | Chunk 3, by measuring. |
+| AI tools produce files that are cut off or slightly wrong. | Chunk 5 (prompt testing) and chunk 6 (clear refusals). |
+| A re-import damages someone's progress. | Chunk 12, and by design from chunk 2. |
+| Patterns get added for show and make the code harder to read. | The rule in section 5: the problem must appear first, and each pattern is justified in `docs/patterns.md`. |
+| Theme facts generated by AI may contain errors. | Your review when you create each theme. |
+| Building the workflow distracts from building the product. | Workflow changes happen only in the Improve step, at most one per chunk. |
+| Gates turn into reflex approvals. | Every gate needs something written or run, and small work takes the fast lane. |
+| The front end grows messy without a framework. | Small modules from chunk 8, one per screen section. |
+| Something private or secret lands in the public repository. | Chunk 0: the handoff file is ignored, a private commit email, and push protection. |
+| A card on file leads to an unexpected bill. | Chunk 3: one running copy at most, zero when idle, plus the budget alert. |
+| The AI builds stages of very unequal size, so the journey feels uneven. | Chunk 5: the prompt asks for similar sizes. Chunk 6: the import shows a gentle note, and never refuses for this. |
+| Three tracks make the plan file harder for AI tools to get right. | Chunk 5: a three-track goal is part of the prompt test set. |
+
+## 11. Open questions for you
+
+All answered on 13 Dec 2026: hosting with a card on file (L14), public repository (L15), up to three tracks (L16), stages set by each theme's storyline (L17), JSON plan file (L18), MIT licence (L19), optional chunks decided later (L20), and the workflow's name (L13).
+
+Nothing is open at the plan level.
+Design questions inside a chunk are asked in that chunk's brief.
