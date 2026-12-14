@@ -70,7 +70,7 @@ Every chunk follows the same six steps, so you always know where we are and what
 `WORKFLOW.md` describes each step in full; this is the short version.
 
 1. **Brief.** A short recall check on earlier chunks, then the concept. I ask the design questions before showing my design, and you answer in writing. Nothing is coded yet.
-2. **Your turn.** You write the files reserved for you. A hook stops the AI from editing them. My review gives questions and hints before answers.
+2. **Your turn.** You write the files reserved for you. These are always application code, never the workflow's own tooling. A hook stops the AI from editing them. My review gives questions and hints before answers.
 3. **Build.** I write the remaining code in small commits you can read in a few minutes.
 4. **Verify.** The automated checks pass, an independent read-only agent tests the chunk against its "done when" list, and you run the demo and write a short explain-back that includes one debugging exercise.
 5. **Record.** Decision records, the patterns file, diagrams, and your learning notes.
@@ -291,8 +291,8 @@ A skill is extracted on the third repetition, with test cases written first.
 
 - **Goal:** the smallest working version of the workflow, proven on a throwaway example before any product code.
 - **You learn:** what a skill, a subagent, a hook and a permission rule are, and which job each one is right for.
-- **You:** write the verifier agent's instructions and the reserved-files hook script yourself, from the brief.
-- **AI:** writes the `chunk` skill with one reference file per step, the status file, and the project profile.
+- **You:** read the verifier agent's instructions and the reserved-files hook script, and switch the hook on. (First planned as files you write. Changed on 14 Dec 2026: your own writing time goes to the application.)
+- **AI:** writes the `chunk` skill with one reference file per step, the status file, the project profile, the hook script and the verifier agent.
 - **Verify:** we run a toy chunk end to end. You watch the hook refuse an AI edit to a reserved file, and the verifier fail a deliberately broken change.
 - **Done when:** the loop runs once from Brief to Improve, and the generic pieces contain no project-specific words.
 

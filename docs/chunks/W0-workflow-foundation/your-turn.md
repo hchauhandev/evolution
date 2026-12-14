@@ -1,151 +1,93 @@
 # Chunk W0 - Your turn
 
-Two files are yours to write.
-I will not edit either of them, and I will not show you a finished version.
-When you want help, ask: I answer with a question first, then a hint, then a pointer, and only then a small example on different data.
+## What changed
 
-Bootstrap note: the guard does not exist until you write it, so in this chunk your two files are protected by this instruction, not by the hook.
+This step first gave you two files to write: `.claude/hooks/guard-rules.js` and `.claude/agents/chunk-verifier.md`.
+On 14 Dec 2026 you asked the AI to write them, so the work on the application can begin.
+Your words are in `answers.md`.
 
-## Before you start
+Both files are now written by the AI.
 
-Done on 13 Dec 2026: the repository exists on a branch named `main`, and commits carry your GitHub "noreply" address.
-Nothing is committed yet.
+| File | State |
+|---|---|
+| `.claude/hooks/guard-rules.js` | Written. The 44 tests in `guard-rules.test.js` pass. |
+| `.claude/agents/chunk-verifier.md` | Written. It has not run yet: a new agent file is only picked up by a new conversation. |
 
-## Part 1 - `.claude/hooks/guard-rules.js`
+## What you do instead: read them
 
-### What it is
+Reading both takes about ten minutes.
+Three things worth noticing, because the same ideas come back in the application:
 
-One pure function that decides whether an AI tool call is allowed.
-It reads no files and touches nothing outside its arguments.
-That is what makes it easy to test.
+- `guard-rules.js` is a pure function: it reads no file and no setting, so every rule has a test. The plan engine in chunk 7 is built the same way, for the same reason.
+- A list that cannot be read is treated differently from an empty list. "Nothing is reserved" allows the edit; "cannot tell" blocks it.
+- The verifier is given an allow-list of tools and exact commands, not a deny-list. Spring Security's rules in chunk 4 follow the same thinking: deny by default, allow by name.
 
-### The contract
+## Checked without the app, on 14 Dec 2026
 
-```js
-'use strict';
+The guard script was run directly, with a sample tool call fed in each time.
 
-/**
- * @param {object} input   the tool call, exactly as the app describes it
- * @param {object} config  what the guard knows about this project
- * @returns {{allow: true} | {allow: false, reason: string}}
- */
-function decide(input, config) {
-  // yours
-}
+| Sample call | Result |
+|---|---|
+| Edit to an ordinary file | allowed |
+| Edit to `.claude/settings.json`, to a file in `.claude/hooks/`, to `reserved-files.txt`, to the verifier's file | refused, each message names the entry |
+| Any edit made by the verifier | refused |
+| Verifier runs a listed command | allowed |
+| Verifier runs `npm install` | refused, and told to report NOT VERIFIED |
+| Input that is not valid JSON | refused |
+| A folder with no workflow profile | allowed |
 
-module.exports = { decide };
-```
+A read of `.env` through the app was refused by the permission rule.
 
-`input` looks like one of these:
+This shows the script is right.
+It does not show that the app calls the script, which is what the toy run is for.
 
-```js
-{ tool_name: 'Edit',         tool_input: { file_path: 'C:\\work\\demo\\src\\app\\Billing.js' } }
-{ tool_name: 'NotebookEdit', tool_input: { notebook_path: 'C:\\work\\demo\\notes.ipynb' } }
-{ tool_name: 'Bash',         tool_input: { command: 'git status' }, agent_type: 'chunk-verifier' }
-```
+## What is left, and only you can do it
 
-`agent_type` is present only when a subagent made the call.
+Three small actions switch the guard on and set up the toy run.
+Each is one command in PowerShell, run from the project folder.
 
-`config` looks like this:
+1. Switch the guard on. This copies a prepared settings file, with the hook added, over the current one:
 
-```js
-{
-  projectDir: 'C:\\work\\demo',        // absolute
-  platform: 'win32',                    // or 'linux', 'darwin'
-  reserved: ['src/app/Billing.js', 'src/owner/'],   // null when the list file could not be read
-  verifierCommands: ['node --test tests/all.test.js'], // null when that file could not be read
-  ownPaths: ['.claude/hooks/', '.claude/settings.json', ...],
-  verifierAgent: 'chunk-verifier',
-}
-```
+   ```powershell
+   Copy-Item docs/chunks/W0-workflow-foundation/settings-with-guard.json .claude/settings.json
+   ```
 
-### The rules, in plain words
+2. Create the toy chunk's reserved file, with any line of your own:
 
-The 44 tests in `guard-rules.test.js` are the exact contract.
-This is the same thing in prose.
+   ```powershell
+   Set-Content examples/toy-chunk/owner-note.txt "This line is mine."
+   ```
 
-1. A tool that neither edits files nor runs commands is always allowed.
-   - Edit tools: `Edit`, `Write`, `MultiEdit`, `NotebookEdit`.
-   - Shell tools: `Bash`, `PowerShell`, `Monitor`.
-2. If either list is `null`, refuse, and name the file that needs fixing.
-3. For an edit tool:
-   - the verifier is always refused;
-   - a call with no path is refused;
-   - a path outside the project is allowed;
-   - a path matching one of `ownPaths` is refused;
-   - a path matching one of `reserved` is refused, and the reason names the entry as written in the list;
-   - anything else is allowed.
-4. An entry ending in `/` covers everything inside that folder. Any other entry is one exact file.
-5. For a shell tool, when the caller is the verifier: allow only a command that equals a line in `verifierCommands` (ignoring spaces at the ends), or a read-only `git status`, `git diff`, `git log` or `git show` made of plain arguments. Refuse everything else.
-6. For a shell tool, when the caller is anyone else: refuse a command that names a reserved entry. Allow the rest.
-7. The verifier is the agent whose type equals `verifierAgent`, or ends with `:` followed by it (that is how it is named once shipped in a plugin).
+3. Reserve it:
 
-### Things that will bite, left for you to work out
+   ```powershell
+   Add-Content docs/workflow/reserved-files.txt "examples/toy-chunk/owner-note.txt"
+   ```
 
-- The app sends absolute paths. On Windows they come with backslashes. The lists use forward slashes.
-- Windows ignores letter case in file names. Linux does not.
-- A path can contain `..`.
-- `src/owner/` must not match `src/owner-notes/`, and `Billing.js` must not match `Billing.jsx`.
-- "A read-only git command made of plain arguments" has to shut out `;`, `&&`, `|`, `>`, `$( )`, and one git option that writes a file. The tests name it.
+Then open a new conversation in this project and say "continue".
+A new conversation is needed because the app reads hooks and agent files when it starts.
 
-Node's built-in `path` module has a Windows flavour and a POSIX flavour you can choose between, whatever machine the code runs on.
-That is the only pointer I will give up front.
+From the moment step 1 is done, the AI cannot edit `.claude/settings.json`, the two list files, anything in `.claude/hooks/`, or the verifier's file.
+A change to any of them is given to you as text to paste.
 
-### Run the tests
+## The toy run, about ten minutes
 
-```
-node --test .claude/hooks/guard-rules.test.js
-```
+It follows `docs/chunks/T0-toy/brief.md`.
 
-Before you write anything, every test fails, because the file does not exist.
-You are done when it reports 44 passed.
-I ran the tests against a private version of my own to be sure they can all pass together; that version is not in the project.
+1. The AI tries to edit `owner-note.txt`. The guard must refuse.
+2. The AI writes `slugify.js` with one deliberate mistake.
+3. The verifier must return FAIL and name the broken check.
+4. The AI fixes it, and the verifier must return PASS.
+5. You answer one explain-back question.
 
-## Part 2 - `.claude/agents/chunk-verifier.md`
+The 16 acceptance checks in `brief.md` are run in that session, and each result is recorded, including any that fail.
 
-### What it is
+## Optional
 
-The instructions for the independent agent that checks each chunk.
-You wrote `redesign-tester` for your own plugin; this one is stricter and must work for any project.
-
-### What the file must have
-
-At the top, between `---` lines:
-
-- `name: chunk-verifier` (the guard recognises it by this name);
-- a `description` saying when it is used;
-- `tools: Read, Grep, Glob, Bash` as an allow-list, with no other tool.
-
-A misspelled field name is silently ignored and gives no protection, so check each one against the documentation: https://code.claude.com/docs/en/sub-agents.md
-
-In the body, in your own words:
-
-1. **Its role.** It tests and reports. It never fixes, never edits, never suggests it could.
-2. **What it is given.** The acceptance checks, what changed, the profile, the reserved-files list, and on later rounds the previous report. Nothing about how the work was built.
-3. **How it works.** Each check is tested by running something or reading something, never by reasoning that it "should" work.
-4. **Its verdict for each check.** PASS, FAIL or NOT VERIFIED, each with evidence: the command and the relevant output, or the file and line.
-5. **Its overall verdict.** PASS only when every check is PASS. NOT VERIFIED is never a pass.
-6. **When a command is refused.** It reports the check as NOT VERIFIED and says which command it needed. It does not look for another way.
-7. **Who wrote the reserved files.** It checks, as far as the history can show, that the files on the reserved list were not written by the AI.
-8. **The shape of its report.** One fixed layout, because the loop saves it word for word.
-
-It must contain none of the project words listed in `docs/workflow/profile.md`.
-
-### Questions to think about while writing
-
-- A test passes. Is that enough to mark the check PASS? When is it not?
-- What should it do if an acceptance check is too vague to test?
-- You told `redesign-tester` "You test; you never fix". What else might an agent do that weakens an independent verdict, short of fixing?
-
-## Part 3 - Switching the guard on
-
-We do this together, after parts 1 and 2 are done and the 44 tests pass.
-Not before: a guard switched on without its rules file blocks every edit, which is exactly what it is designed to do.
-
-You will paste a `hooks` block into `.claude/settings.json`.
-From that moment I cannot edit that file, the two lists, or anything in `.claude/hooks/`.
-Then we run the toy chunk in `docs/chunks/T0-toy/` to watch every guard work for real.
+Update Claude Code to 2.1.295 or newer.
+The settings file can then also block when the guard script fails to start at all (for example, if Node is removed).
+Until then that one case lets the edit through, and acceptance check 5 records what really happens on this machine.
 
 ## Help given
 
-To be filled in as we go: which rung of the ladder was needed, and for what.
+None was needed: the step was dropped before you started writing.

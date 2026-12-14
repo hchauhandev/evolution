@@ -4,7 +4,9 @@ Started 13 Dec 2026.
 Lane: full loop.
 Step 1 (Brief) passed on 13 Dec 2026.
 The design questions were handed to the AI (see `answers.md`), and you agreed the design, the split and the acceptance checks.
-The chunk is now at step 2; see `your-turn.md`.
+Step 2 (Your turn) was dropped for this chunk on 14 Dec 2026 at your request: the AI wrote the two files first given to you, and you review them.
+The reason and what is left are in `your-turn.md`.
+The chunk is now at step 4 (Verify), waiting for the guard to be switched on.
 
 ## Goal
 
@@ -231,8 +233,8 @@ CLAUDE.md                       a few lines, pointing at STATUS.md
 | File | Who | Why |
 |---|---|---|
 | `guard-rules.test.js` | AI, first | The tests are the contract. You get them before you write a line. |
-| `guard-rules.js` | **You** | The decision function: given the hook's input and the lists, allow or refuse. This is where you learn what a hook actually receives. |
-| `agents/chunk-verifier.md` | **You** | You have written a tester agent before. This one is stricter, and writing it teaches what an agent can and cannot be trusted with. |
+| `guard-rules.js` | AI (first planned as yours) | Changed on 14 Dec 2026. You read it; you did not write it. |
+| `agents/chunk-verifier.md` | AI (first planned as yours) | Changed on 14 Dec 2026. You read it; you did not write it. |
 | `guard.js` (input and output wrapper) | AI | Plumbing. |
 | `chunk` skill and its six step files | AI | |
 | `STATUS.md`, `profile.md`, `CLAUDE.md`, `.gitignore`, `settings.json` | AI | You then take ownership of `settings.json`. |
@@ -244,8 +246,11 @@ Only you can do:
 - Update Claude Code to 2.1.295 or newer, so the block-on-failure setting works.
 - Paste the reserved lines into `reserved-files.txt` when the step starts.
 
-One bootstrap problem, stated plainly: in this chunk the guard does not exist yet while you write it.
-So for W0 only, your two reserved files are protected by instruction, not by the hook.
+Why the split changed: the two files are workflow plumbing in JavaScript and Markdown.
+Your stated priority is the application first and the workflow second, and your own writing time belongs on the application's Java.
+So from here on, "Your turn" applies to the application's code, and workflow pieces are written by the AI and read by you.
+
+What this costs, stated plainly: no file in W0 was written by you, so acceptance check 16 ("all six steps") is met with step 2 recorded as dropped, not as done.
 
 ## Acceptance checks
 
