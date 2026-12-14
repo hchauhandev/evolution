@@ -600,8 +600,9 @@ Animation library rules:
 
 ### The workflow as its own project, after the product
 
-The AI workflow stays inside this repository and is used for every chunk.
-It is turned into its own GitHub project only after the product is finished and you judge the workflow good enough.
+The AI workflow is developed inside this repository and is used for every chunk.
+Since 14 Dec 2026 a clean copy of its generic pieces is also kept in its own private GitHub repository, `xlr8`, and synced after each chunk's retro.
+It is released as a public project only after the product is finished and you judge the workflow good enough.
 `WORKFLOW.md` section 7 has the detail.
 
 | Stage | Result |

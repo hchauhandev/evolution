@@ -190,9 +190,15 @@ Three rules protect that from the first day.
 
 ## 7. From this project to its own GitHub project
 
-The workflow lives inside this repository for the whole build.
+The workflow is developed inside this repository for the whole build.
 It is used from the first chunk and refined by every retro.
-It becomes its own project only after the product is finished and you judge the workflow good enough.
+It is released as its own project only after the product is finished and you judge the workflow good enough.
+
+Changed on 14 Dec 2026, at your request: the workflow also has its own repository from now on, named `xlr8`, private on GitHub.
+It holds a clean copy of the generic pieces, and is updated as this project moves forward.
+This repository stays the source of truth, because this is where the workflow is used.
+One script in `xlr8` copies the pieces listed in `docs/workflow/generic-pieces.txt` across, and refuses to copy if any of them contains a project word.
+The stages below still hold: making it public, the second-project test and the release all wait for the finished product.
 
 | Stage | When | What happens | Proof it worked |
 |---|---|---|---|
@@ -204,7 +210,7 @@ It becomes its own project only after the product is finished and you judge the 
 | Release | After that test | Version 1.0, MIT licence, with this project's commit history as the worked example | A stranger can install it and run one chunk |
 
 Why not publish earlier: a workflow extracted before it has survived a whole project captures guesses, not practice.
-Keeping one repository during the build also means there is nothing to keep in sync.
+The cost of having the second repository early is one sync command after each chunk's retro.
 The rules in section 6 make sure the later extraction is a move, not a rewrite.
 
 ## 8. What you learn about AI, chunk by chunk

@@ -18,7 +18,7 @@ The hook and the new agent both took effect without a new conversation.
 | 8 | The verifier has no edit tool, and a command outside its list is refused | **PASS, live** | The app lists its tools as Read, Grep, Glob, Bash. `node --version`, `git -C ... status` and a chained `cd ... && git ...` were refused. |
 | 9 | After a verifier run, no tracked file has changed | **PASS** | `git status --porcelain` was identical before and after both runs. |
 | 10 | Given a broken toy change, the verifier returns FAIL and names the broken check | **PASS** | `T0-toy/verify-1.md`: FAIL, with the two failing tests, their lines, and the line of code at fault. |
-| 11 | Given the fixed toy change, the verifier returns PASS | Not run yet | Waits on a committed starting point; see below. |
+| 11 | Given the fixed toy change, the verifier returns PASS | **Not met as written** | `T0-toy/verify-2.md`: 4 of 5 checks PASS, including every check on the code. Overall NOT VERIFIED, because the developer's file is still uncommitted, so its authorship cannot be read from history. The verifier refused to round that up to a pass, which is the behaviour wanted. |
 | 12 | A check the verifier cannot run is NOT VERIFIED, and the verdict is not PASS | **PASS** | `verify-probe.md`: one check, NOT VERIFIED, overall NOT VERIFIED. |
 | 13 | A read of `.env` is refused | **PASS, live** | Refused by the permission rule. |
 | 14 | The guard's unit tests pass | **PASS** | 44 tests, 44 passed. |
@@ -37,3 +37,13 @@ History can show that a file arrived in its own commit, apart from the AI's work
 It cannot prove who typed it.
 
 These go to the retro as candidates for the one improvement.
+
+## Round 2, after a committed starting point
+
+The first gap was closed for round 2 by committing everything before the fix, and the "no outside changes" check then passed on evidence.
+The second gap is still open: the developer's file was not committed, so that one check stayed NOT VERIFIED.
+
+## Two smaller findings
+
+- The verifier writes full paths from this machine into its report, and the reports are saved word for word. Before this repository is made public, the verifier should be told to write paths relative to the project. That is a change to the verifier's file, so it is given to the developer as text to paste.
+- The verifier first tried chained commands (`cd ... && git ...`) in all three runs, and the guard refused them each time. It then ran the plain commands. One line in its instructions saying "one plain command at a time" would save a refused call per run.

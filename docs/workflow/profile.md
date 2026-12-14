@@ -24,7 +24,12 @@ New to building skills, agents and hooks beyond one published plugin.
 | Full check | `node --test .claude/hooks/guard-rules.test.js` | W0 |
 | Toy chunk check | `node --test examples/toy-chunk/slugify.test.js` | W0, removed after the toy run |
 
+| Sync the workflow's own repository | `node ../xlr8/scripts/sync-from-project.js .` then commit and push in `../xlr8` | W0 |
+
 The build, format, test and run commands for the application are added in chunks 0 and 1.
+
+The sync is run after each chunk's retro, and whenever a generic piece changes.
+It also performs the "no project words" check on the generic pieces, and copies nothing if the check fails.
 
 ## Saving work
 
