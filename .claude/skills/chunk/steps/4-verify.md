@@ -15,7 +15,7 @@ The verifier must judge the work, not the story of the work.
 1. Record the working tree: run `git status --porcelain` and keep the output.
 2. Launch the `chunk-verifier` agent. Give it only:
    - the acceptance checks, copied from the brief;
-   - what changed (the range of commits, or the list of files);
+   - the chunk's starting commit from the status row, and the builder's commits since then. Give commit ids, not a description: a statement such as "those changes were there before" is a claim, and the verifier will not accept it;
    - the path of the profile;
    - the path of the reserved-files list as it stood in step 2, to confirm who wrote those files;
    - on a later round, the previous `verify-N.md`.

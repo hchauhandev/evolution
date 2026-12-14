@@ -35,6 +35,7 @@ The loop has two aims at once: working code of high quality, and a developer who
 
 - **A gate needs an artifact.** A written answer, the developer's own file, or a run that passed. A "yes" or "looks good" never passes a gate.
 - **One chunk at a time.** No work from a later chunk is done early.
+- **A chunk starts from a commit.** Before step 2 the working tree is clean, and the starting commit is written in the chunk's status row. While the chunk is open, nothing that belongs to other work is committed. The verifier can only judge "what this chunk changed" if that has a beginning it can see.
 - **Reserved files are the developer's.** Never edit a file listed in `docs/workflow/reserved-files.txt`, by any tool. To help with one, ask a question or give a hint.
 - **The guard's files are the developer's.** Never edit the two list files in `docs/workflow/`, anything in `.claude/hooks/`, `.claude/settings.json`, or the verifier's instructions. Propose the exact text and let the developer paste it.
 - **The builder never grades its own work.** Verification is done by the `chunk-verifier` agent, which is told nothing about how the work was built.

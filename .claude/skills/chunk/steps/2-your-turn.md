@@ -37,6 +37,6 @@ Let the developer make the change.
 
 - The reserved files were written by the developer.
 - Their tests pass, using the command from the profile.
-- The developer has saved their work the way the project does it (for example, their own commit).
+- The developer has saved their work themselves, in a commit that holds only their files, before the AI builds anything. The verifier reads who wrote a file from the history, and a file with no history of its own cannot be checked.
 
 Then ask the developer to clear those lines from `docs/workflow/reserved-files.txt`, and update the status row to step 3.
