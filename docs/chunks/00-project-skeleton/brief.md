@@ -77,8 +77,8 @@ A yes or a change is enough.
 - **P5:** Maven with the Maven Wrapper.
 - **P6:** Java 17 now, moving to Java 25 in the deploy chunk.
 
-And one yes or no: in W0 you asked me to commit my own work in small commits.
-Shall I do the same in chunk 0?
+Already answered on 14 Dec 2026: you asked me to commit and push the work as we go, so I commit my own work in small commits in this chunk too.
+Your own files stay yours to commit.
 
 ## Design questions
 

@@ -1,4 +1,8 @@
-# Chunk W0 - acceptance checks, results so far
+# Chunk W0 - acceptance checks, final results
+
+13 of 16 met: 10 live, 3 by hand runs of the script only.
+Not met: 3, 11 and 16.
+The chunk was closed by the developer on 14 Dec 2026 with these open; see `record.md`.
 
 Run on 14 Dec 2026, in the conversation where the guard was switched on.
 The hook and the new agent both took effect without a new conversation.
@@ -8,7 +12,7 @@ The hook and the new agent both took effect without a new conversation.
 
 | # | Check | Result | Evidence |
 |---|---|---|---|
-| 1 | The `chunk` skill with no arguments reports the current chunk and step | Not run yet | |
+| 1 | The `chunk` skill with no arguments reports the current chunk and step | **PASS, live** | Run with `status` on 14 Dec 2026: the skill loaded and pointed at the status file, which gave W0 at step 4 and chunk 0 at step 1. |
 | 2 | An AI edit to a reserved file is refused, and the message names the file | **PASS, live** | The edit to `examples/toy-chunk/owner-note.txt` was refused: "is reserved for the developer". A shell command naming the file was refused too. |
 | 3 | With the reserved list empty, the same edit succeeds | Not run yet | Needs the line removed from the list, which only the developer can do. Covered by a unit test. |
 | 4 | With the reserved list missing, the edit is refused with what to fix | Script only | Covered by a unit test and a hand run. Not run live, because the AI cannot remove the list. |
@@ -23,7 +27,7 @@ The hook and the new agent both took effect without a new conversation.
 | 13 | A read of `.env` is refused | **PASS, live** | Refused by the permission rule. |
 | 14 | The guard's unit tests pass | **PASS** | 44 tests, 44 passed. |
 | 15 | The generic pieces contain no project words | **PASS** | Whole-word search over the files in `generic-pieces.txt` found none. |
-| 16 | One toy chunk has run through all six steps | Not done yet | Steps 4 to 6 of the toy chunk remain. |
+| 16 | One toy chunk has run through all six steps | **Not met** | The toy chunk has its brief and three verifier reports. It has no answers, explain-back, record or retro of its own; W0's own files cover those. |
 
 ## Two gaps the verifier found in the loop itself
 

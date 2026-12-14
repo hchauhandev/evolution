@@ -6,8 +6,8 @@ A row changes in the same change as the step's file.
 
 | Chunk | Lane | Step | Gate | Waiting on | Verifier rounds | Last commit |
 |---|---|---|---|---|---|---|
-| W0 - workflow foundation | full | 4 - Verify | The toy chunk run with the guard switched on, and the 16 acceptance checks recorded | **You**: decide whether W0 closes with the toy run as it stands (three rounds, no single PASS, reasons in `W0-workflow-foundation/acceptance-checks.md`), and answer the one explain-back question asked in chat on 14 Dec 2026. Then the AI writes the record and the retro. | 3 (toy: FAIL as intended; NOT VERIFIED on authorship; FAIL because the AI committed other work inside the toy's range) | see `git log` |
-| 0 - project skeleton | full | 1 - Brief | Your written answers, and your agreement to the design, the split and the acceptance checks | **You**: answer the four design questions and the three yes/no items in `00-project-skeleton/brief.md`. Chat is fine. | 0 | not committed yet |
+| W0 - workflow foundation | full | **Done** (closed 14 Dec 2026) | Closed by the developer with gates open: no single verifier PASS, no explain-back, no learning notes. 13 of 16 acceptance checks met. See `W0-workflow-foundation/record.md`. | Nobody | 3 on the toy chunk | see `git log` |
+| 0 - project skeleton | full | 1 - Brief | Your written answers, and your agreement to the design, the split and the acceptance checks | **You**: answer the four design questions and the two plan confirmations (Maven Wrapper, Java 17) in `00-project-skeleton/brief.md`. Chat is fine. | 0 | starting commit is recorded when step 1 passes |
 
 ## Log
 
@@ -23,3 +23,4 @@ A row changes in the same change as the step's file.
 - 14 Dec 2026 - This repository was created on GitHub as private and pushed, at the developer's request.
 - 14 Dec 2026 - Toy verifier round 3, after the developer committed his own file: authorship passed; "no outside changes" failed, because the AI's records commit sat inside the toy's range. Three rounds without a PASS, so the loop stops and the decision goes to the developer.
 - 14 Dec 2026 - Chunk 0 step 1 (Brief) opened at the developer's request, while W0 waits. The brief holds the concept and four design questions; the design is not revealed yet.
+- 14 Dec 2026 - W0 closed by the developer's decision after three verifier rounds. Steps 5 and 6 written by the AI: `record.md`, `recall.md`, `retro.md`. The one improvement: a chunk starts from a commit, and the developer's files are committed before the build. The developer also said yes to the AI committing its own work.

@@ -17,12 +17,18 @@ Knows Spring Boot from coursework, and is building a full project in it from scr
 Writes plain JavaScript.
 New to building skills, agents and hooks beyond one published plugin.
 
+## The split
+
+The files reserved for the developer are application code only.
+The workflow's own tooling (skills, agents, hooks, scripts) is written by the AI and read by the developer.
+A chunk with no application code has no "your turn" step.
+
 ## Commands
 
 | Purpose | Command | Since |
 |---|---|---|
 | Full check | `node --test .claude/hooks/guard-rules.test.js` | W0 |
-| Toy chunk check | `node --test examples/toy-chunk/slugify.test.js` | W0, removed after the toy run |
+| Toy chunk check | `node --test examples/toy-chunk/slugify.test.js` | W0, kept with the toy chunk as the worked example of a verifier run |
 
 | Sync the workflow's own repository | `node ../xlr8/scripts/sync-from-project.js .` then commit and push in `../xlr8` | W0 |
 
