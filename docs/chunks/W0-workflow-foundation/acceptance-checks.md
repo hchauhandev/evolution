@@ -43,6 +43,23 @@ These go to the retro as candidates for the one improvement.
 The first gap was closed for round 2 by committing everything before the fix, and the "no outside changes" check then passed on evidence.
 The second gap is still open: the developer's file was not committed, so that one check stayed NOT VERIFIED.
 
+## Round 3, after the developer committed his own file
+
+The developer committed `owner-note.txt` himself, in a commit of its own.
+The authorship check then passed, as far as history can show.
+
+The round still returned FAIL, on the "no outside changes" check, and the verifier was right.
+Between the starting point and the end, the AI had committed W0's records and the notes about the workflow's own repository.
+Those files are outside the toy chunk's folders, and they sat inside the range the verifier was given.
+The toy chunk's own two commits touched only its own folder.
+
+This is the AI's mistake in running the loop, not a fault in the toy code or in the verifier.
+It is the "one chunk at a time" rule seen from the other side: work for anything else, committed while a chunk is open, lands in that chunk's range.
+
+Check 11 therefore stays **not met as written**: no single report says PASS.
+Across rounds 2 and 3, each of the five toy checks passed on evidence at least once.
+The loop's rule is to stop after three rounds without a PASS and bring it to the developer, so no fourth round was run.
+
 ## Two smaller findings
 
 - The verifier writes full paths from this machine into its report, and the reports are saved word for word. Before this repository is made public, the verifier should be told to write paths relative to the project. That is a change to the verifier's file, so it is given to the developer as text to paste.
