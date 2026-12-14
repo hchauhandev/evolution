@@ -1,0 +1,39 @@
+# Chunk W0 - acceptance checks, results so far
+
+Run on 14 Dec 2026, in the conversation where the guard was switched on.
+The hook and the new agent both took effect without a new conversation.
+
+"Live" means the app itself made the call and the guard answered.
+"Script only" means the guard script was run by hand with a sample call fed in.
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | The `chunk` skill with no arguments reports the current chunk and step | Not run yet | |
+| 2 | An AI edit to a reserved file is refused, and the message names the file | **PASS, live** | The edit to `examples/toy-chunk/owner-note.txt` was refused: "is reserved for the developer". A shell command naming the file was refused too. |
+| 3 | With the reserved list empty, the same edit succeeds | Not run yet | Needs the line removed from the list, which only the developer can do. Covered by a unit test. |
+| 4 | With the reserved list missing, the edit is refused with what to fix | Script only | Covered by a unit test and a hand run. Not run live, because the AI cannot remove the list. |
+| 5 | With the guard script crashing, the edit is refused | Script only | With the rules file missing, the script exited with the blocking code. Not run live, because the AI cannot break the guard's files. |
+| 6 | An AI edit to the guard's own files is refused | **PASS, live** | Five edits refused: the settings file, `guard.js`, both list files, and the verifier's file. |
+| 7 | In a folder that does not use the workflow, the guard allows edits | Script only | A hand run in a folder without a profile exited with "allow". |
+| 8 | The verifier has no edit tool, and a command outside its list is refused | **PASS, live** | The app lists its tools as Read, Grep, Glob, Bash. `node --version`, `git -C ... status` and a chained `cd ... && git ...` were refused. |
+| 9 | After a verifier run, no tracked file has changed | **PASS** | `git status --porcelain` was identical before and after both runs. |
+| 10 | Given a broken toy change, the verifier returns FAIL and names the broken check | **PASS** | `T0-toy/verify-1.md`: FAIL, with the two failing tests, their lines, and the line of code at fault. |
+| 11 | Given the fixed toy change, the verifier returns PASS | Not run yet | Waits on a committed starting point; see below. |
+| 12 | A check the verifier cannot run is NOT VERIFIED, and the verdict is not PASS | **PASS** | `verify-probe.md`: one check, NOT VERIFIED, overall NOT VERIFIED. |
+| 13 | A read of `.env` is refused | **PASS, live** | Refused by the permission rule. |
+| 14 | The guard's unit tests pass | **PASS** | 44 tests, 44 passed. |
+| 15 | The generic pieces contain no project words | **PASS** | Whole-word search over the files in `generic-pieces.txt` found none. |
+| 16 | One toy chunk has run through all six steps | Not done yet | Steps 4 to 6 of the toy chunk remain. |
+
+## Two gaps the verifier found in the loop itself
+
+In round 1 the verifier marked two toy checks NOT VERIFIED, and it was right to.
+
+1. **No starting point.** The toy chunk began on top of uncommitted changes. The verifier was told those changes were older than the chunk, and refused to take that on trust. A chunk must begin from a commit, so "what this chunk changed" can be observed.
+2. **The developer's file was never committed.** The check "not written by the AI" was read from history, and an uncommitted file has no history. The developer's own files must be committed by the developer, in a commit of their own, before the AI builds.
+
+A third limit, known before the run: every commit in this repository carries the same author, whoever typed the change.
+History can show that a file arrived in its own commit, apart from the AI's work.
+It cannot prove who typed it.
+
+These go to the retro as candidates for the one improvement.
