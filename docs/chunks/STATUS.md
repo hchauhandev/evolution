@@ -7,7 +7,7 @@ A row changes in the same change as the step's file.
 | Chunk | Lane | Step | Gate | Waiting on | Verifier rounds | Last commit |
 |---|---|---|---|---|---|---|
 | W0 - workflow foundation | full | **Done** (closed 14 Dec 2026) | Closed by the developer with gates open: no single verifier PASS, no explain-back, no learning notes. 13 of 16 acceptance checks met. See `W0-workflow-foundation/record.md`. | Nobody | 3 on the toy chunk | see `git log` |
-| 0 - project skeleton | full | 1 - Brief | Your written answers, and your agreement to the design, the split and the acceptance checks | **You**: answer the four design questions and the two plan confirmations (Maven Wrapper, Java 17) in `00-project-skeleton/brief.md`. Chat is fine. | 0 | starting commit is recorded when step 1 passes |
+| 0 - project skeleton | full | 1 - Brief (design shown) | Your agreement to the design, the split and the acceptance checks. Doing your part counts as agreeing. | **You**: read the Design section of `00-project-skeleton/brief.md`, then follow "Your part, step by step" there: reserve, generate on start.spring.io, copy in, run, commit. | 0 | starting commit is recorded when step 2 opens |
 
 ## Log
 
@@ -24,3 +24,5 @@ A row changes in the same change as the step's file.
 - 14 Dec 2026 - Toy verifier round 3, after the developer committed his own file: authorship passed; "no outside changes" failed, because the AI's records commit sat inside the toy's range. Three rounds without a PASS, so the loop stops and the decision goes to the developer.
 - 14 Dec 2026 - Chunk 0 step 1 (Brief) opened at the developer's request, while W0 waits. The brief holds the concept and four design questions; the design is not revealed yet.
 - 14 Dec 2026 - W0 closed by the developer's decision after three verifier rounds. Steps 5 and 6 written by the AI: `record.md`, `recall.md`, `retro.md`. The one improvement: a chunk starts from a commit, and the developer's files are committed before the build. The developer also said yes to the AI committing its own work.
+
+- 14 Dec 2026 - Chunk 0: all four design questions and both plan confirmations delegated to the AI, recorded in `00-project-skeleton/answers.md`. The design, the split and 12 acceptance checks are in the brief. Waiting for the developer to agree and generate the project.

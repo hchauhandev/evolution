@@ -72,7 +72,7 @@ On this machine:
 ## Two proposals from the plan to confirm
 
 Both shape what you tick on the generator's page.
-A yes or a change is enough.
+Both were delegated to the AI on 14 Dec 2026 and are confirmed in the Design section.
 
 - **P5:** Maven with the Maven Wrapper.
 - **P6:** Java 17 now, moving to Java 25 in the deploy chunk.
@@ -111,15 +111,174 @@ Which would you pick for this chunk, and why?
 
 ## Design
 
-Revealed after your answers.
+Decided by the AI on 14 Dec 2026, because you delegated all four questions and both confirmations (see `answers.md`).
+Change any of them before you generate the project; after that, Q1 and Q2 become costly to change.
 
-## Split and acceptance checks
+| Question | Choice | Whose |
+|---|---|---|
+| P5 | Maven with the Maven Wrapper | AI, delegated |
+| P6 | Java 17 now, Java 25 at the deploy chunk | AI, delegated |
+| Q1 | The app sits at the top of the repository | AI, delegated |
+| Q2 | Base package `io.github.hchauhandev.astrotracker` | AI, delegated |
+| Q3 | Only the starters chunk 0 needs: Spring Web and Actuator | AI, delegated |
+| Q4 | Actuator's ready-made health address | AI, delegated |
 
-Written with the design, after your answers.
-What is already certain from the plan:
+### Q1 - Where the app sits: at the top
 
-- **You:** create the public GitHub repository, and generate the project on start.spring.io yourself with this brief beside you. This is application work, so it is yours.
-- **AI:** explains every generated file, and adds the README, the MIT licence file and the `docs/` folders.
+`pom.xml` goes next to `PLAN.md`.
+
+- The plan has one app that serves both the API and the front end, so there is one thing to build.
+- Every tool looks at the top first: your editor, `./mvnw`, GitHub Actions in chunk 1, and Cloud Run in chunk 3. With an `app/` folder, each of them needs an extra setting.
+- The workflow's files already live in their own folders (`.claude/` and `docs/`), so they do not mix with the code.
+
+What the other choice costs: an `app/` folder would only pay off if a second app joined the repository, and the plan has none.
+
+### Q2 - Base package: `io.github.hchauhandev.astrotracker`
+
+Maven group: `io.github.hchauhandev`. Artifact: `astro-tracker`.
+
+Java's convention is a web address you control, written backwards.
+GitHub gives every account the address `<name>.github.io`, so `io.github.<name>` is the accepted choice for people without their own domain, and it matches where the code lives.
+A package name cannot contain a dash, so the artifact `astro-tracker` becomes `astrotracker` in the package.
+
+Why it is costly to change later: the package is written at the top of every Java file and in every import, it is the folder path under `src/main/java`, and the architecture test in chunk 1 and the logging settings will name it.
+Renaming it later touches every file in the project in one commit, which makes the history hard to read.
+
+### Q3 - Starters: only what this chunk needs
+
+Tick **Spring Web** and **Spring Boot Actuator**, and nothing else.
+
+This follows from the one idea in the concept section: the dependencies decide how the app behaves.
+
+- With the database starter present and no database set up, the app does not start. Auto-configuration finds the database library, looks for a connection address, finds none, and stops with "Failed to configure a DataSource".
+- With the security starter present, every address asks for a login from the first run, with a password printed in the console.
+
+So each starter is added in the chunk that sets it up: the database in chunk 2, security and Google sign-in in chunk 4.
+You then see what each one changes, one at a time.
+
+### Q4 - The test address: Actuator's health address
+
+`http://localhost:8080/actuator/health` replies `{"status":"UP"}` with no code written.
+
+- It is the address the hosting platform will call in chunk 3 to decide whether the app is alive, so it is needed anyway.
+- The first hand-written controller belongs to chunk 1, where it is built with its tests and the error format from the first line. A throwaway controller now would be written once in a hurry and then rewritten.
+
+One safety point: Actuator has many more addresses, and some show settings.
+Only `health` will be open over the web, set explicitly in `application.properties`, and a test will prove that another Actuator address is closed.
+
+### Smaller choices
+
+- Settings file format: `.properties`, the generator's default and the format your course uses.
+- Packaging: `jar`. The app carries its own web server.
+- No DevTools yet. It is added when front-end work starts in chunk 8.
+
+### What is already done
+
+- **The GitHub repository exists.** It was created on 14 Dec 2026 as **private**, at your request, and everything so far is pushed. The plan says public; that switch is yours to make, and it is not part of this chunk's gate.
+- Before it goes public, the saved verifier reports need their machine paths removed.
+- GitHub's secret scanning and push protection are, from memory, free for public repositories only. I will check that in the build step and switch them on when the repository goes public.
+
+### Honest limits
+
+- The exact behaviour of Actuator's defaults in Spring Boot 4.2 is checked in the build step, not assumed from older versions.
+- Nothing is deployed in this chunk. "It runs" means it runs on your machine.
+
+## Split: who does what
+
+| Part | Who | Why |
+|---|---|---|
+| Generate the project on start.spring.io and bring it into this folder | **You** | This is the application's first code, and choosing each option is how the layout becomes yours. |
+| Commit the generated files, in a commit of your own | **You** | The loop's rule since W0: your files arrive in your own commit, before I build. |
+| Run the app and open the health address | **You** | The demo is always yours. |
+| Ignore rules for Java build output | AI | |
+| `application.properties`: open only the health address | AI | |
+| A test that the health address replies and another Actuator address does not | AI | |
+| `README.md`, the MIT `LICENSE`, the `docs/` folders | AI | |
+| The build and run commands in the project profile | AI | |
+
+### Your part, step by step
+
+Run the commands in PowerShell, where the prompt starts with `PS`.
+In a Command Prompt window, type `powershell` first.
+
+1. Reserve the generated files, so I cannot write them for you:
+
+   ```powershell
+   Add-Content docs/workflow/reserved-files.txt "pom.xml","src/"
+   ```
+
+2. Open https://start.spring.io and set exactly this:
+
+   | Field | Value |
+   |---|---|
+   | Project | **Maven** (the page starts on Gradle) |
+   | Language | Java |
+   | Spring Boot | 4.2.0 |
+   | Group | `io.github.hchauhandev` |
+   | Artifact | `astro-tracker` |
+   | Name | `astro-tracker` |
+   | Description | `A free community web app for tracking a long-term plan as a themed journey` |
+   | Package name | `io.github.hchauhandev.astrotracker` (the page fills this in by itself with a different spelling; correct it) |
+   | Packaging | Jar |
+   | Configuration | Properties |
+   | Java | 17 |
+   | Dependencies | **Spring Web** and **Spring Boot Actuator**, nothing else |
+
+3. Press Generate. A zip file downloads.
+4. Extract the zip anywhere. Inside is a folder named `astro-tracker`.
+5. Copy everything **inside** that folder into this project folder. When Windows asks about `.gitignore` and `.gitattributes`, choose **Skip**: this project already has its own, and I add the Java lines to them.
+6. Start the app from this folder:
+
+   ```powershell
+   .\mvnw spring-boot:run
+   ```
+
+   The first run downloads Maven and the libraries, so it takes a few minutes.
+   Then open `http://localhost:8080/actuator/health` in the browser.
+   Stop the app with Ctrl+C.
+
+7. Commit your files:
+
+   ```powershell
+   git add pom.xml mvnw mvnw.cmd .mvn src
+   ```
+
+   ```powershell
+   git commit -m "feat: add the generated Spring Boot project"
+   ```
+
+Then tell me it is done.
+If anything looks different from this list, stop and tell me what you see.
+
+While you do this, read the generated files once.
+The explain-back at the end asks what each top-level file is for.
+
+## Acceptance checks
+
+The independent verifier tests this list.
+
+1. `./mvnw verify` finishes successfully.
+2. A test in the project asserts that `GET /actuator/health` answers with status 200 and a body whose status is `UP`, and it passes in that run.
+3. A test in the project asserts that `GET /actuator/env` answers with status 404, and it passes in that run.
+4. `pom.xml` names `spring-boot-starter-parent` version `4.2.0`, Java version `17`, group `io.github.hchauhandev` and artifact `astro-tracker`.
+5. The only Spring Boot starters in `pom.xml` are the web one, the Actuator one and their test partners.
+6. The class with the `main` method is in the package `io.github.hchauhandev.astrotracker`.
+7. `application.properties` sets `management.endpoints.web.exposure.include=health`.
+8. After `./mvnw verify`, `git status` shows no build output as changed or untracked.
+9. `pom.xml` and the class with the `main` method arrive in a commit that holds only generated files, made before the builder's commits.
+10. `LICENSE` holds the MIT licence text, and `README.md` says how to start the app.
+11. `docs/decisions/`, `docs/diagrams/`, `docs/patterns.md` and `docs/learning-log.md` exist.
+12. `HANDOFF-full.md` is not tracked by git.
+
+Checked by you, not by the verifier: the app starts with `./mvnw spring-boot:run`, and the health address shows `{"status":"UP"}` in your browser.
+
+One line for you to paste when the build step starts, so the verifier may run the check:
+
+```
+./mvnw verify
+```
+
+It goes into `docs/workflow/verifier-commands.txt`.
 
 The AI topic that rides along with this chunk is small: what belongs in a project's instruction file, and why a short one works better than a long one.
 
