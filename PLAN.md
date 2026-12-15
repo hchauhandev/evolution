@@ -54,6 +54,8 @@ The plan is built so the code can be shown with pride: the same concepts your LL
 | L21 | AI inside the product, in four workflows: the plan builder, the rework assistant, the quick log and the MCP server. The model only ever proposes; our code checks and decides. The engine, the stars and the journey position never use AI. The copy-and-paste route of L5 always stays. |
 | L22 | A coach chatbot is added later, for your own learning and not as a product requirement. It is chunk 19 and is scoped when we reach it. |
 | L23 | You are learning how AI is integrated into software systems, starting from no knowledge of it. This is a learning goal of its own, not only a matter of who types the code. In the AI chunks the AI is your mentor, not your builder: it teaches each concept from the ground up, points to good documentation and articles, and reviews the code you write. The concepts and their order are in `docs/ai-learning/concept-map.md`, and the mentoring rules are in the `ai-mentor` skill. Decided 15 Dec 2026. |
+| L24 | The chunks stay in the order written. The database, the deploy and sign-in come before the AI chunks 5A and 6A. Decided 15 Dec 2026. |
+| L25 | The Spring Boot 4 version is chosen so that Spring AI supports it. The exact version is checked against Spring AI's documentation in chunk 0's brief, before the project is generated, and the newest supported one is used. Decided 15 Dec 2026. |
 
 ### Proposed by me (please confirm or change)
 
@@ -63,12 +65,12 @@ The plan is built so the code can be shown with pride: the same concepts your LL
 | P3 | Sign-in is Google only, through Spring Security, with a server-side session. | No passwords to store, no emails to send. Section 7 explains where JWT fits. |
 | P4 | PostgreSQL everywhere: Docker on your laptop, Neon (free) in production. | Same database in both places means fewer surprises. |
 | P5 | Maven with the Maven Wrapper (`mvnw`). | Most common build tool in Java interviews. Nothing extra to install. |
-| P6 | Start on the installed Java 17. Move to Java 25 in the deploy chunk. | Spring Boot 4.2 runs on Java 17. Java 25 is only needed for faster startup. |
+| P6 | Start on the installed Java 17. Move to Java 25 in the deploy chunk. | Spring Boot 4 runs on Java 17. Java 25 is only needed for faster startup. |
 | P8 | The plan engine is plain Java with no Spring inside it. | It is the heart of the product and must be easy to test and explain. |
 | P9 | No "working days" setting. Whenever the user opens the app, Today shows the next piece of work. | You said no weekday is a rest day. |
 
 | P11 | Every AI call goes through one interface of our own, with a switch that turns AI off. | The provider can be swapped, tests run without a network, and the app never depends on AI being up. |
-| P12 | The first model call is written by hand with `RestClient`. Spring AI is adopted afterwards only if it supports our Spring Boot version and makes the code simpler. | You see what a model call really is before a library hides it. Spring AI 2.0 is built for Spring Boot 4.0 and 4.1; support for 4.2 is checked in chunk 5A. |
+| P12 | The first model call is written by hand with `RestClient`. Spring AI is adopted afterwards only if it supports our Spring Boot version and makes the code simpler. | You see what a model call really is before a library hides it. Spring AI is not required: a model call is a web request, and the interface in P11 lets the hand-written client stay if Spring AI does not earn its place. The Spring Boot version is picked to match Spring AI (L25). |
 | P13 | The model provider, and who pays for the calls, are decided in chunk 5A after measuring what one plan costs. Limits live in our own code: a daily limit per user and a monthly ceiling. | A cloud budget alert only sends an email. It does not stop spending. |
 | P14 | A plain notice says what is sent to the model provider. Nothing is sent until the user chooses an AI feature. | People's goals are personal. |
 
@@ -780,6 +782,6 @@ All answered on 13 Dec 2026: hosting with a card on file (L14), public repositor
 Opened on 15 Dec 2026 by adding AI to the product:
 
 1. **Confirm or change P11 to P14.**
-2. **The order of the chunks.** The AI chunks are written above in the order their needs allow: 5A and 6A come after sign-in and the importer. The other choice is to bring the plan format (5), the first model call (5A) and a local version of the plan builder (6A) forward, right after chunk 1, and do the database, the deploy and sign-in after them. That puts AI work into December, and it delays the first deploy by about three chunks.
+2. **The order of the chunks.** Answered on 15 Dec 2026: the order stays as written (L24).
 
 Design questions inside a chunk are asked in that chunk's brief.
