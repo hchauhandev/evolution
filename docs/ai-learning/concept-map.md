@@ -11,7 +11,7 @@ It is not machine-learning theory or model training.
 
 | # | Concept | The question it answers | State |
 |---|---|---|---|
-| 0.1 | A model as a system component | What is it, seen from a backend? Text in, text out, nothing remembered between calls. | not started |
+| 0.1 | A model as a system component | What is it, seen from a backend? Text in, text out, nothing remembered between calls. | in progress - first half taught 15 Dec 2026, waiting on the developer's prediction and chat experiment |
 | 0.2 | Tokens | What does a model actually read and write, and why does everything get counted in tokens? | not started |
 | 0.3 | The context limit | How much can go into one call, and what happens at the edge? | not started |
 | 0.4 | Why two runs differ | Where does the randomness come from, and what does "temperature" change? | not started |
