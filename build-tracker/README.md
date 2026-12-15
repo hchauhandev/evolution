@@ -15,6 +15,19 @@ From a terminal, the same thing is:
 node build-tracker/server.js --open
 ```
 
+## Start it with Windows
+
+Double-click `autostart-on.cmd` once.
+From then on the tracker starts by itself each time you sign in, as a minimised window named "Build tracker", without opening the browser.
+The page is then always at `http://localhost:4310`.
+
+It works by adding one shortcut, "Astro build tracker", to your Windows Startup folder.
+Nothing else on the computer is changed.
+
+- To stop the tracker for now, close the "Build tracker" window.
+- To stop it from starting by itself, double-click `autostart-off.cmd`.
+- If this folder is moved or renamed, run `autostart-on.cmd` again, because the shortcut points at the old place.
+
 ## How it works
 
 - The page shows one stage at a time, as tiles.
@@ -46,6 +59,8 @@ Every tile needs an `id` that no other tile uses, and a `kind` that is `learn` o
 | `tracker-store.js` | The rules for changing and checking the data |
 | `tracker-store.test.js` | Tests for those rules |
 | `start-tracker.cmd` | Starts the server and opens the page |
+| `autostart-on.cmd` | Makes the tracker start each time you sign in to Windows |
+| `autostart-off.cmd` | Undoes that |
 
 ## Tests
 
