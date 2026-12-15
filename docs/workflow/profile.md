@@ -23,6 +23,10 @@ The files reserved for the developer are application code only.
 The workflow's own tooling (skills, agents, hooks, scripts) is written by the AI and read by the developer.
 A chunk with no application code has no "your turn" step.
 
+In the chunks that put AI into the product (5A, 6A, 11A, 12A, 18, 19 in `PLAN.md`), the developer writes all the code that touches a model.
+The AI is the mentor there: concept first, then a reading list of official documentation and good articles with every link checked that day, then the work in small steps, then review by questions and hints.
+It writes code in those chunks only when asked.
+
 ## Commands
 
 | Purpose | Command | Since |

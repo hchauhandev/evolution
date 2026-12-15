@@ -10,7 +10,9 @@ How AI is used to build this is described in `WORKFLOW.md`; this file describes 
 A free community web app for people working through a long-term plan.
 The user describes their goal to any AI chat tool using our generic prompt, gets a plan file back, and gives that file to our app.
 The app turns the file into a daily tracker with a themed journey (first theme: the life of a star).
-There is no AI inside the app.
+
+Since 15 Dec 2026 the app also uses AI itself, in four places: building a plan inside the app, refitting a plan, turning a typed line into a log entry, and letting the user's own AI tool talk to the tracker.
+The copy-and-paste route stays, and the whole app works with AI switched off.
 
 What makes it different:
 
@@ -32,7 +34,7 @@ The plan is built so the code can be shown with pride: the same concepts your LL
 | L1 | Free community tool. No pricing, no revenue goal. |
 | L2 | Backend is Java Spring Boot. Front end is plain HTML, CSS and JavaScript. No front-end framework. |
 | L3 | Free hosting and free database. |
-| L4 | No AI inside the app for now. The design must not block adding it later. |
+| L4 | Changed on 15 Dec 2026. Was: no AI inside the app for now. Now: AI is used inside the app in the four places named in L21. |
 | L5 | Plan creation is "our prompt + the user's own AI tool + a file given to our app". This is the first and main way in. |
 | L6 | Themes follow one fixed structure. You create theme content yourself with AI. No community theme packs. |
 | L7 | Show only true, positive things. No broken streaks, no red, no "missed" labels. "Tasks to go" is shown gently. |
@@ -48,7 +50,10 @@ The plan is built so the code can be shown with pride: the same concepts your LL
 | L17 | The journey's stage follows the share of work done. Each theme's storyline decides how many stages it has, so the number differs between themes (seven for the star's life). Our prompt has the user's work divided into that many stages, and the user may name the stages themselves. |
 | L18 | The plan file is JSON text, pasted or uploaded as a `.json` file. The importer is built so another file type can be added later. |
 | L19 | The public repository carries the MIT licence. |
-| L20 | The optional chunks (16, 17, 18) are decided when we reach them, not now. |
+| L20 | Changed on 15 Dec 2026. Chunks 17 and 18 are now part of the plan, because the MCP server needs them. Chunk 16 is still decided when we reach it. |
+| L21 | AI inside the product, in four workflows: the plan builder, the rework assistant, the quick log and the MCP server. The model only ever proposes; our code checks and decides. The engine, the stars and the journey position never use AI. The copy-and-paste route of L5 always stays. |
+| L22 | A coach chatbot is added later, for your own learning and not as a product requirement. It is chunk 19 and is scoped when we reach it. |
+| L23 | You write the AI parts of the product yourself, first hand. In those chunks the AI is your mentor, not your builder: it teaches each concept, points to good documentation and articles, and reviews your code. Decided 15 Dec 2026. |
 
 ### Proposed by me (please confirm or change)
 
@@ -61,6 +66,11 @@ The plan is built so the code can be shown with pride: the same concepts your LL
 | P6 | Start on the installed Java 17. Move to Java 25 in the deploy chunk. | Spring Boot 4.2 runs on Java 17. Java 25 is only needed for faster startup. |
 | P8 | The plan engine is plain Java with no Spring inside it. | It is the heart of the product and must be easy to test and explain. |
 | P9 | No "working days" setting. Whenever the user opens the app, Today shows the next piece of work. | You said no weekday is a rest day. |
+
+| P11 | Every AI call goes through one interface of our own, with a switch that turns AI off. | The provider can be swapped, tests run without a network, and the app never depends on AI being up. |
+| P12 | The first model call is written by hand with `RestClient`. Spring AI is adopted afterwards only if it supports our Spring Boot version and makes the code simpler. | You see what a model call really is before a library hides it. Spring AI 2.0 is built for Spring Boot 4.0 and 4.1; support for 4.2 is checked in chunk 5A. |
+| P13 | The model provider, and who pays for the calls, are decided in chunk 5A after measuring what one plan costs. Limits live in our own code: a daily limit per user and a monthly ceiling. | A cloud budget alert only sends an email. It does not stop spending. |
+| P14 | A plain notice says what is sent to the model provider. Nothing is sent until the user chooses an AI feature. | People's goals are personal. |
 
 P1, P7 and P10 were confirmed on 13 Dec 2026 and are now L18, L14 and L15.
 
@@ -75,6 +85,8 @@ Every chunk follows the same six steps, so you always know where we are and what
 4. **Verify.** The automated checks pass, an independent read-only agent tests the chunk against its "done when" list, and you run the demo and write a short explain-back that includes one debugging exercise.
 5. **Record.** Decision records, the patterns file, diagrams, and your learning notes.
 6. **Improve.** A short retro on the workflow itself. A task done for the third time becomes a skill.
+
+In the AI chunks of the product (5A, 6A, 11A, 12A, 18, 19) the balance shifts: you write the code and I teach, as described in section 8 under "AI inside the product".
 
 Each step leaves a file in `docs/chunks/NN-name/`, and `docs/chunks/STATUS.md` shows where every chunk stands.
 A gate is passed by something written or run, never by a yes.
@@ -105,7 +117,7 @@ Spring Boot app
   web          controllers, request and response objects, error handling
   application  use cases: import a plan, get today, tick a task, rework a plan
   domain       plain Java: plan, task, the engine, the journey rules
-  adapters     database (JPA), plan-file readers, theme files, outside services
+  adapters     database (JPA), plan-file readers, theme files, the AI model, outside services
         |
         v
 PostgreSQL (tables created by migration scripts)
@@ -120,6 +132,7 @@ Three ideas hold the design together:
 - **The file says what, the app decides when.** The plan file holds tracks, stages and tasks with minutes. The engine works out each day's work.
 - **Progress is never stored in the plan file.** Finished tasks and day logs live in the database under IDs the app creates.
 - **Two separate measures.** A calendar star means "you showed up that day". The journey position means "this share of the work is done".
+- **The model proposes, the code decides.** Anything an AI model produces is a draft. It passes the same validation, preview and confirmation as a file the user pasted, and the model never writes to the database.
 
 **Strict where the logic is, light where it is not.**
 The engine, the importer and the rework feature get the full treatment: pure domain code, patterns, heavy tests.
@@ -178,14 +191,14 @@ That refactor is a commit of its own, so the before and after are both visible i
 |---|---|---|
 | Repository | Keep database access behind an interface the rest of the code speaks to. | 2 |
 | Builder | Tests need many slightly different plans and tasks without long constructor calls. | 2, 7 |
-| Adapter | Google's description of a person must become our own user. A plan file's shape must become our domain model. | 4, 6 |
+| Adapter | Google's description of a person must become our own user. A plan file's shape must become our domain model. A model provider's reply must become our own objects, so the provider can be swapped and faked in tests. | 4, 5A, 6 |
 | Strategy | Different file types need different readers. Plan mode and log-only mode measure journey progress differently. | 6, 10, 11 |
 | Registry with a factory method | Pick the right file reader by file type. Look up a theme by its name. | 6, 10 |
 | Chain of small rule objects | Plan validation is many independent rules, each reporting its own clear message. | 6 |
 | Facade | Controllers call one use-case class instead of juggling the engine and several repositories. | 6, 8 |
 | Flyweight | One theme is loaded once and shared by every user. Each user's progress is kept outside it. | 10 |
 | Observer | Finishing a task may unlock a log, complete a stage and trigger an animation, without the tick code knowing about any of them. | 10 |
-| Command | A rework is a list of changes (add, change, archive) that can be previewed first and then applied. | 12 |
+| Command | A rework is a list of changes (add, change, archive) that can be previewed first and then applied. The rework assistant produces the same commands, so AI changes get the same preview and undo. | 12, 12A |
 | Memento | Undo a rework by restoring the plan as it was before. | 12 |
 | Decorator and proxy | Transactions, caching and security checks are wrapped around our methods by Spring. We study how, then use it knowingly. | 2, 4, 14 |
 | Singleton | Spring beans are single instances managed by the container. We learn why hand-written singletons are avoided. | 1 |
@@ -213,13 +226,13 @@ Considered and left out, with the reason recorded:
 | Inheritance in JPA | A free log and a side quest are both day entries. We compare an inheritance mapping with a simple type column and keep the better one. | 11 |
 | Auth vs authorization | Sign-in proves who you are. Ownership checks and an admin role decide what you may do. | 4, 14 |
 | OAuth2 | Google sign-in | 4 |
-| JWT | Google's identity token is a JWT. We open one, read its parts and see how Spring verifies it. | 4 |
-| Calling third-party APIs | Optional "sky today" card, with time-outs, a fallback and a cache | 16 (optional) |
+| JWT | Google's identity token is a JWT. We open one, read its parts and see how Spring verifies it. Later we issue our own for the MCP server's clients. | 4, 17 |
+| Calling third-party APIs | The AI model provider, with time-outs, retries, a fallback and cost logging. Also the optional "sky today" card. | 5A, 16 (optional) |
 | Docker | Local database, the production image | 2, 3 |
 
 Two honest notes:
 
-- **Sessions, not our own JWTs, for the browser.** For a web app served from the same address as its API, a server session in a secure cookie is the safer and simpler choice. Issuing our own JWTs becomes right when a second kind of client appears, such as a mobile app. That is optional chunk 17, and the reasoning goes into a decision record you can quote in interviews.
+- **Sessions, not our own JWTs, for the browser.** For a web app served from the same address as its API, a server session in a secure cookie is the safer and simpler choice. Issuing our own JWTs becomes right when a second kind of client appears. Since 15 Dec 2026 that client is real: the user's own AI tool, through the MCP server. That is chunk 17, and the reasoning goes into a decision record you can quote in interviews.
 - **`RestClient`, not `RestTemplate`.** Spring has deprecated `RestTemplate` in favour of `RestClient`. Your course teaches the older one; the ideas carry over directly.
 
 ### LLD
@@ -242,7 +255,7 @@ Two honest notes:
 | Idempotent requests | Ticking the same task twice must be harmless | 8 |
 | Caching | Themes in memory, static files in the browser, the outside API's answer | 10, 14, 16 |
 | Stateless servers and load balancing | Sessions kept in the database, so any copy of the app can serve any request | 4 |
-| Rate limiter | Protecting the import endpoint. You write a token-bucket limiter yourself. | 14 |
+| Rate limiter | Protecting the import endpoint and the AI endpoints. You write a token-bucket limiter yourself. | 14 |
 | Messaging (Kafka) | In-process events now. A decision record explains what would change if this became several services. | 10 |
 
 Deliberately not built, with the reason written down:
@@ -286,6 +299,43 @@ Each one teaches one clear topic, so you can stop after any chunk and still have
 
 Nothing in the last column is built in advance.
 A skill is extracted on the third repetition, with test cases written first.
+
+### AI inside the product
+
+Decided on 15 Dec 2026 (L21, L22).
+This is separate from the table above: that one is about using AI to build the product, this one is about AI as part of the product.
+
+| Chunk | Workflow | AI concepts you learn | Needs first |
+|---|---|---|---|
+| 5A | First call to a model | What a model call is: messages, system prompt, tokens, context limit, structured output, keeping a key secret, time-outs, cost | 1 |
+| 6A | Plan builder | Chained prompts, a validate-and-repair loop, prompt versions, a test set that scores prompts (evals), streaming, prompt injection, usage limits | 5, 5A, 6 |
+| 11A | Quick log | Extraction and classification, choosing a small fast model, confidence and fallback | 5A, 11 |
+| 12A | Rework assistant | Tool calling, designing tools for a model, a bounded agent loop, human approval before any change | 5A, 12 |
+| 17, 18 | MCP server | The protocol AI tools use to call outside systems, an API whose caller is an AI, token access | 14 |
+| 19 | Coach chatbot (for your learning) | Multi-turn conversation, memory and summarising, a persona, safety for open chat | 6A |
+
+How these chunks are taught (L23):
+
+You have not built with AI models before, so in these chunks you write the code and the AI teaches.
+Each brief is a lesson, in this order:
+
+1. **The concept**, in plain words, tied to what you already know from Java and from this project.
+2. **A reading list.** The provider's own documentation first, then one or two good articles. Every link is opened and checked on the day the brief is written, and each comes with what to read it for.
+3. **The work in small steps**, each ending in something you can run. You write every step.
+4. **Checkpoints.** A question after each step that you can only answer if the step is understood.
+5. **Review.** The AI reads your code and answers with questions and hints before answers, as in every "your turn" step.
+
+The AI writes code in these chunks only when you ask for it, and never the part that carries the lesson.
+The independent verifier still checks the finished chunk.
+
+Considered and left out:
+
+| Idea | Why not |
+|---|---|
+| Search over embeddings (RAG) | A user's whole history fits inside one prompt, so retrieval adds nothing here. Knowing when not to use it is the lesson. |
+| A weekly reflection written by AI | It strains two decisions: show only true things (L7), and theme text written by you (L6). |
+| Fine-tuning a model | Nothing in the product needs a custom model. |
+| AI inside the engine, the stars or the journey position | Those must be true and repeatable. Plain Java decides them. |
 
 ### Chunk W0 - The workflow's foundation
 
@@ -434,6 +484,26 @@ Stages and the prompt:
 - The prompt carries only the number of stages, not the theme's story. The same plan file then works under any theme with that number.
 - The prompt also asks for the tracks (up to three, with minutes per day each) and whether the plan is for 30, 60 or 90 days.
 
+### Chunk 5A - First call to a model
+
+- **Goal:** the app can ask an AI model a question and get a typed answer back, through our own interface, with the cost and the time recorded.
+- **You learn:** what a model call is on the wire: messages, the system prompt, tokens, the context limit, temperature and structured output. Also keeping a key secret, time-outs and retries, and measuring cost.
+- **Course topics:** calling third-party APIs, exception handling.
+- **Pattern:** Adapter (our interface on one side, the provider's API on the other).
+- **You:** write all of it: our interface, the first call by hand with `RestClient`, the fake model the tests use, the logging of tokens, cost and time, and the off switch. Write the decision record comparing your hand-written client with Spring AI.
+- **AI, as your mentor:** teaches the concepts first, gives a reading list with links checked that day, sets the work as small steps, and reviews what you write with questions and hints. It writes code here only if you ask.
+- **Verify:** the tests pass with the fake and no network. One real call returns valid JSON for a tiny schema, and the log shows its tokens and cost.
+- **Done when:** with AI switched off, or the provider down, the app still starts and every non-AI feature still works.
+
+Settled in this chunk's brief, by measuring and not from memory:
+
+- Which provider, and who pays (P13). One real plan is generated and its cost written down.
+- Whether Spring AI supports our Spring Boot version (P12).
+- The provider's current terms on what happens to the data sent.
+
+The key is yours to create.
+It lives in your local secrets file and on the host, never in chat and never in the repository.
+
 ### Chunk 6 - Importing a plan
 
 - **Goal:** paste or upload a plan file and get a saved plan, or a clear message about what is wrong.
@@ -444,6 +514,22 @@ Stages and the prompt:
 - **AI:** draws the class diagram, writes the import pipeline, and records each pattern in `docs/patterns.md`.
 - **Verify:** the good example files import. Each bad example file is refused with a message naming the place and the fix.
 - **Done when:** adding a new rule or a new file type means adding one class and changing no existing one.
+
+### Chunk 6A - The AI plan builder
+
+- **Goal:** the user states a goal, or pastes material such as a syllabus or an old tracker export. The app asks a few questions, then produces a plan that passes the same rules as an imported file. The user previews it and saves it.
+- **You learn:** chaining prompts (the stage outline first, then the tasks of each stage), a validate-and-repair loop, keeping prompt versions in files, a fixed test set that scores every prompt change (evals), streaming progress to the page, prompt injection from pasted material, and usage limits.
+- **Patterns:** only what the code asks for. The validation chain and the import use case from chunk 6 are reused, not copied.
+- **You:** write the eval cases before any prompt exists: the goals, and what must be true of each result. Then write the prompts, the chain, and the repair loop with tests against the fake model. The screen is yours too, unless you hand it over.
+- **AI, as your mentor:** teaches the concepts first, gives a reading list with links checked that day, sets the work as small steps, and reviews what you write with questions and hints. It writes code here only if you ask.
+- **Verify:** every eval case produces a plan that passes validation, has the chosen theme's number of stages and at most three tracks. Pasted material that contains an instruction does not change what the builder does. At the daily limit the user gets a gentle message and the copy-and-paste route.
+- **Done when:** a prompt change cannot be merged unless the eval run passes, and the copy-and-paste route works exactly as before.
+
+How it fits what already exists:
+
+- The app knows the chosen theme, so it knows the number of stages (L17) and asks "name the stages yourself, or shall I propose them?" directly.
+- The example files and the three-tool test from chunk 5 become the first eval cases.
+- A model reply is treated exactly like a pasted file: untrusted, validated, previewed.
 
 ### Chunk 7 - The engine: today's work
 
@@ -523,6 +609,15 @@ Stage rules (decision L17):
 - **Verify:** log a side quest and see the violet dot on the day and a new discovery in the codex.
 - **Done when:** a user with no plan can pick 30, 60 or 90 stars as their journey and advance one step per star.
 
+### Chunk 11A - The quick log
+
+- **Goal:** the user types one line, such as "2 hours graphs, one mock interview", and the app turns it into log entries with minutes and a track or side quest. The user confirms before anything is saved.
+- **You learn:** extraction and classification, choosing a small fast model for a small job, checking how sure the model is, and falling back to the manual form.
+- **You:** write the example set (sentences and the entries they should become), the prompt, the code that reads the model's reply with its tests, and the endpoint.
+- **AI, as your mentor:** teaches the concepts first, gives a reading list with links checked that day, sets the work as small steps, and reviews what you write with questions and hints. It writes code here only if you ask.
+- **Verify:** the example set passes. A line the model cannot place opens the manual form with what it did understand filled in.
+- **Done when:** nothing is saved without the user's confirmation, and with AI off the manual form is all the user sees.
+
 ### Chunk 12 - Reworking a plan
 
 - **Goal:** export the plan, change it with an AI tool, bring it back, and lose nothing. This also covers regrouping a plan into a new theme's stages.
@@ -533,6 +628,18 @@ Stage rules (decision L17):
 - **AI:** draws the class diagram, writes the export, the comparison step and the preview screen.
 - **Verify:** re-import a changed plan. The preview lists added, changed and removed tasks, and every earlier star is still there.
 - **Done when:** a finished task can never be deleted by an import, only archived, and a stage already reached is still shown as reached.
+
+### Chunk 12A - The rework assistant
+
+- **Goal:** the user says what changed, such as "I lost two weeks, refit the DSA track", or switches to a theme with a different number of stages. The model proposes a list of changes. The user sees the same preview as in chunk 12 and applies or discards it.
+- **You learn:** tool calling, designing tools for a model, a bounded agent loop with a step limit, and human approval before any change.
+- **Pattern:** Command, reused from chunk 12. The model's proposals are the same command objects a re-import produces.
+- **You:** design the tool list: each tool's name, its inputs, and what it may read. Write the tool adapters, the prompts, and the loop with its step limit and stop rule, with tests.
+- **AI, as your mentor:** teaches the concepts first, gives a reading list with links checked that day, sets the work as small steps, and reviews what you write with questions and hints. It writes code here only if you ask.
+- **Verify:** a set of rework requests each produces a valid preview. A request that tries to delete finished work is turned into an archive or refused.
+- **Done when:** every change from the assistant goes through the same commands, preview and undo as a file re-import, and the model has no way to write to the database.
+
+This also gives chunk 10's "regroup for the new story" offer a second route: the user can ask the assistant, or use export and re-import as before.
 
 ### Chunk 13 - Animations
 
@@ -585,18 +692,32 @@ Animation library rules:
 - **Why optional:** the product works without it. It fits the theme and covers a capstone topic nothing else in the product needs.
 - **Check first:** the usage terms and image rights of the service.
 
-### Chunk 17 (optional) - Token access for a second client
+### Chunk 17 - Token access for a second client
 
-- **Goal:** let a non-browser client, such as a future mobile app, use the API with JWT bearer tokens.
-- **You learn:** issuing and validating JWTs, token lifetimes and refresh, a resource server in Spring Security.
+- **Goal:** let a non-browser client use the API with bearer tokens. The first such client is the user's own AI tool, through the MCP server of chunk 18.
+- **You learn:** issuing and validating JWTs, token lifetimes and refresh, a resource server in Spring Security, and how a user grants and takes back access.
 - **Course topics:** JWT generation and validation, the `UserAuthService` idea from your capstone.
-- **Why optional:** only worth building when a second kind of client is real.
+- **No longer optional** since 15 Dec 2026, because chunk 18 needs it.
+- **Checked in the brief:** what sign-in the MCP standard currently expects from a server.
 
-### Chunk 18 (optional) - An MCP server for the tracker
+### Chunk 18 - An MCP server for the tracker
 
-- **Goal:** a user's own AI tool sends the finished plan straight to the app, with no copy and paste.
-- **You learn:** the Model Context Protocol, which is the standard way AI tools call outside systems, and how to expose a safe, narrow tool.
-- **Why optional:** the paste flow already works. This is the natural first step if AI is ever brought closer to the product, and it is directly useful for the AI-engineering path you want.
+- **Goal:** a user's own AI tool can read today's tasks, tick one, log a side quest, and send a finished plan straight to the app, with no copy and paste.
+- **You learn:** the Model Context Protocol, which is the standard way AI tools call outside systems. Designing an API whose caller is an AI. Keeping each tool narrow and safe.
+- **You:** design the tool list and decide which tools may change data. Write the server wiring and the tools, with tests.
+- **AI, as your mentor:** teaches the concepts first, gives a reading list with links checked that day, sets the work as small steps, and reviews what you write with questions and hints. It writes code here only if you ask.
+- **Verify:** from an AI chat tool, ask "what is on my plan today?" and "tick the first one", then see the tick in the app.
+- **Done when:** a tool can do nothing the signed-in user could not do in the app, and a plan sent this way goes through the same validation and preview as a pasted one.
+- **No longer optional** since 15 Dec 2026 (L21). It costs you nothing in model calls, because the user's own AI does the thinking.
+
+### Chunk 19 (for your learning) - A coach chatbot
+
+- **Goal:** a chat inside the app that talks with the user about their plan and progress.
+- **Why it is here:** you asked for it on 15 Dec 2026 for your own learning, not as a product requirement (L22). It stays behind its own switch.
+- **You learn:** multi-turn conversation, keeping and summarising a conversation's memory, a persona through the system prompt, streaming a chat, and safety for open-ended chat.
+- **Rule it must keep:** show only true, positive things (L7). It reads the user's real numbers and never invents them.
+- **You:** write it. This chunk is taught the same way as the other AI chunks (L23).
+- **Scoped when we reach it.** If you want to learn search over embeddings (RAG), this is the one place it could be tried honestly, as an experiment compared against simply putting the history in the prompt.
 
 ### The workflow as its own project, after the product
 
@@ -639,10 +760,19 @@ It is released as a public project only after the product is finished and you ju
 | A card on file leads to an unexpected bill. | Chunk 3: one running copy at most, zero when idle, plus the budget alert. |
 | The AI builds stages of very unequal size, so the journey feels uneven. | Chunk 5: the prompt asks for similar sizes. Chunk 6: the import shows a gentle note, and never refuses for this. |
 | Three tracks make the plan file harder for AI tools to get right. | Chunk 5: a three-track goal is part of the prompt test set. |
+| AI calls run up a bill on a free tool. | Chunk 5A: cost measured before a provider is chosen. Chunk 6A: a daily limit per user and a monthly ceiling, enforced in our code. |
+| Text a user pastes carries hidden instructions for the model (prompt injection). | Chunk 6A: pasted text is treated as data, the reply is validated like any file, and a test proves an injected instruction changes nothing. |
+| A model's reply is wrong or made up. | The model only proposes (L21). Validation, preview and the user's confirmation stand between every reply and the database. |
+| People's goals are sent to a model provider. | Chunk 5A: the provider's data terms are read first. P14: a plain notice, and nothing sent until the user chooses an AI feature. |
+| AI features push the core tracker later. | The AI chunks sit after the piece each one builds on, and the app works fully with AI off. |
 
 ## 11. Open questions for you
 
 All answered on 13 Dec 2026: hosting with a card on file (L14), public repository (L15), up to three tracks (L16), stages set by each theme's storyline (L17), JSON plan file (L18), MIT licence (L19), optional chunks decided later (L20), and the workflow's name (L13).
 
-Nothing is open at the plan level.
+Opened on 15 Dec 2026 by adding AI to the product:
+
+1. **Confirm or change P11 to P14.**
+2. **The order of the chunks.** The AI chunks are written above in the order their needs allow: 5A and 6A come after sign-in and the importer. The other choice is to bring the plan format (5), the first model call (5A) and a local version of the plan builder (6A) forward, right after chunk 1, and do the database, the deploy and sign-in after them. That puts AI work into December, and it delays the first deploy by about three chunks.
+
 Design questions inside a chunk are asked in that chunk's brief.
