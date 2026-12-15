@@ -26,3 +26,4 @@ A row changes in the same change as the step's file.
 - 14 Dec 2026 - W0 closed by the developer's decision after three verifier rounds. Steps 5 and 6 written by the AI: `record.md`, `recall.md`, `retro.md`. The one improvement: a chunk starts from a commit, and the developer's files are committed before the build. The developer also said yes to the AI committing its own work.
 
 - 14 Dec 2026 - Chunk 0: all four design questions and both plan confirmations delegated to the AI, recorded in `00-project-skeleton/answers.md`. The design, the split and 12 acceptance checks are in the brief. Waiting for the developer to agree and generate the project.
+- 15 Dec 2026 - Chunk 0: the developer asked to start the Spring Boot setup. The check that plan decision L25 asks for is done and written in the brief: Spring AI 2.1.0 is built on Spring Boot 4.2.0, so 4.2.0 stays. Still step 1, waiting on the developer to do "Your part, step by step".

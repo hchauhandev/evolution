@@ -59,6 +59,22 @@ I read its current options on 14 Dec 2026.
 | Name of the web starter | `spring-boot-starter-webmvc`. Your course material calls it `spring-boot-starter-web`, its older name. |
 | Test libraries | Each starter now has its own test partner, such as `spring-boot-starter-webmvc-test`. |
 
+### Checked again on 15 Dec 2026: the Spring Boot version against Spring AI (plan decision L25)
+
+L25 says the Spring Boot version is chosen so that Spring AI supports it, and that this is checked before the project is generated.
+Result: **Spring Boot 4.2.0 stays.**
+
+| Fact | Value | Where it was read |
+|---|---|---|
+| Current stable Spring AI | 2.1.0, published 19 Nov 2026 | Maven Central, and the Spring AI releases page |
+| Spring Boot version Spring AI 2.1.0 is built on | 4.2.0 | The published `pom` of `spring-ai-starter-model-anthropic` 2.1.0 on Maven Central |
+| What the generator pairs with each Spring Boot line | Spring AI 2.1.0 for Spring Boot 4.2, Spring AI 2.0.3 for Spring Boot 4.0 and 4.1 | start.spring.io, its own version table |
+| Current stable Spring Boot | still 4.2.0 | start.spring.io |
+
+One thing that reads differently: Spring AI's "Getting started" page only says "Spring AI 2.0.x supports Spring Boot 4.0.x and 4.1.x", and has no sentence for 2.1.0.
+The published build files and the generator both pair 2.1.0 with Spring Boot 4.2, so the page is behind, and 4.2.0 is the newest supported version.
+Nothing from Spring AI is added in this chunk; it is looked at again in chunk 5A.
+
 On this machine:
 
 | Tool | State |
@@ -285,4 +301,7 @@ The AI topic that rides along with this chunk is small: what belongs in a projec
 ## Sources
 
 - Spring Initializr options and a sample generated `pom.xml`, read from https://start.spring.io on 14 Dec 2026.
-- Tool versions: read from this machine on 14 Dec 2026.
+- Tool versions: read from this machine on 14 Dec 2026, and Java read again on 15 Dec 2026.
+- Spring Initializr options and its Spring AI version table, read again from https://start.spring.io on 15 Dec 2026.
+- Spring AI 2.1.0 build files, read from https://repo1.maven.org/maven2/org/springframework/ai/ on 15 Dec 2026.
+- Spring AI "Getting started" page and releases page, read from https://docs.spring.io/spring-ai/reference/getting-started.html and https://github.com/spring-projects/spring-ai/releases on 15 Dec 2026.
