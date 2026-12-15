@@ -94,6 +94,16 @@
   .stage-count { font-size: 14px; color: var(--muted); white-space: nowrap; }
   .stage-count strong { color: var(--text); font-size: 20px; font-weight: 700; }
 
+  /* A stage holds up to two groups of tiles: what to learn, and what to build. */
+  .group + .group { margin-top: 28px; }
+  .group-title {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 12px;
+    font-size: 13px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+  }
+  .group-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .group-count { font-weight: 500; letter-spacing: 0; text-transform: none; }
+
   /* Tiles: one per independent piece of work. */
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 16px; }
   .tile {
@@ -106,7 +116,8 @@
   }
   .tile:hover { border-color: var(--accent); transform: translateY(-2px); }
   .tile-top { display: flex; align-items: center; justify-content: space-between; }
-  .tile-chunk { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .tile-label { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .tile.is-learn:not(.is-done) .tile-label { color: var(--accent); }
   .check {
     display: grid; place-items: center;
     width: 26px; height: 26px; border-radius: 50%;
@@ -164,8 +175,8 @@
       <div class="brand-sub" id="brand-sub">Build journey</div>
     </div>
     <div class="overall" id="overall" hidden>
-      <div class="overall-label"><span>Whole build</span><span id="overall-count"></span></div>
-      <div class="bar" role="progressbar" aria-label="Whole build" aria-valuemin="0" id="overall-bar"><span class="bar-fill" id="overall-fill"></span></div>
+      <div class="overall-label"><span>Whole journey</span><span id="overall-count"></span></div>
+      <div class="bar" role="progressbar" aria-label="Whole journey" aria-valuemin="0" id="overall-bar"><span class="bar-fill" id="overall-fill"></span></div>
     </div>
   </header>
 
@@ -184,7 +195,7 @@
         <div class="stage-count" id="stage-count"></div>
       </div>
 
-      <div class="tiles" id="tiles"></div>
+      <div id="groups"></div>
 
       <div class="nav">
         <button type="button" class="nav-button" id="previous"></button>
@@ -208,6 +219,12 @@
   'use strict';
 
   const CHECK_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.6l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // The order here is the order on the page: learning comes before the building it prepares for.
+  const GROUPS = [
+    { kind: 'learn', title: 'Learn' },
+    { kind: 'build', title: 'Build' },
+  ];
 
   const state = { tracker: null, stageIndex: 0, saving: new Set() };
   const byId = (id) => document.getElementById(id);
@@ -297,7 +314,7 @@
   }
 
   function renderTile(unit) {
-    const tile = make('button', 'tile' + (unit.done ? ' is-done' : ''));
+    const tile = make('button', 'tile is-' + unit.kind + (unit.done ? ' is-done' : ''));
     tile.type = 'button';
     tile.dataset.unitId = unit.id;
     tile.setAttribute('aria-pressed', String(unit.done));
@@ -305,7 +322,7 @@
     const top = make('div', 'tile-top');
     const check = make('span', 'check');
     check.innerHTML = CHECK_ICON;
-    top.append(make('span', 'tile-chunk', 'Chunk ' + unit.chunk), check);
+    top.append(make('span', 'tile-label', unit.label || ''), check);
 
     const foot = unit.done
       ? 'Completed' + (unit.doneOn ? ' on ' + formatDay(unit.doneOn) : '')
@@ -314,6 +331,16 @@
     tile.append(top, make('div', 'tile-name', unit.name), make('div', 'tile-about', unit.about), make('div', 'tile-foot', foot));
     tile.addEventListener('click', () => toggleUnit(unit));
     return tile;
+  }
+
+  function renderGroup(group, units) {
+    const section = make('div', 'group');
+    const title = make('h2', 'group-title', group.title);
+    title.append(make('span', 'group-count', doneCount(units) + ' of ' + units.length));
+    const tiles = make('div', 'tiles');
+    tiles.append(...units.map(renderTile));
+    section.append(title, tiles);
+    return section;
   }
 
   function renderStage() {
@@ -328,7 +355,11 @@
     byId('stage-name').textContent = stage.name;
     byId('stage-outcome').textContent = stage.outcome || '';
     byId('stage-count').replaceChildren(make('strong', '', String(done)), ' of ' + stage.units.length + ' done');
-    byId('tiles').replaceChildren(...stage.units.map(renderTile));
+    const groups = GROUPS
+      .map((group) => ({ group, units: stage.units.filter((unit) => unit.kind === group.kind) }))
+      .filter((entry) => entry.units.length > 0)
+      .map((entry) => renderGroup(entry.group, entry.units));
+    byId('groups').replaceChildren(...groups);
 
     const previous = byId('previous');
     previous.textContent = isFirst ? '' : '← ' + stages[state.stageIndex - 1].name;
@@ -342,7 +373,7 @@
     next.disabled = isLast;
 
     const everythingDone = stages.every(isComplete);
-    byId('nav-note').textContent = everythingDone ? 'The whole build is complete.' : complete ? 'Stage complete.' : '';
+    byId('nav-note').textContent = everythingDone ? 'The whole journey is complete.' : complete ? 'Stage complete.' : '';
   }
 
   function render() {

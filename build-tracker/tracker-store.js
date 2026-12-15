@@ -2,6 +2,9 @@
 
 // The rules of the tracker's data, kept free of files and HTTP so they can be tested directly.
 
+// A unit is either something to learn or something to build. The page shows the two as separate groups.
+const UNIT_KINDS = ['learn', 'build'];
+
 class UnknownUnitError extends Error {
   constructor(unitId) {
     super(`No unit with the id "${unitId}".`);
@@ -47,6 +50,9 @@ function validateTracker(tracker) {
       if (!isNonEmptyString(unit.id) || !isNonEmptyString(unit.name)) {
         throw new InvalidTrackerError(`A unit in "${stage.name}" is missing its id or name.`);
       }
+      if (!UNIT_KINDS.includes(unit.kind)) {
+        throw new InvalidTrackerError(`The unit "${unit.id}" needs "kind" to be one of: ${UNIT_KINDS.join(', ')}.`);
+      }
       if (typeof unit.done !== 'boolean') {
         throw new InvalidTrackerError(`The unit "${unit.id}" needs "done" to be true or false.`);
       }
@@ -86,4 +92,4 @@ function setUnitDone(tracker, unitId, done, today) {
   return { ...tracker, stages };
 }
 
-module.exports = { InvalidTrackerError, UnknownUnitError, setUnitDone, toIsoDate, validateTracker };
+module.exports = { InvalidTrackerError, UNIT_KINDS, UnknownUnitError, setUnitDone, toIsoDate, validateTracker };

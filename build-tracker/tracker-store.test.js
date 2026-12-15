@@ -17,11 +17,11 @@ function sampleTracker() {
         id: 'stage-1',
         name: 'First',
         units: [
-          { id: 'a', name: 'Unit A', done: false, doneOn: null },
-          { id: 'b', name: 'Unit B', done: true, doneOn: '2026-12-01' },
+          { id: 'a', kind: 'learn', name: 'Unit A', done: false, doneOn: null },
+          { id: 'b', kind: 'build', name: 'Unit B', done: true, doneOn: '2026-12-01' },
         ],
       },
-      { id: 'stage-2', name: 'Second', units: [{ id: 'c', name: 'Unit C', done: false, doneOn: null }] },
+      { id: 'stage-2', name: 'Second', units: [{ id: 'c', kind: 'build', name: 'Unit C', done: false, doneOn: null }] },
     ],
   };
 }
@@ -37,13 +37,13 @@ test('a date is written as year, month and day in local time', () => {
 test('marking a unit done records the day', () => {
   const updated = setUnitDone(sampleTracker(), 'a', true, A_DAY);
 
-  assert.deepEqual(unit(updated, 'a'), { id: 'a', name: 'Unit A', done: true, doneOn: '2026-12-16' });
+  assert.deepEqual(unit(updated, 'a'), { id: 'a', kind: 'learn', name: 'Unit A', done: true, doneOn: '2026-12-16' });
 });
 
 test('marking a unit not done clears the day', () => {
   const updated = setUnitDone(sampleTracker(), 'b', false, A_DAY);
 
-  assert.deepEqual(unit(updated, 'b'), { id: 'b', name: 'Unit B', done: false, doneOn: null });
+  assert.deepEqual(unit(updated, 'b'), { id: 'b', kind: 'build', name: 'Unit B', done: false, doneOn: null });
 });
 
 test('marking a done unit done again keeps its first day', () => {
@@ -102,13 +102,26 @@ test('a unit whose "done" is not true or false is refused', () => {
   assert.throws(() => validateTracker(tracker), InvalidTrackerError);
 });
 
+test('a unit that is neither learning nor building is refused', () => {
+  const tracker = sampleTracker();
+  tracker.stages[0].units[0].kind = 'other';
+
+  assert.throws(() => validateTracker(tracker), /kind/);
+
+  delete tracker.stages[0].units[0].kind;
+  assert.throws(() => validateTracker(tracker), /kind/);
+});
+
 test('the real tracker file is valid and keeps each stage short', () => {
   const tracker = JSON.parse(fs.readFileSync(path.join(__dirname, 'tracker.json'), 'utf8'));
 
   validateTracker(tracker);
   assert.equal(tracker.stages.length, 5);
   for (const stage of tracker.stages) {
-    // A stage is meant to fit on one screen and stay encouraging, so it holds only a few units.
-    assert.ok(stage.units.length >= 3 && stage.units.length <= 6, `${stage.name} has ${stage.units.length} units`);
+    // A stage is meant to fit on one screen and stay encouraging, so each of its two groups holds only a few units.
+    const build = stage.units.filter((candidate) => candidate.kind === 'build').length;
+    const learn = stage.units.filter((candidate) => candidate.kind === 'learn').length;
+    assert.ok(build >= 3 && build <= 6, `${stage.name} has ${build} build units`);
+    assert.ok(learn <= 3, `${stage.name} has ${learn} learning units`);
   }
 });

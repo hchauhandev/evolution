@@ -1,6 +1,6 @@
 # Build tracker
 
-A small page that shows how far the build of Astro Tracker has come.
+A small page that shows how far the work on Astro Tracker has come: both what has been learned and what has been built.
 It is a helper for the build phase only, and is not part of the product.
 
 ## Use it
@@ -18,7 +18,9 @@ node build-tracker/server.js --open
 ## How it works
 
 - The page shows one stage at a time, as tiles.
-- Each tile is one independent piece of work: one chunk of `PLAN.md`.
+- Each tile is one independent piece of work.
+- A stage has up to two groups of tiles. **Learn** holds what you study: one tile per part of `docs/ai-learning/concept-map.md`. **Build** holds what gets built: one tile per chunk of `PLAN.md`.
+- A stage is complete when both groups are.
 - Click a tile to mark it complete. Click it again to undo.
 - Move between stages with the stage buttons at the top, the buttons at the bottom, or the left and right arrow keys.
 
@@ -32,7 +34,7 @@ That is the only reason `server.js` exists: it receives a click and writes it in
 It has no dependencies, and it answers only on this computer.
 
 To change a tile's name or text, or to add a tile, edit `tracker.json`.
-Every tile needs an `id` that no other tile uses.
+Every tile needs an `id` that no other tile uses, and a `kind` that is `learn` or `build`.
 
 ## Files
 
