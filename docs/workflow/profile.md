@@ -23,7 +23,8 @@ The files reserved for the developer are application code only.
 The workflow's own tooling (skills, agents, hooks, scripts) is written by the AI and read by the developer.
 A chunk with no application code has no "your turn" step.
 
-In the chunks that put AI into the product (5A, 6A, 11A, 12A, 17, 18, 19 in `PLAN.md`), the developer is learning how AI is integrated into software systems, from no prior knowledge of it.
+In the chunks that put AI into the product (5A, 6A, 11A, 12A, 17, 18, 19 in `PLAN.md`), the developer is learning how AI is integrated into software systems.
+He has used AI tools to build for about a year, so the teaching is a fast walkthrough with exact definitions, and he asks when he is stuck.
 That is a learning goal of its own: the concepts matter as much as the code.
 The AI is the mentor there, and follows the `ai-mentor` skill.
 The concepts and their order are in `docs/ai-learning/concept-map.md`.
@@ -65,7 +66,7 @@ It also performs the "no project words" check on the generic pieces, and copies 
 | Diagrams | `docs/diagrams/` |
 | The developer's learning notes | `docs/learning-log.md` |
 | The AI concepts to learn, and their state | `docs/ai-learning/concept-map.md` |
-| AI terms in the developer's own words | `docs/ai-learning/glossary.md` |
+| AI terms, with exact definitions written by the mentor | `docs/ai-learning/glossary.md` |
 
 ## Never in the repository
 

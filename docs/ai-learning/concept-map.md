@@ -1,8 +1,9 @@
 # AI integration - concept map
 
 The path from "I use AI chat tools" to "I can design and build AI into a backend system".
-Each concept is taught as one lesson, in this order, by the `ai-mentor` skill.
-A concept is marked done when you have answered its checkpoint and written it into `glossary.md` in your own words.
+The `ai-mentor` skill walks through them in this order, a part at a time, at a fast pace.
+A concept is marked walked through once its exact definition is in `glossary.md`.
+It is covered again, in depth, in the chunk where you write the code for it.
 
 The subject is AI as a part of a software system.
 It is not machine-learning theory or model training.
@@ -11,13 +12,13 @@ It is not machine-learning theory or model training.
 
 | # | Concept | The question it answers | State |
 |---|---|---|---|
-| 0.1 | A model as a system component | What is it, seen from a backend? Text in, text out, nothing remembered between calls. | in progress - taught in full on 15 Dec 2026; waiting on the design exercise, checkpoint, interview line and glossary in `lessons/0.1-a-model-as-a-system-component.md` |
-| 0.2 | Tokens | What does a model actually read and write, and why does everything get counted in tokens? | not started |
-| 0.3 | The context limit | How much can go into one call, and what happens at the edge? | not started |
-| 0.4 | Why two runs differ | Where does the randomness come from, and what does "temperature" change? | not started |
-| 0.5 | Model, chat app, API, library | What is the difference between the chat tool you use, the model behind it, the provider's API and a library such as Spring AI? | not started |
-| 0.6 | How it is priced and how fast it is | What decides the cost and the wait of one call? | not started |
-| 0.7 | How models fail | Made-up answers, refusals, cut-off replies, ignoring an instruction. What does each look like? | not started |
+| 0.1 | A model as a system component | What is it, seen from a backend? Text in, text out, nothing remembered between calls. | walked through 15 Dec 2026 |
+| 0.2 | Tokens | What does a model actually read and write, and why does everything get counted in tokens? | walked through 15 Dec 2026 |
+| 0.3 | The context limit | How much can go into one call, and what happens at the edge? | walked through 15 Dec 2026 |
+| 0.4 | Why two runs differ | Where does the randomness come from, and what does "temperature" change? | walked through 15 Dec 2026 |
+| 0.5 | Model, chat app, API, library | What is the difference between the chat tool you use, the model behind it, the provider's API and a library such as Spring AI? | walked through 15 Dec 2026 |
+| 0.6 | How it is priced and how fast it is | What decides the cost and the wait of one call? | walked through 15 Dec 2026 |
+| 0.7 | How models fail | Made-up answers, refusals, cut-off replies, ignoring an instruction. What does each look like? | walked through 15 Dec 2026 |
 
 ## Part 1 - One call (chunk 5A)
 
@@ -88,7 +89,7 @@ It is not machine-learning theory or model training.
 ## Running through all parts
 
 These are not single lessons.
-They come back in every part, and the last lesson of each part asks you to explain them again.
+They come back in every part.
 
 - A model's reply is a draft, never a fact.
 - The model proposes, the code decides.
