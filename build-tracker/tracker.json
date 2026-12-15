@@ -115,8 +115,8 @@
               "id": "s1",
               "by": "ai",
               "text": "Confirm the Spring Boot version that Spring AI supports, and set it in the brief",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-15"
             },
             {
               "id": "s2",
@@ -165,7 +165,9 @@
               "id": "e8",
               "date": "2026-12-15",
               "type": "issue",
-              "text": "The brief says Spring Boot 4.2.0, and that is not confirmed. Spring AI's documentation names Boot 4.0.x and 4.1.x for Spring AI 2.0.x and does not list 4.2. Check before generating the project."
+              "text": "The brief says Spring Boot 4.2.0, and that is not confirmed. Spring AI's documentation names Boot 4.0.x and 4.1.x for Spring AI 2.0.x and does not list 4.2. Check before generating the project.",
+              "resolvedOn": "2026-12-15",
+              "resolution": "Checked the same day: Spring Boot 4.2.0 stays. Spring AI 2.1.0 is built on Boot 4.2.0, shown by its published build files and by start.spring.io. The getting-started page is behind. The facts are in the brief."
             }
           ]
         },
