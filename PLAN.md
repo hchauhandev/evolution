@@ -53,7 +53,7 @@ The plan is built so the code can be shown with pride: the same concepts your LL
 | L20 | Changed on 15 Dec 2026. Chunks 17 and 18 are now part of the plan, because the MCP server needs them. Chunk 16 is still decided when we reach it. |
 | L21 | AI inside the product, in four workflows: the plan builder, the rework assistant, the quick log and the MCP server. The model only ever proposes; our code checks and decides. The engine, the stars and the journey position never use AI. The copy-and-paste route of L5 always stays. |
 | L22 | A coach chatbot is added later, for your own learning and not as a product requirement. It is chunk 19 and is scoped when we reach it. |
-| L23 | You write the AI parts of the product yourself, first hand. In those chunks the AI is your mentor, not your builder: it teaches each concept, points to good documentation and articles, and reviews your code. Decided 15 Dec 2026. |
+| L23 | You are learning how AI is integrated into software systems, starting from no knowledge of it. This is a learning goal of its own, not only a matter of who types the code. In the AI chunks the AI is your mentor, not your builder: it teaches each concept from the ground up, points to good documentation and articles, and reviews the code you write. The concepts and their order are in `docs/ai-learning/concept-map.md`, and the mentoring rules are in the `ai-mentor` skill. Decided 15 Dec 2026. |
 
 ### Proposed by me (please confirm or change)
 
@@ -316,8 +316,15 @@ This is separate from the table above: that one is about using AI to build the p
 
 How these chunks are taught (L23):
 
-You have not built with AI models before, so in these chunks you write the code and the AI teaches.
-Each brief is a lesson, in this order:
+You use AI tools every day, but you have not yet learned how AI is built into a system.
+So these chunks teach that subject from zero: how a backend calls a model, constrains it, checks it, tests it, pays for it, secures it and survives its failures.
+It is not machine-learning theory or model training.
+
+The full list of concepts, in teaching order, is in `docs/ai-learning/concept-map.md`: 43 concepts in seven parts.
+Part 0 is foundations with no product code, and can be taught before chunk 5A is reached.
+The `ai-mentor` skill holds the rules the AI follows when teaching.
+
+Each concept is one lesson, in this order:
 
 1. **The concept**, in plain words, tied to what you already know from Java and from this project.
 2. **A reading list.** The provider's own documentation first, then one or two good articles. Every link is opened and checked on the day the brief is written, and each comes with what to read it for.
