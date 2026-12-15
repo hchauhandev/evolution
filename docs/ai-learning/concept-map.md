@@ -39,15 +39,15 @@ It is not machine-learning theory or model training.
 
 | # | Concept | The question it answers | State |
 |---|---|---|---|
-| 2.1 | A prompt is an interface | What makes a prompt clear, and how is writing one like designing an API? | not started |
-| 2.2 | Examples in the prompt | When do a few examples help, and when do they harm? | not started |
-| 2.3 | Chained prompts | Why split one big job into several calls, and how do the calls pass work on? | not started |
-| 2.4 | Validate and repair | What do you do when the reply breaks the rules? | not started |
-| 2.5 | Evals | How do you know a prompt change made things better and not worse? | not started |
-| 2.6 | Prompt versions | Where do prompts live, and how are they changed safely? | not started |
-| 2.7 | Streaming | How does the page show progress while the model is still writing? | not started |
-| 2.8 | Prompt injection | What happens when the text a user pastes contains instructions? | not started |
-| 2.9 | Limits and budgets | How do you stop one user, or one bug, from spending the month's money? | not started |
+| 2.1 | A prompt is an interface | What makes a prompt clear, and how is writing one like designing an API? | walked through 15 Dec 2026 |
+| 2.2 | Examples in the prompt | When do a few examples help, and when do they harm? | walked through 15 Dec 2026 |
+| 2.3 | Chained prompts | Why split one big job into several calls, and how do the calls pass work on? | walked through 15 Dec 2026 |
+| 2.4 | Validate and repair | What do you do when the reply breaks the rules? | walked through 15 Dec 2026 |
+| 2.5 | Evals | How do you know a prompt change made things better and not worse? | walked through 15 Dec 2026 |
+| 2.6 | Prompt versions | Where do prompts live, and how are they changed safely? | walked through 15 Dec 2026 |
+| 2.7 | Streaming | How does the page show progress while the model is still writing? | walked through 15 Dec 2026 |
+| 2.8 | Prompt injection | What happens when the text a user pastes contains instructions? | walked through 15 Dec 2026 |
+| 2.9 | Limits and budgets | How do you stop one user, or one bug, from spending the month's money? | walked through 15 Dec 2026 |
 
 ## Part 3 - Small, fast jobs (chunk 11A, the quick log)
 
