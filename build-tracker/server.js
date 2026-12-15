@@ -1,7 +1,7 @@
 'use strict';
 
 // A page opened straight from disk cannot write files.
-// This small server is what lets a click on the page be saved into tracker.json.
+// This small server is what lets a tick or a journal entry on the page be saved into tracker.json.
 // It has no dependencies, answers only on this computer, and serves only the tracker.
 
 const http = require('node:http');
@@ -9,14 +9,27 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { exec } = require('node:child_process');
 
-const { InvalidTrackerError, UnknownUnitError, setUnitDone, validateTracker } = require('./tracker-store');
+const {
+  InvalidChangeError,
+  InvalidTrackerError,
+  UnknownEntryError,
+  UnknownStepError,
+  UnknownUnitError,
+  addLogEntry,
+  removeLogEntry,
+  resolveLogEntry,
+  setStepDone,
+  setUnitDone,
+  validateTracker,
+} = require('./tracker-store');
 
 const PORT = Number(process.env.TRACKER_PORT) || 4310;
 const HOST = '127.0.0.1';
 const ADDRESS = `http://localhost:${PORT}`;
 const DATA_FILE = path.join(__dirname, 'tracker.json');
 const PAGE_FILE = path.join(__dirname, 'index.html');
-const MAX_BODY_BYTES = 1024;
+// Room for one journal entry of the longest allowed length, and little more.
+const MAX_BODY_BYTES = 4096;
 
 // Requests must name this server by its local address.
 // Without this, another website could point its own name at 127.0.0.1 and reach the tracker.
@@ -49,20 +62,35 @@ function readBody(request) {
     let size = 0;
     request.on('data', (part) => {
       size += part.length;
+      // Past the limit the rest is read and thrown away, so the page still gets a clear answer instead of a dropped connection.
+      if (size <= MAX_BODY_BYTES) {
+        parts.push(part);
+      }
+    });
+    request.on('end', () => {
       if (size > MAX_BODY_BYTES) {
         reject(new RangeError('The request is too large.'));
-        request.destroy();
-        return;
+      } else {
+        resolve(Buffer.concat(parts).toString('utf8'));
       }
-      parts.push(part);
     });
-    request.on('end', () => resolve(Buffer.concat(parts).toString('utf8')));
     request.on('error', reject);
   });
 }
 
-async function updateUnit(request, response, unitId) {
-  // A JSON content type and a matching origin together keep other websites from ticking units.
+function needDone(change) {
+  if (typeof change.done !== 'boolean') {
+    throw new InvalidChangeError('The change needs "done" set to true or false.');
+  }
+  return change.done;
+}
+
+/**
+ * Reads one change from the page, applies it and saves the file.
+ * "apply" receives the current tracker, the change and today's date, and returns the new tracker.
+ */
+async function saveChange(request, response, apply) {
+  // A JSON content type and a matching origin together keep other websites from changing the tracker.
   const contentType = request.headers['content-type'] || '';
   const origin = request.headers.origin;
   if (!contentType.startsWith('application/json')) {
@@ -76,16 +104,40 @@ async function updateUnit(request, response, unitId) {
   try {
     change = JSON.parse(await readBody(request));
   } catch (error) {
+    if (error instanceof RangeError) {
+      return sendJson(response, 413, { error: 'That is too long to save.' });
+    }
     return sendJson(response, 400, { error: 'The change could not be read.' });
   }
-  if (change === null || typeof change.done !== 'boolean') {
-    return sendJson(response, 400, { error: 'The change needs "done" set to true or false.' });
+  if (change === null || typeof change !== 'object') {
+    return sendJson(response, 400, { error: 'The change could not be read.' });
   }
 
-  const updated = setUnitDone(readTracker(), unitId, change.done, new Date());
+  const updated = apply(readTracker(), change, new Date());
   writeTracker(updated);
   return sendJson(response, 200, updated);
 }
+
+// Every change is a POST. The pattern names the thing being changed, and its groups are passed on as ids.
+const CHANGES = [
+  {
+    pattern: /^\/api\/units\/([A-Za-z0-9-]+)$/,
+    apply: ([unitId]) => (tracker, change, today) => setUnitDone(tracker, unitId, needDone(change), today),
+  },
+  {
+    pattern: /^\/api\/units\/([A-Za-z0-9-]+)\/steps\/([A-Za-z0-9-]+)$/,
+    apply: ([unitId, stepId]) => (tracker, change, today) => setStepDone(tracker, unitId, stepId, needDone(change), today),
+  },
+  {
+    pattern: /^\/api\/log$/,
+    apply: () => (tracker, change, today) => addLogEntry(tracker, change, today),
+  },
+  {
+    pattern: /^\/api\/log\/([A-Za-z0-9-]+)$/,
+    apply: ([entryId]) => (tracker, change, today) =>
+      change.remove === true ? removeLogEntry(tracker, entryId) : resolveLogEntry(tracker, entryId, change.resolution, today),
+  },
+];
 
 async function route(request, response) {
   if (!ALLOWED_HOSTS.has(request.headers.host)) {
@@ -100,23 +152,30 @@ async function route(request, response) {
   if (request.method === 'GET' && pathname === '/api/tracker') {
     return sendJson(response, 200, readTracker());
   }
-  const unitRoute = /^\/api\/units\/([A-Za-z0-9-]+)$/.exec(pathname);
-  if (request.method === 'POST' && unitRoute) {
-    return updateUnit(request, response, unitRoute[1]);
+  if (request.method === 'POST') {
+    for (const { pattern, apply } of CHANGES) {
+      const match = pattern.exec(pathname);
+      if (match) {
+        return saveChange(request, response, apply(match.slice(1)));
+      }
+    }
   }
   return sendJson(response, 404, { error: 'Nothing is served at this address.' });
 }
 
 function handle(request, response) {
   route(request, response).catch((error) => {
-    if (error instanceof UnknownUnitError) {
+    if (error instanceof UnknownUnitError || error instanceof UnknownStepError || error instanceof UnknownEntryError) {
       return sendJson(response, 404, { error: error.message });
+    }
+    if (error instanceof InvalidChangeError) {
+      return sendJson(response, 400, { error: error.message });
     }
     if (error instanceof InvalidTrackerError || error instanceof SyntaxError) {
       return sendJson(response, 500, { error: `tracker.json could not be used: ${error.message}` });
     }
     console.error(error);
-    return sendJson(response, 500, { error: 'The tracker hit an unexpected problem. See the terminal window.' });
+    return sendJson(response, 500, { error: 'The tracker hit an unexpected problem. See its window, or tracker.log when it runs with no window.' });
   });
 }
 

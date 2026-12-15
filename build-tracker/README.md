@@ -1,6 +1,7 @@
 # Build tracker
 
 A small page that shows how far the work on Astro Tracker has come: both what has been learned and what has been built.
+Each tile holds its plan, and a journal of the decisions, issues and successes on the way.
 It is a helper for the build phase only, and is not part of the product.
 
 ## Use it
@@ -38,28 +39,61 @@ Nothing else on the computer is changed.
 - Each tile is one independent piece of work.
 - A stage has up to two groups of tiles. **Learn** holds what you study: one tile per part of `docs/ai-learning/concept-map.md`. **Build** holds what gets built: one tile per chunk of `PLAN.md`.
 - A stage is complete when both groups are.
-- Click a tile to mark it complete. Click it again to undo.
 - Move between stages with the stage buttons at the top, the buttons at the bottom, or the left and right arrow keys.
+- Click a tile to open its plan in a panel. Close it with the cross, the Escape key, or the browser's back button.
+
+### What a tile's panel holds
+
+- **A build tile** shows what it is for, when it counts as done, and its plan as a short list of steps.
+  Each step says who does it: you, the AI, or both together.
+  Tick a step when it is done. The tile is complete when every step is ticked.
+- **A learning tile** shows the concepts of that part, each with the question it answers, and the chunk that uses them.
+  The concepts have no boxes to tick. The whole part is marked once, with "Mark this part as learned".
+- **Every tile has a journal** for what happened on the way: a decision, an issue, a success or a note.
+  An issue stays open, and shows on the tile, until it is marked as solved with how it was solved.
+
+### The journal of the whole project
+
+The Journal button at the top lists every entry from every tile, newest first, and can show one kind at a time.
+Entries that are not about one tile are added there, to the whole project.
+
+Each tile has its own address, for example `http://localhost:4310/#stage-2/chunk-5a`.
+The journal is at `http://localhost:4310/#journal`.
 
 ## Where the progress is stored
 
-Everything is in `tracker.json`: the stages, the tiles, and for each tile whether it is done and on which day.
+Everything is in `tracker.json`: the stages, the tiles, each tile's plan, what is done and on which day, and the journal.
 The file is in git, so progress travels with the repository and shows up in its history.
 
 A browser cannot write a file on its own.
-That is the only reason `server.js` exists: it receives a click and writes it into `tracker.json`.
+That is the only reason `server.js` exists: it receives a tick or a journal entry and writes it into `tracker.json`.
 It has no dependencies, and it answers only on this computer.
 
-To change a tile's name or text, or to add a tile, edit `tracker.json`.
-Every tile needs an `id` that no other tile uses, and a `kind` that is `learn` or `build`.
+The plan text is a short form of two longer files, which stay the full version:
+
+- A build tile's steps come from its chunk in `PLAN.md`.
+- A learning tile's concepts come from its part of `docs/ai-learning/concept-map.md`.
+
+Each tile names its longer file at the bottom of its panel.
+When one of those files changes, the tile is changed to match.
+
+### Changing the file by hand
+
+To change a tile's text, its steps or its concepts, edit `tracker.json`.
+The page refuses a file that breaks one of these rules, and says which one:
+
+- A tile needs an `id` that no other tile uses, and a `kind` that is `learn` or `build`.
+- A step needs an `id` that is its own within the tile, a `text`, and `done` set to `true` or `false`. Its `by` is `you`, `ai` or `both`.
+- A tile with steps is `done` exactly when all of its steps are.
+- A journal entry needs an `id` that no other entry uses, a `date` as `YYYY-MM-DD`, a `text`, and a `type` that is `decision`, `issue`, `success` or `note`.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `index.html` | The page |
-| `tracker.json` | The stages, the tiles and the progress |
-| `server.js` | The local server that saves a click into the file |
+| `tracker.json` | The stages, the tiles, each tile's plan, the progress and the journal |
+| `server.js` | The local server that saves a tick or a journal entry into the file |
 | `tracker-store.js` | The rules for changing and checking the data |
 | `tracker-store.test.js` | Tests for those rules |
 | `start-tracker.cmd` | Starts the server and opens the page |

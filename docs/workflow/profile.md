@@ -67,6 +67,7 @@ It also performs the "no project words" check on the generic pieces, and copies 
 | The developer's learning notes | `docs/learning-log.md` |
 | The AI concepts to learn, and their state | `docs/ai-learning/concept-map.md` |
 | AI terms, with exact definitions written by the mentor | `docs/ai-learning/glossary.md` |
+| Each tile's plan, its ticked steps, and the journal of decisions, issues and successes | `build-tracker/tracker.json`. The AI ticks a step when it is done and adds a journal entry when a decision is taken, an issue appears or is solved, or something succeeds. |
 
 ## Never in the repository
 
