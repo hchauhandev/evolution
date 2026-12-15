@@ -24,16 +24,16 @@ It is not machine-learning theory or model training.
 
 | # | Concept | The question it answers | State |
 |---|---|---|---|
-| 1.1 | The request | What are messages, roles and the system prompt? | not started |
-| 1.2 | The reply | What comes back besides the text: the stop reason and the token usage? | not started |
-| 1.3 | Keys and secrets | Where does an API key live, and where must it never appear? | not started |
-| 1.4 | No memory | If the model remembers nothing, how does a chat "remember"? | not started |
-| 1.5 | Errors, limits, time-outs, retries | What fails, which failures are worth retrying, and how long do you wait? | not started |
-| 1.6 | Structured output | How do you get JSON that matches a schema instead of free text? | not started |
-| 1.7 | Our interface around the provider | Why does the rest of the app never talk to the provider directly? | not started |
-| 1.8 | Testing with a fake model | How do you test code whose collaborator answers differently each time? | not started |
-| 1.9 | Logging tokens, time and cost | What do you record on every call, and why from the first day? | not started |
-| 1.10 | Hand-written client or a library | What does Spring AI do for you, and when is it worth it? | not started |
+| 1.1 | The request | What are messages, roles and the system prompt? | walked through 15 Dec 2026 |
+| 1.2 | The reply | What comes back besides the text: the stop reason and the token usage? | walked through 15 Dec 2026 |
+| 1.3 | Keys and secrets | Where does an API key live, and where must it never appear? | walked through 15 Dec 2026 |
+| 1.4 | No memory | If the model remembers nothing, how does a chat "remember"? | walked through 15 Dec 2026 |
+| 1.5 | Errors, limits, time-outs, retries | What fails, which failures are worth retrying, and how long do you wait? | walked through 15 Dec 2026 |
+| 1.6 | Structured output | How do you get JSON that matches a schema instead of free text? | walked through 15 Dec 2026 |
+| 1.7 | Our interface around the provider | Why does the rest of the app never talk to the provider directly? | walked through 15 Dec 2026 |
+| 1.8 | Testing with a fake model | How do you test code whose collaborator answers differently each time? | walked through 15 Dec 2026 |
+| 1.9 | Logging tokens, time and cost | What do you record on every call, and why from the first day? | walked through 15 Dec 2026 |
+| 1.10 | Hand-written client or a library | What does Spring AI do for you, and when is it worth it? | walked through 15 Dec 2026 |
 
 ## Part 2 - A reliable feature (chunk 6A, the plan builder)
 
