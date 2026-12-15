@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astro Tracker - build journey</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --text: #171c28;
+    --muted: #5a6376;
+    --border: #e1e5ec;
+    --track: #e6e9ef;
+    --accent: #3a4bc8;
+    --accent-soft: #eceefb;
+    --on-accent: #ffffff;
+    --done: #1c8757;
+    --done-soft: #edf8f2;
+    --done-border: #b9e2cd;
+    --shadow: 0 1px 2px rgba(23, 28, 40, 0.05), 0 6px 18px rgba(23, 28, 40, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1117;
+      --surface: #161a23;
+      --text: #e9ecf2;
+      --muted: #9aa3b6;
+      --border: #272d3a;
+      --track: #232936;
+      --accent: #93a0ff;
+      --accent-soft: #1d2240;
+      --on-accent: #0e1117;
+      --done: #52c794;
+      --done-soft: #13241c;
+      --done-border: #24523d;
+      --shadow: none;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .page { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  /* Top bar: what this is, and how far the whole build has come. */
+  .topbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .brand-name { font-size: 15px; font-weight: 650; letter-spacing: 0.01em; }
+  .brand-sub { color: var(--muted); font-size: 14px; }
+  .overall { min-width: 240px; flex: 0 1 300px; }
+  .overall-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .overall-label strong { color: var(--text); font-weight: 600; }
+  .bar { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .bar-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--done); transition: width 0.35s ease; }
+
+  /* Stage switcher. */
+  .stepper { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; margin: 28px 0 0; padding: 0; }
+  .step {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px 8px 8px;
+    background: transparent; border: 1px solid var(--border); border-radius: 999px;
+    font-size: 14px; color: var(--muted);
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .step:hover { border-color: var(--accent); color: var(--text); }
+  .step-number {
+    display: grid; place-items: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--track); color: var(--muted);
+    font-size: 12px; font-weight: 650;
+  }
+  .step-number svg { width: 13px; height: 13px; }
+  .step.is-complete .step-number { background: var(--done); color: var(--on-accent); }
+  .step.is-current { background: var(--surface); border-color: var(--accent); color: var(--text); font-weight: 600; box-shadow: var(--shadow); }
+  .step.is-current:not(.is-complete) .step-number { background: var(--accent); color: var(--on-accent); }
+
+  /* Stage heading. */
+  .stage-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 36px 0 20px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 4px 0 6px; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 700; }
+  .outcome { margin: 0; color: var(--muted); max-width: 72ch; }
+  .stage-count { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .stage-count strong { color: var(--text); font-size: 20px; font-weight: 700; }
+
+  /* Tiles: one per independent piece of work. */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 16px; }
+  .tile {
+    display: flex; flex-direction: column; gap: 8px;
+    min-height: 176px; padding: 18px;
+    text-align: left;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+  .tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .tile-top { display: flex; align-items: center; justify-content: space-between; }
+  .tile-chunk { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .check {
+    display: grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--border); color: transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .check svg { width: 14px; height: 14px; }
+  .tile:hover .check { border-color: var(--accent); }
+  .tile-name { font-size: 18px; font-weight: 650; line-height: 1.25; letter-spacing: -0.005em; }
+  .tile-about { font-size: 14px; color: var(--muted); flex: 1; }
+  .tile-foot { font-size: 13px; color: var(--muted); }
+
+  .tile.is-done { background: var(--done-soft); border-color: var(--done-border); }
+  .tile.is-done .check { background: var(--done); border-color: var(--done); color: var(--on-accent); }
+  .tile.is-done .tile-foot { color: var(--done); font-weight: 600; }
+
+  /* Moving between stages. */
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+  .nav-note { flex: 1; text-align: center; font-size: 14px; color: var(--done); font-weight: 600; min-height: 21px; }
+  .nav-button {
+    padding: 10px 18px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 14px; font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .nav-button:hover { border-color: var(--accent); }
+  .nav-button.is-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .nav-button.is-hidden { visibility: hidden; }
+
+  .status { margin-top: 16px; font-size: 14px; color: var(--muted); text-align: center; min-height: 21px; }
+
+  .notice { margin-top: 48px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; max-width: 620px; }
+  .notice h2 { margin: 0 0 8px; font-size: 20px; }
+  .notice p { margin: 0 0 8px; color: var(--muted); }
+  .notice code { background: var(--track); padding: 2px 6px; border-radius: 6px; font-size: 14px; color: var(--text); }
+
+  @media (max-width: 560px) {
+    .page { padding: 24px 16px 48px; }
+    h1 { font-size: 26px; }
+    .step-name { display: none; }
+    .step { padding: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    .tile:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div>
+      <div class="brand-name" id="brand-name">Astro Tracker</div>
+      <div class="brand-sub" id="brand-sub">Build journey</div>
+    </div>
+    <div class="overall" id="overall" hidden>
+      <div class="overall-label"><span>Whole build</span><span id="overall-count"></span></div>
+      <div class="bar" role="progressbar" aria-label="Whole build" aria-valuemin="0" id="overall-bar"><span class="bar-fill" id="overall-fill"></span></div>
+    </div>
+  </header>
+
+  <main id="app" hidden>
+    <nav aria-label="Stages">
+      <ol class="stepper" id="stepper"></ol>
+    </nav>
+
+    <section aria-labelledby="stage-name">
+      <div class="stage-head">
+        <div>
+          <div class="eyebrow" id="stage-eyebrow"></div>
+          <h1 id="stage-name"></h1>
+          <p class="outcome" id="stage-outcome"></p>
+        </div>
+        <div class="stage-count" id="stage-count"></div>
+      </div>
+
+      <div class="tiles" id="tiles"></div>
+
+      <div class="nav">
+        <button type="button" class="nav-button" id="previous"></button>
+        <div class="nav-note" id="nav-note"></div>
+        <button type="button" class="nav-button" id="next"></button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <section class="notice" id="notice" hidden>
+    <h2 id="notice-title"></h2>
+    <p id="notice-text"></p>
+    <p id="notice-how"></p>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const CHECK_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.6l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const state = { tracker: null, stageIndex: 0, saving: new Set() };
+  const byId = (id) => document.getElementById(id);
+
+  function make(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function doneCount(units) {
+    return units.filter((unit) => unit.done).length;
+  }
+
+  function isComplete(stage) {
+    return doneCount(stage.units) === stage.units.length;
+  }
+
+  function formatDay(isoDate) {
+    const [year, month, day] = isoDate.split('-').map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  // ----- Which stage is on screen -----
+
+  function stageFromAddress() {
+    const match = /^#stage-(\d+)$/.exec(window.location.hash);
+    if (!match) return null;
+    const index = Number(match[1]) - 1;
+    return index >= 0 && index < state.tracker.stages.length ? index : null;
+  }
+
+  // With no stage in the address, open where the work is: the first stage that still has something to do.
+  function firstOpenStage() {
+    const index = state.tracker.stages.findIndex((stage) => !isComplete(stage));
+    return index === -1 ? state.tracker.stages.length - 1 : index;
+  }
+
+  function goToStage(index) {
+    const address = '#stage-' + (index + 1);
+    if (window.location.hash === address) {
+      state.stageIndex = index;
+      render();
+    } else {
+      // Changing the address fires "hashchange", which draws the stage. It also makes the browser's back button work.
+      window.location.hash = address;
+    }
+  }
+
+  // ----- Drawing -----
+
+  function renderOverall() {
+    const units = state.tracker.stages.flatMap((stage) => stage.units);
+    const done = doneCount(units);
+    byId('overall-count').replaceChildren(make('strong', '', String(done)), ' of ' + units.length + ' done');
+    byId('overall-fill').style.width = (units.length ? (done / units.length) * 100 : 0) + '%';
+    const bar = byId('overall-bar');
+    bar.setAttribute('aria-valuemax', String(units.length));
+    bar.setAttribute('aria-valuenow', String(done));
+    byId('overall').hidden = false;
+  }
+
+  function renderStepper() {
+    const items = state.tracker.stages.map((stage, index) => {
+      const button = make('button', 'step');
+      button.type = 'button';
+      if (index === state.stageIndex) {
+        button.classList.add('is-current');
+        button.setAttribute('aria-current', 'step');
+      }
+      const number = make('span', 'step-number');
+      if (isComplete(stage)) {
+        button.classList.add('is-complete');
+        number.innerHTML = CHECK_ICON;
+      } else {
+        number.textContent = String(index + 1);
+      }
+      button.append(number, make('span', 'step-name', stage.name));
+      button.setAttribute('aria-label', 'Stage ' + (index + 1) + ': ' + stage.name + (isComplete(stage) ? ', complete' : ''));
+      button.addEventListener('click', () => goToStage(index));
+      const item = make('li');
+      item.append(button);
+      return item;
+    });
+    byId('stepper').replaceChildren(...items);
+  }
+
+  function renderTile(unit) {
+    const tile = make('button', 'tile' + (unit.done ? ' is-done' : ''));
+    tile.type = 'button';
+    tile.dataset.unitId = unit.id;
+    tile.setAttribute('aria-pressed', String(unit.done));
+
+    const top = make('div', 'tile-top');
+    const check = make('span', 'check');
+    check.innerHTML = CHECK_ICON;
+    top.append(make('span', 'tile-chunk', 'Chunk ' + unit.chunk), check);
+
+    const foot = unit.done
+      ? 'Completed' + (unit.doneOn ? ' on ' + formatDay(unit.doneOn) : '')
+      : 'About ' + unit.days + (unit.days === '1' ? ' day' : ' days');
+
+    tile.append(top, make('div', 'tile-name', unit.name), make('div', 'tile-about', unit.about), make('div', 'tile-foot', foot));
+    tile.addEventListener('click', () => toggleUnit(unit));
+    return tile;
+  }
+
+  function renderStage() {
+    const stages = state.tracker.stages;
+    const stage = stages[state.stageIndex];
+    const done = doneCount(stage.units);
+    const complete = isComplete(stage);
+    const isFirst = state.stageIndex === 0;
+    const isLast = state.stageIndex === stages.length - 1;
+
+    byId('stage-eyebrow').textContent = 'Stage ' + (state.stageIndex + 1) + ' of ' + stages.length;
+    byId('stage-name').textContent = stage.name;
+    byId('stage-outcome').textContent = stage.outcome || '';
+    byId('stage-count').replaceChildren(make('strong', '', String(done)), ' of ' + stage.units.length + ' done');
+    byId('tiles').replaceChildren(...stage.units.map(renderTile));
+
+    const previous = byId('previous');
+    previous.textContent = isFirst ? '' : '← ' + stages[state.stageIndex - 1].name;
+    previous.classList.toggle('is-hidden', isFirst);
+    previous.disabled = isFirst;
+
+    const next = byId('next');
+    next.textContent = isLast ? '' : (complete ? 'Go to stage ' + (state.stageIndex + 2) : stages[state.stageIndex + 1].name) + ' →';
+    next.classList.toggle('is-hidden', isLast);
+    next.classList.toggle('is-primary', complete && !isLast);
+    next.disabled = isLast;
+
+    const everythingDone = stages.every(isComplete);
+    byId('nav-note').textContent = everythingDone ? 'The whole build is complete.' : complete ? 'Stage complete.' : '';
+  }
+
+  function render() {
+    const tracker = state.tracker;
+    byId('brand-name').textContent = tracker.title || 'Build tracker';
+    byId('brand-sub').textContent = tracker.subtitle || '';
+    document.title = (tracker.title || 'Build tracker') + ' - ' + tracker.stages[state.stageIndex].name;
+    renderOverall();
+    renderStepper();
+    renderStage();
+    byId('notice').hidden = true;
+    byId('app').hidden = false;
+  }
+
+  function showNotice(title, text, how) {
+    byId('app').hidden = true;
+    byId('overall').hidden = true;
+    byId('notice-title').textContent = title;
+    byId('notice-text').textContent = text;
+    byId('notice-how').replaceChildren(...how);
+    byId('notice').hidden = false;
+  }
+
+  // ----- Talking to the local server -----
+
+  async function readProblem(response) {
+    try {
+      return (await response.json()).error || '';
+    } catch (error) {
+      return '';
+    }
+  }
+
+  // The page shows a tick only after the file has been written, so what is on screen is always what is saved.
+  async function toggleUnit(unit) {
+    if (state.saving.has(unit.id)) return;
+    state.saving.add(unit.id);
+    byId('status').textContent = '';
+    try {
+      const response = await fetch('/api/units/' + encodeURIComponent(unit.id), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ done: !unit.done }),
+      });
+      if (!response.ok) {
+        throw new Error(await readProblem(response));
+      }
+      state.tracker = await response.json();
+      render();
+      const tile = document.querySelector('[data-unit-id="' + unit.id + '"]');
+      if (tile) tile.focus({ preventScroll: true });
+    } catch (error) {
+      byId('status').textContent = 'That click was not saved. ' + (error.message || 'Check that the tracker window is still open, then try again.');
+    } finally {
+      state.saving.delete(unit.id);
+    }
+  }
+
+  async function start() {
+    let response;
+    try {
+      response = await fetch('/api/tracker', { cache: 'no-store' });
+    } catch (error) {
+      showNotice(
+        'The tracker is not running',
+        'This page saves your progress into tracker.json, and it needs its small local server to do that.',
+        ['Double-click ', make('code', '', 'start-tracker.cmd'), ' in the ', make('code', '', 'build-tracker'), ' folder. It opens this page for you.']
+      );
+      return;
+    }
+    if (!response.ok) {
+      showNotice('The tracker file could not be read', await readProblem(response), ['Fix ', make('code', '', 'tracker.json'), ', then reload this page.']);
+      return;
+    }
+    state.tracker = await response.json();
+    const fromAddress = stageFromAddress();
+    state.stageIndex = fromAddress === null ? firstOpenStage() : fromAddress;
+    render();
+  }
+
+  // ----- Wiring -----
+
+  byId('previous').addEventListener('click', () => goToStage(state.stageIndex - 1));
+  byId('next').addEventListener('click', () => goToStage(state.stageIndex + 1));
+
+  window.addEventListener('hashchange', () => {
+    if (!state.tracker) return;
+    const fromAddress = stageFromAddress();
+    state.stageIndex = fromAddress === null ? firstOpenStage() : fromAddress;
+    render();
+    window.scrollTo({ top: 0 });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!state.tracker || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft' && state.stageIndex > 0) goToStage(state.stageIndex - 1);
+    if (event.key === 'ArrowRight' && state.stageIndex < state.tracker.stages.length - 1) goToStage(state.stageIndex + 1);
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+{
+  "formatVersion": 1,
+  "title": "Astro Tracker",
+  "subtitle": "Build journey",
+  "stages": [
+    {
+      "id": "stage-1",
+      "name": "Foundation",
+      "outcome": "A deployed app with a database, tests, quality guards and Google sign-in.",
+      "units": [
+        {
+          "id": "chunk-0",
+          "chunk": "0",
+          "name": "Project skeleton",
+          "about": "An empty Spring Boot app that starts and answers on one test address.",
+          "days": "1",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-1",
+          "chunk": "1",
+          "name": "First API and quality guards",
+          "about": "One real endpoint built the way every later one will be, with automated checks on every push.",
+          "days": "2 to 3",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-2",
+          "chunk": "2",
+          "name": "Database",
+          "about": "PostgreSQL in Docker, the first tables, and data saved and read back.",
+          "days": "2 to 3",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-3",
+          "chunk": "3",
+          "name": "First deploy",
+          "about": "The nearly empty app running on the internet for free, with its database.",
+          "days": "2 to 3",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-4",
+          "chunk": "4",
+          "name": "Google sign-in",
+          "about": "Sign in with Google, a session that survives restarts, and data that belongs to one user.",
+          "days": "3 to 4",
+          "done": false,
+          "doneOn": null
+        }
+      ]
+    },
+    {
+      "id": "stage-2",
+      "name": "Plans come in",
+      "outcome": "A plan can enter the app, from a file or built with AI.",
+      "units": [
+        {
+          "id": "chunk-5",
+          "chunk": "5",
+          "name": "Plan file format",
+          "about": "The written contract for a plan file, and the prompt that makes any AI tool produce it.",
+          "days": "2 to 3",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-5a",
+          "chunk": "5A",
+          "name": "First model call",
+          "about": "The app asks an AI model a question and gets a typed answer back, with cost and time recorded.",
+          "days": "3 to 4",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-6",
+          "chunk": "6",
+          "name": "Plan importer",
+          "about": "Paste or upload a plan file and get a saved plan, or a clear message about what is wrong.",
+          "days": "3 to 4",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-6a",
+          "chunk": "6A",
+          "name": "AI plan builder",
+          "about": "State a goal, answer a few questions, and get a plan that passes the same rules as an imported file.",
+          "days": "5 to 7",
+          "done": false,
+          "doneOn": null
+        }
+      ]
+    },
+    {
+      "id": "stage-3",
+      "name": "The tracker itself",
+      "outcome": "The app tells you what to do today and shows how far you have come.",
+      "units": [
+        {
+          "id": "chunk-7",
+          "chunk": "7",
+          "name": "Plan engine",
+          "about": "Plain Java code that answers one question: what should this person do today?",
+          "days": "4 to 5",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-8",
+          "chunk": "8",
+          "name": "Today screen",
+          "about": "The first real screen: today's tasks with tick boxes that save.",
+          "days": "3 to 4",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-9",
+          "chunk": "9",
+          "name": "Stars and calendar",
+          "about": "The month calendar with a star on every day you showed up.",
+          "days": "2 to 3",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-10",
+          "chunk": "10",
+          "name": "Themes and the journey",
+          "about": "The star's life journey that moves forward as work gets done.",
+          "days": "3 to 5",
+          "done": false,
+          "doneOn": null
+        }
+      ]
+    },
+    {
+      "id": "stage-4",
+      "name": "The full product",
+      "outcome": "Everything a user needs for the long run.",
+      "units": [
+        {
+          "id": "chunk-11",
+          "chunk": "11",
+          "name": "Side quests and log-only",
+          "about": "Log work that was not in the plan, or use the app with no plan at all.",
+          "days": "2 to 3",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-11a",
+          "chunk": "11A",
+          "name": "Quick log",
+          "about": "Type one line and the app turns it into log entries, saved after you confirm.",
+          "days": "2 to 3",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-12",
+          "chunk": "12",
+          "name": "Rework a plan",
+          "about": "Export the plan, change it, bring it back, and lose nothing.",
+          "days": "4 to 5",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-12a",
+          "chunk": "12A",
+          "name": "Rework assistant",
+          "about": "Say what changed, and the model proposes changes you preview and apply.",
+          "days": "4 to 6",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-13",
+          "chunk": "13",
+          "name": "Animations",
+          "about": "The small moments: a star appearing, a stage completing, the space background gently alive.",
+          "days": "2 to 3",
+          "done": false,
+          "doneOn": null
+        }
+      ]
+    },
+    {
+      "id": "stage-5",
+      "name": "Launch and beyond",
+      "outcome": "Shared with other people, then opened to their AI tools.",
+      "units": [
+        {
+          "id": "chunk-14",
+          "chunk": "14",
+          "name": "Hardening and launch",
+          "about": "Safe to share with other people.",
+          "days": "3 to 4",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-15",
+          "chunk": "15",
+          "name": "Bring your tracker in",
+          "about": "You become the first real user, with your full history.",
+          "days": "2 to 3",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-17",
+          "chunk": "17",
+          "name": "Token access",
+          "about": "A client that is not a browser can use the API with bearer tokens.",
+          "days": "3 to 4",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-18",
+          "chunk": "18",
+          "name": "MCP server",
+          "about": "Your own AI tool reads today's tasks, ticks one, and sends in a finished plan.",
+          "days": "3 to 4",
+          "done": false,
+          "doneOn": null
+        },
+        {
+          "id": "chunk-19",
+          "chunk": "19",
+          "name": "Coach chatbot",
+          "about": "A chat inside the app about your plan and progress, built for your own learning.",
+          "days": "3 to 5",
+          "done": false,
+          "doneOn": null
+        }
+      ]
+    }
+  ]
+}

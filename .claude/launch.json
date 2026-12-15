@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "build-tracker",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["build-tracker/server.js"],
+      "port": 4310
+    }
+  ]
+}
