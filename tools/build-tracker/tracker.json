@@ -51,8 +51,8 @@
           "days": "1",
           "usedIn": "Every AI chunk, starting with Chunk 5A",
           "source": "docs/ai-learning/concept-map.md, Part 0",
-          "done": false,
-          "doneOn": null,
+          "done": true,
+          "doneOn": "2026-12-16",
           "topics": [
             {
               "id": "0.1",
@@ -167,7 +167,7 @@
               "type": "issue",
               "text": "The brief says Spring Boot 4.2.0, and that is not confirmed. Spring AI's documentation names Boot 4.0.x and 4.1.x for Spring AI 2.0.x and does not list 4.2. Check before generating the project.",
               "resolvedOn": "2026-12-15",
-              "resolution": "Checked the same day: Spring Boot 4.2.0 stays. Spring AI 2.1.0 is built on Boot 4.2.0, shown by its published build files and by start.spring.io. The getting-started page is behind. The facts are in the brief."
+              "resolution": "sprint boot 4.2.0 is compatabile with Spring AI 2.0.x"
             }
           ]
         },
