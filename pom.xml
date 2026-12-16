@@ -11,8 +11,8 @@
 	<groupId>io.github.hchauhandev</groupId>
 	<artifactId>evolution</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>evolution</name>
+	<description>A free community web app for tracking a long-term plan as a themed journey</description>
 	<url/>
 	<licenses>
 		<license/>
