@@ -14,7 +14,7 @@ If the tracker is already running with no window (see below), it only opens the 
 From a terminal, the same thing is:
 
 ```powershell
-node build-tracker/server.js --open
+node tools/build-tracker/server.js --open
 ```
 
 ## Start it with Windows
@@ -37,7 +37,7 @@ Nothing else on the computer is changed.
 
 - The page shows one stage at a time, as tiles.
 - Each tile is one independent piece of work.
-- A stage has up to two groups of tiles. **Learn** holds what you study: one tile per part of `docs/ai-learning/concept-map.md`. **Build** holds what gets built: one tile per chunk of `PLAN.md`.
+- A stage has up to two groups of tiles. **Learn** holds what you study: one tile per part of `docs/ai-learning/concept-map.md`. **Build** holds what gets built: one tile per chunk of `docs/plan/PLAN.md`.
 - A stage is complete when both groups are.
 - Move between stages with the stage buttons at the top, the buttons at the bottom, or the left and right arrow keys.
 - Click a tile to open its plan in a panel. Close it with the cross, the Escape key, or the browser's back button.
@@ -71,7 +71,7 @@ It has no dependencies, and it answers only on this computer.
 
 The plan text is a short form of two longer files, which stay the full version:
 
-- A build tile's steps come from its chunk in `PLAN.md`.
+- A build tile's steps come from its chunk in `docs/plan/PLAN.md`.
 - A learning tile's concepts come from its part of `docs/ai-learning/concept-map.md`.
 
 Each tile names its longer file at the bottom of its panel.
@@ -105,5 +105,5 @@ The page refuses a file that breaks one of these rules, and says which one:
 ## Tests
 
 ```powershell
-node --test build-tracker/tracker-store.test.js
+node --test tools/build-tracker/tracker-store.test.js
 ```

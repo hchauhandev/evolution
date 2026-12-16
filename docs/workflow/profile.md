@@ -35,7 +35,7 @@ The developer writes all the code that touches a model, and the AI writes code i
 | Purpose | Command | Since |
 |---|---|---|
 | Full check | `node --test .claude/hooks/guard-rules.test.js` | W0 |
-| Toy chunk check | `node --test examples/toy-chunk/slugify.test.js` | W0, kept with the toy chunk as the worked example of a verifier run |
+| Toy chunk check | `node --test tools/toy-chunk/slugify.test.js` | W0, kept with the toy chunk as the worked example of a verifier run |
 
 | Sync the workflow's own repository | `node ../xlr8/scripts/sync-from-project.js .` then commit and push in `../xlr8` | W0 |
 
@@ -67,7 +67,7 @@ It also performs the "no project words" check on the generic pieces, and copies 
 | The developer's learning notes | `docs/learning-log.md` |
 | The AI concepts to learn, and their state | `docs/ai-learning/concept-map.md` |
 | AI terms, with exact definitions written by the mentor | `docs/ai-learning/glossary.md` |
-| Each tile's plan, its ticked steps, and the journal of decisions, issues and successes | `build-tracker/tracker.json`. The AI ticks a step when it is done and adds a journal entry when a decision is taken, an issue appears or is solved, or something succeeds. |
+| Each tile's plan, its ticked steps, and the journal of decisions, issues and successes | `tools/build-tracker/tracker.json`. The AI ticks a step when it is done and adds a journal entry when a decision is taken, an issue appears or is solved, or something succeeds. |
 
 ## Never in the repository
 

@@ -219,8 +219,9 @@ Only `health` will be open over the web, set explicitly in `application.properti
 
 Steps 2 to 5 are done.
 You generated the project on 15 Dec 2026, and at your request the AI copied it into this folder, unchanged, on 16 Dec 2026.
-What is left is steps 1, 6 and 7.
-Your generated `pom.xml` has an empty `<name/>` and `<description/>`; fill them in with the values from the table before you commit.
+You committed it the same day (step 7).
+Step 1 is dropped: it was there to keep the AI from writing the generated files, and they are committed now. Reserving `src/` from here on would block the AI's own share of the split.
+What is left is step 6, and filling in the empty `<name/>` and `<description/>` in `pom.xml` with the values from the table.
 
 Run the commands in PowerShell, where the prompt starts with `PS`.
 In a Command Prompt window, type `powershell` first.

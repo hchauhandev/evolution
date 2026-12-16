@@ -6,4 +6,4 @@
 # Lines starting with "#" are ignored.
 #
 # This file is the developer's. The AI proposes lines; the developer pastes and removes them.
-examples/toy-chunk/owner-note.txt
+tools/toy-chunk/owner-note.txt

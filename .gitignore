@@ -11,7 +11,7 @@ secrets/
 .claude/worktrees/
 
 # What the build tracker prints when it runs with no window
-build-tracker/tracker.log
+tools/build-tracker/tracker.log
 
 # Editors and operating system
 .idea/

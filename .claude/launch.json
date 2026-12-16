@@ -4,7 +4,7 @@
     {
       "name": "build-tracker",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["build-tracker/server.js"],
+      "runtimeArgs": ["tools/build-tracker/server.js"],
       "port": 4310
     }
   ]

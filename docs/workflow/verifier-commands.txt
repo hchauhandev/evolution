@@ -6,4 +6,4 @@
 # This file is the developer's. The AI proposes lines; the developer pastes and removes them.
 
 node --test .claude/hooks/guard-rules.test.js
-node --test examples/toy-chunk/slugify.test.js
+node --test tools/toy-chunk/slugify.test.js

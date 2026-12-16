@@ -7,7 +7,7 @@ A row changes in the same change as the step's file.
 | Chunk | Lane | Step | Gate | Waiting on | Verifier rounds | Last commit |
 |---|---|---|---|---|---|---|
 | W0 - workflow foundation | full | **Done** (closed 14 Dec 2026) | Closed by the developer with gates open: no single verifier PASS, no explain-back, no learning notes. 13 of 16 acceptance checks met. See `W0-workflow-foundation/record.md`. | Nobody | 3 on the toy chunk | see `git log` |
-| 0 - project skeleton | full | 1 - Brief (design shown) | Your agreement to the design, the split and the acceptance checks. Doing your part counts as agreeing. | **You**: the project is generated and copied in. Left in "Your part, step by step" of `00-project-skeleton/brief.md`: reserve (step 1), run (step 6), commit (step 7). | 0 | starting commit is recorded when step 2 opens |
+| 0 - project skeleton | full | 1 - Brief (design shown) | Your agreement to the design, the split and the acceptance checks. Doing your part counts as agreeing. | **You**: the generated project is in and committed (`9be6f49`). Left in "Your part, step by step" of `00-project-skeleton/brief.md`: run the app and open the health address (step 6), and fill in the empty name and description in `pom.xml`. | 0 | starting commit is recorded when step 2 opens |
 
 ## Log
 
@@ -28,3 +28,4 @@ A row changes in the same change as the step's file.
 - 14 Dec 2026 - Chunk 0: all four design questions and both plan confirmations delegated to the AI, recorded in `00-project-skeleton/answers.md`. The design, the split and 12 acceptance checks are in the brief. Waiting for the developer to agree and generate the project.
 - 15 Dec 2026 - Chunk 0: the developer asked to start the Spring Boot setup. The check that plan decision L25 asks for is done and written in the brief: Spring AI 2.1.0 is built on Spring Boot 4.2.0, so 4.2.0 stays. Still step 1, waiting on the developer to do "Your part, step by step".
 - 16 Dec 2026 - The project and the product were renamed from Astro Tracker to Evolution, at the developer's request. `PLAN.md` moved to `docs/plan/` and `WORKFLOW.md` to `docs/workflow/`; `docs/README.md` says what each folder holds. Records written before this day keep the old name and paths. The generated Spring Boot project was copied in unchanged and waits for the developer's commit.
+- 16 Dec 2026 - The developer committed the generated project (`9be6f49`) and moved the toy chunk to `tools/toy-chunk/`. The build tracker moved to `tools/build-tracker/`. The folder on disk is still to be renamed to `evolution`.

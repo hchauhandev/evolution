@@ -107,7 +107,7 @@
           "about": "An empty Spring Boot app that starts and answers on one test address.",
           "days": "1",
           "outcome": "The first commit is pushed and you can explain what each top-level file is for.",
-          "source": "PLAN.md, Chunk 0, and docs/chunks/00-project-skeleton/brief.md",
+          "source": "docs/plan/PLAN.md, Chunk 0, and docs/chunks/00-project-skeleton/brief.md",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -179,7 +179,7 @@
           "about": "One real endpoint built the way every later one will be, with automated checks on every push.",
           "days": "2 to 3",
           "outcome": "A push with a failing test or a broken architecture rule is rejected automatically.",
-          "source": "PLAN.md, Chunk 1",
+          "source": "docs/plan/PLAN.md, Chunk 1",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -235,7 +235,7 @@
           "about": "PostgreSQL in Docker, the first tables, and data saved and read back.",
           "days": "2 to 3",
           "outcome": "The app starts from an empty database and creates its own tables.",
-          "source": "PLAN.md, Chunk 2",
+          "source": "docs/plan/PLAN.md, Chunk 2",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -291,7 +291,7 @@
           "about": "The nearly empty app running on the internet for free, with its database.",
           "days": "2 to 3",
           "outcome": "A real number for the wake-up wait, and a decision: stay on Cloud Run or switch to Render.",
-          "source": "PLAN.md, Chunk 3",
+          "source": "docs/plan/PLAN.md, Chunk 3",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -347,7 +347,7 @@
           "about": "Sign in with Google, a session that survives restarts, and data that belongs to one user.",
           "days": "3 to 4",
           "outcome": "Every endpoint except the landing page refuses an anonymous caller.",
-          "source": "PLAN.md, Chunk 4",
+          "source": "docs/plan/PLAN.md, Chunk 4",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -540,7 +540,7 @@
           "about": "The written contract for a plan file, and the prompt that makes any AI tool produce it.",
           "days": "2 to 3",
           "outcome": "The format is in docs/plan-format.md and the prompt in docs/prompt.md.",
-          "source": "PLAN.md, Chunk 5",
+          "source": "docs/plan/PLAN.md, Chunk 5",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -589,7 +589,7 @@
           "about": "The app asks an AI model a question and gets a typed answer back, with cost and time recorded.",
           "days": "3 to 4",
           "outcome": "With AI switched off, or the provider down, the app still starts and every non-AI feature works.",
-          "source": "PLAN.md, Chunk 5A",
+          "source": "docs/plan/PLAN.md, Chunk 5A",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -652,7 +652,7 @@
           "about": "Paste or upload a plan file and get a saved plan, or a clear message about what is wrong.",
           "days": "3 to 4",
           "outcome": "Adding a new rule or a new file type means adding one class and changing no existing one.",
-          "source": "PLAN.md, Chunk 6",
+          "source": "docs/plan/PLAN.md, Chunk 6",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -708,7 +708,7 @@
           "about": "State a goal, answer a few questions, and get a plan that passes the same rules as an imported file.",
           "days": "5 to 7",
           "outcome": "A prompt change cannot be merged unless the eval run passes, and copy-and-paste works as before.",
-          "source": "PLAN.md, Chunk 6A",
+          "source": "docs/plan/PLAN.md, Chunk 6A",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -778,7 +778,7 @@
           "about": "Plain Java code that answers one question: what should this person do today?",
           "days": "4 to 5",
           "outcome": "The engine handles a fresh plan, a half-done day, a week away, three tracks with one finished, and a finished plan, with no Spring import.",
-          "source": "PLAN.md, Chunk 7",
+          "source": "docs/plan/PLAN.md, Chunk 7",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -834,7 +834,7 @@
           "about": "The first real screen: today's tasks with tick boxes that save.",
           "days": "3 to 4",
           "outcome": "Loading Today runs a fixed, small number of queries, and user text can never run as code in the page.",
-          "source": "PLAN.md, Chunk 8",
+          "source": "docs/plan/PLAN.md, Chunk 8",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -883,7 +883,7 @@
           "about": "The month calendar with a star on every day you showed up.",
           "days": "2 to 3",
           "outcome": "A day counts as \"today\" by the user's own clock, not the server's.",
-          "source": "PLAN.md, Chunk 9",
+          "source": "docs/plan/PLAN.md, Chunk 9",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -932,7 +932,7 @@
           "about": "The star's life journey that moves forward as work gets done.",
           "days": "3 to 5",
           "outcome": "A second theme with a different number of stages needs only a new folder, and no code change.",
-          "source": "PLAN.md, Chunk 10",
+          "source": "docs/plan/PLAN.md, Chunk 10",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -1075,7 +1075,7 @@
           "about": "Log work that was not in the plan, or use the app with no plan at all.",
           "days": "2 to 3",
           "outcome": "A user with no plan can pick 30, 60 or 90 stars as their journey and advance one step per star.",
-          "source": "PLAN.md, Chunk 11",
+          "source": "docs/plan/PLAN.md, Chunk 11",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -1131,7 +1131,7 @@
           "about": "Type one line and the app turns it into log entries, saved after you confirm.",
           "days": "2 to 3",
           "outcome": "Nothing is saved without the user's confirmation, and with AI off the manual form is all the user sees.",
-          "source": "PLAN.md, Chunk 11A",
+          "source": "docs/plan/PLAN.md, Chunk 11A",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -1187,7 +1187,7 @@
           "about": "Export the plan, change it, bring it back, and lose nothing.",
           "days": "4 to 5",
           "outcome": "A finished task can never be deleted by an import, only archived, and a reached stage stays reached.",
-          "source": "PLAN.md, Chunk 12",
+          "source": "docs/plan/PLAN.md, Chunk 12",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -1243,7 +1243,7 @@
           "about": "Say what changed, and the model proposes changes you preview and apply.",
           "days": "4 to 6",
           "outcome": "Every change from the assistant goes through the same commands, preview and undo as a re-import, and the model cannot write to the database.",
-          "source": "PLAN.md, Chunk 12A",
+          "source": "docs/plan/PLAN.md, Chunk 12A",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -1299,7 +1299,7 @@
           "about": "The small moments: a star appearing, a stage completing, the space background gently alive.",
           "days": "2 to 3",
           "outcome": "The page still loads fast, and all animation code stays under 15 kB compressed.",
-          "source": "PLAN.md, Chunk 13",
+          "source": "docs/plan/PLAN.md, Chunk 13",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -1430,7 +1430,7 @@
           "about": "Safe to share with other people.",
           "days": "3 to 4",
           "outcome": "A stranger can sign in, import a plan, tick a task and delete their account.",
-          "source": "PLAN.md, Chunk 14",
+          "source": "docs/plan/PLAN.md, Chunk 14",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -1493,7 +1493,7 @@
           "about": "You become the first real user, with your full history.",
           "days": "2 to 3",
           "outcome": "Nothing from the old tracker is missing, and you switch over.",
-          "source": "PLAN.md, Chunk 15",
+          "source": "docs/plan/PLAN.md, Chunk 15",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -1542,7 +1542,7 @@
           "about": "A client that is not a browser can use the API with bearer tokens.",
           "days": "3 to 4",
           "outcome": "A client that is not a browser can use the API with bearer tokens, and a user can take that access back.",
-          "source": "PLAN.md, Chunk 17",
+          "source": "docs/plan/PLAN.md, Chunk 17",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -1591,7 +1591,7 @@
           "about": "Your own AI tool reads today's tasks, ticks one, and sends in a finished plan.",
           "days": "3 to 4",
           "outcome": "A tool can do nothing the signed-in user could not do in the app.",
-          "source": "PLAN.md, Chunk 18",
+          "source": "docs/plan/PLAN.md, Chunk 18",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -1640,7 +1640,7 @@
           "about": "A chat inside the app about your plan and progress, built for your own learning.",
           "days": "3 to 5",
           "outcome": "A chat inside the app about the user's real plan and progress, behind its own switch.",
-          "source": "PLAN.md, Chunk 19",
+          "source": "docs/plan/PLAN.md, Chunk 19",
           "done": false,
           "doneOn": null,
           "steps": [
