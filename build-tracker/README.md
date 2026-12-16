@@ -1,6 +1,6 @@
 # Build tracker
 
-A small page that shows how far the work on Astro Tracker has come: both what has been learned and what has been built.
+A small page that shows how far the work on Evolution has come: both what has been learned and what has been built.
 Each tile holds its plan, and a journal of the decisions, issues and successes on the way.
 It is a helper for the build phase only, and is not part of the product.
 
@@ -23,7 +23,7 @@ Double-click `autostart-on.cmd` once.
 From then on the tracker starts by itself each time you sign in, with no window and without opening the browser.
 The page is then always at `http://localhost:4310`.
 
-It works by adding one shortcut, "Astro build tracker", to your Windows Startup folder.
+It works by adding one shortcut, "Evolution build tracker", to your Windows Startup folder.
 The shortcut runs `start-tracker-hidden.cmd`, which you can also double-click yourself.
 Nothing else on the computer is changed.
 
