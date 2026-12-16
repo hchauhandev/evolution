@@ -177,7 +177,9 @@ You then see what each one changes, one at a time.
 
 ### Q4 - The test address: Actuator's health address
 
-`http://localhost:8080/actuator/health` replies `{"status":"UP"}` with no code written.
+`http://localhost:8080/actuator/health` replies with the status `UP`, with no code written.
+The real reply also lists two groups, `liveness` and `readiness`: `{"groups":["liveness","readiness"],"status":"UP"}`.
+Corrected on 16 Dec 2026 from the running app; this brief first predicted the status alone.
 
 - It is the address the hosting platform will call in chunk 3 to decide whether the app is alive, so it is needed anyway.
 - The first hand-written controller belongs to chunk 1, where it is built with its tests and the error format from the first line. A throwaway controller now would be written once in a hurry and then rewritten.
@@ -195,11 +197,11 @@ Only `health` will be open over the web, set explicitly in `application.properti
 
 - **The GitHub repository exists.** It was created on 14 Dec 2026 as **private**, at your request, and everything so far is pushed. The plan says public; that switch is yours to make, and it is not part of this chunk's gate.
 - Before it goes public, the saved verifier reports need their machine paths removed.
-- GitHub's secret scanning and push protection are, from memory, free for public repositories only. I will check that in the build step and switch them on when the repository goes public.
+- GitHub's secret scanning and push protection are tied to the repository being public. Checked on 16 Dec 2026: GitHub's documentation says secret scanning runs automatically and free on public repositories. Push protection is checked when the repository goes public.
 
 ### Honest limits
 
-- The exact behaviour of Actuator's defaults in Spring Boot 4.2 is checked in the build step, not assumed from older versions.
+- Actuator's defaults were checked in the build step, on 16 Dec 2026: in Spring Boot 4.2.0 only `health` is open over HTTP by default. The setting in `application.properties` states that on purpose, so a changed default cannot open more.
 - Nothing is deployed in this chunk. "It runs" means it runs on your machine.
 
 ## Split: who does what
@@ -221,8 +223,8 @@ Steps 2 to 5 are done.
 You generated the project on 15 Dec 2026, and at your request the AI copied it into this folder, unchanged, on 16 Dec 2026.
 You committed it the same day (step 7).
 Step 1 is dropped: it was there to keep the AI from writing the generated files, and they are committed now. Reserving `src/` from here on would block the AI's own share of the split.
-The name and description in `pom.xml` are filled in and wait for your commit.
-What is left is that commit, and step 6.
+The name and description in `pom.xml` are filled in and committed (`125e700`), and step 6 is done.
+Nothing is left in this part.
 
 Run the commands in PowerShell, where the prompt starts with `PS`.
 In a Command Prompt window, type `powershell` first.
@@ -296,7 +298,7 @@ The independent verifier tests this list.
 11. `docs/decisions/`, `docs/diagrams/`, `docs/patterns.md` and `docs/learning-log.md` exist.
 12. `HANDOFF-full.md` is not tracked by git.
 
-Checked by you, not by the verifier: the app starts with `./mvnw spring-boot:run`, and the health address shows `{"status":"UP"}` in your browser.
+Checked by you, not by the verifier: the app starts with `./mvnw spring-boot:run`, and the health address shows the status `UP` in your browser. **Done by you on 16 Dec 2026.**
 
 One line for you to paste when the build step starts, so the verifier may run the check:
 
@@ -313,5 +315,7 @@ The AI topic that rides along with this chunk is small: what belongs in a projec
 - Spring Initializr options and a sample generated `pom.xml`, read from https://start.spring.io on 14 Dec 2026.
 - Tool versions: read from this machine on 14 Dec 2026, and Java read again on 15 Dec 2026.
 - Spring Initializr options and its Spring AI version table, read again from https://start.spring.io on 15 Dec 2026.
+- Spring Boot 4.2.0 Actuator endpoints, read from https://docs.spring.io/spring-boot/reference/actuator/endpoints.html on 16 Dec 2026.
+- GitHub secret scanning, read from https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning on 16 Dec 2026.
 - Spring AI 2.1.0 build files, read from https://repo1.maven.org/maven2/org/springframework/ai/ on 15 Dec 2026.
 - Spring AI "Getting started" page and releases page, read from https://docs.spring.io/spring-ai/reference/getting-started.html and https://github.com/spring-projects/spring-ai/releases on 15 Dec 2026.

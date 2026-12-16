@@ -7,7 +7,7 @@ A row changes in the same change as the step's file.
 | Chunk | Lane | Step | Gate | Waiting on | Verifier rounds | Last commit |
 |---|---|---|---|---|---|---|
 | W0 - workflow foundation | full | **Done** (closed 14 Dec 2026) | Closed by the developer with gates open: no single verifier PASS, no explain-back, no learning notes. 13 of 16 acceptance checks met. See `W0-workflow-foundation/record.md`. | Nobody | 3 on the toy chunk | see `git log` |
-| 0 - project skeleton | full | 1 - Brief (design shown) | Your agreement to the design, the split and the acceptance checks. Doing your part counts as agreeing. | **You**: the generated project is in and committed (`9be6f49`). Left in "Your part, step by step" of `00-project-skeleton/brief.md`: run the app and open the health address (step 6), and commit `pom.xml`, which now holds your name and description. | 0 | starting commit is recorded when step 2 opens |
+| 0 - project skeleton | full | 3 - Build | The full check, `./mvnw verify`, passes | **AI**: its share of the split in `00-project-skeleton/brief.md` | 0 | Build starts from `0f21fc4`. The generated project is `9be6f49`. |
 
 ## Log
 
@@ -30,3 +30,4 @@ A row changes in the same change as the step's file.
 - 16 Dec 2026 - The project and the product were renamed from Astro Tracker to Evolution, at the developer's request. `PLAN.md` moved to `docs/plan/` and `WORKFLOW.md` to `docs/workflow/`; `docs/README.md` says what each folder holds. Records written before this day keep the old name and paths. The generated Spring Boot project was copied in unchanged and waits for the developer's commit.
 - 16 Dec 2026 - The developer committed the generated project (`9be6f49`) and moved the toy chunk to `tools/toy-chunk/`. The build tracker moved to `tools/build-tracker/`. The folder on disk is still to be renamed to `evolution`.
 - 16 Dec 2026 - The developer had filled in the name and description in `pom.xml`, but in the separate `evolution-generated` folder. At the developer's request the AI copied that file in; those two lines are the only change. `./mvnw verify` passes with it. The folder on disk is now named `evolution`.
+- 16 Dec 2026 - Chunk 0 steps 1 and 2 passed. The developer ran the app, saw the status `UP` at the health address, and committed `pom.xml` (`125e700`). Doing this part counts as agreeing to the design, the split and the acceptance checks. Step 3 (Build) opened.
