@@ -19,3 +19,9 @@ build-tracker/tracker.log
 *.iml
 .DS_Store
 Thumbs.db
+
+# Java build output, and the generator's help page
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+HELP.md
