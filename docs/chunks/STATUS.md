@@ -7,7 +7,7 @@ A row changes in the same change as the step's file.
 | Chunk | Lane | Step | Gate | Waiting on | Verifier rounds | Last commit |
 |---|---|---|---|---|---|---|
 | W0 - workflow foundation | full | **Done** (closed 14 Dec 2026) | Closed by the developer with gates open: no single verifier PASS, no explain-back, no learning notes. 13 of 16 acceptance checks met. See `W0-workflow-foundation/record.md`. | Nobody | 3 on the toy chunk | see `git log` |
-| 0 - project skeleton | full | 4 - Verify | PASS from the independent verifier, and your explain-back in writing | **You**: add the line `git ls-files HANDOFF-full.md` to `docs/workflow/verifier-commands.txt` and commit it, so the verifier can settle check 12. Then answer the three explain-back questions. **AI**, after the line is in: run round 2. | 1 | Build starts from `0f21fc4`. The generated project is `9be6f49`. |
+| 0 - project skeleton | full | 4 - Verify | PASS from the independent verifier: **met** in round 2. Your explain-back in writing: open. | **You**: answer the three explain-back questions, which are in the log below. | 2 | Build starts from `0f21fc4`. The generated project is `9be6f49`. |
 
 ## Log
 
@@ -33,3 +33,4 @@ A row changes in the same change as the step's file.
 - 16 Dec 2026 - Chunk 0 steps 1 and 2 passed. The developer ran the app, saw the status `UP` at the health address, and committed `pom.xml` (`125e700`). Doing this part counts as agreeing to the design, the split and the acceptance checks. Step 3 (Build) opened.
 - 16 Dec 2026 - Chunk 0 step 3 (Build) passed: `./mvnw verify` reports 3 tests, 3 passed. The closed-address test was also run with every Actuator address opened on purpose, and it failed as it should. Step 4 (Verify) opened.
 - 16 Dec 2026 - Chunk 0 verifier round 1: NOT VERIFIED, with 11 checks passed, none failed and one not verified. Check 12 needs `git ls-files`, which the guard refused because it is not on the verifier's command list. See `00-project-skeleton/verify-1.md`. The explain-back questions were asked: what each top-level file is for, why the app answers on port 8080 with no server code, and where to look when the app stops with "Failed to configure a DataSource".
+- 16 Dec 2026 - Chunk 0 verifier round 2: PASS, 12 of 12, after the developer added `git ls-files HANDOFF-full.md` to the verifier's command list (`f785952`). See `00-project-skeleton/verify-2.md`. Only the explain-back is left in step 4.
