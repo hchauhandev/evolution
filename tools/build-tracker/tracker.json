@@ -106,8 +106,8 @@
           "name": "Project skeleton",
           "about": "An empty Spring Boot app that starts and answers on one test address.",
           "days": "1",
-          "outcome": "The first commit is pushed and you can explain what each top-level file is for.",
-          "source": "docs/plan/PLAN.md, Chunk 0, and docs/chunks/00-project-skeleton/brief.md",
+          "outcome": "The first commit is pushed and you know what each top-level file is for.",
+          "source": "docs/plan/PLAN.md, Chunk 0, and docs/chunks/00-project-skeleton.md",
           "done": false,
           "doneOn": null,
           "steps": [
@@ -149,7 +149,7 @@
             {
               "id": "s6",
               "by": "both",
-              "text": "Verify: the app starts with mvnw spring-boot:run, and you explain each top-level file",
+              "text": "Verify: the app starts with mvnw spring-boot:run, and you read the walkthrough",
               "done": false,
               "doneOn": null
             }

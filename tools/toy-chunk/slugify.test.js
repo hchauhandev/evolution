@@ -1,7 +1,7 @@
 'use strict';
 
 // Tests for the toy chunk's one function.
-// The toy chunk exists only to run the six-step loop end to end on something tiny.
+// The toy chunk exists only to run the chunk loop end to end on something tiny.
 // Run with:  node --test tools/toy-chunk/slugify.test.js
 
 const test = require('node:test');

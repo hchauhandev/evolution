@@ -21,7 +21,13 @@ New to building skills, agents and hooks beyond one published plugin.
 
 The files reserved for the developer are application code only.
 The workflow's own tooling (skills, agents, hooks, scripts) is written by the AI and read by the developer.
-A chunk with no application code has no "your turn" step.
+A chunk with no application code has no part for the developer to write.
+
+## How the developer learns
+
+By reading through what was built, at least once per chunk, and by studying a few interview-style questions alone.
+The questions cover this project, how Spring Boot works inside, and the tools around it.
+The developer may keep a short note of their own; nobody asks for it.
 
 In the chunks that put AI into the product (5A, 6A, 11A, 12A, 17, 18, 19 in `docs/plan/PLAN.md`), the developer is learning how AI is integrated into software systems.
 He has used AI tools to build for about a year, so the teaching is a fast walkthrough with exact definitions, and he asks when he is stuck.
@@ -42,7 +48,7 @@ The developer writes all the code that touches a model, and the AI writes code i
 
 The format command is added in chunk 1.
 
-The sync is run after each chunk's retro, and whenever a generic piece changes.
+The sync is run whenever a generic piece changes.
 It also performs the "no project words" check on the generic pieces, and copies nothing if the check fails.
 
 ## Saving work
@@ -65,7 +71,7 @@ It also performs the "no project words" check on the generic pieces, and copies 
 | Decision records | `docs/decisions/` |
 | Patterns used | `docs/patterns.md` |
 | Diagrams | `docs/diagrams/` |
-| The developer's learning notes | `docs/learning-log.md` |
+| The developer's own notes, optional | `docs/learning-log.md` |
 | The AI concepts to learn, and their state | `docs/ai-learning/concept-map.md` |
 | AI terms, with exact definitions written by the mentor | `docs/ai-learning/glossary.md` |
 | Each tile's plan, its ticked steps, and the journal of decisions, issues and successes | `tools/build-tracker/tracker.json`. The AI ticks a step when it is done and adds a journal entry when a decision is taken, an issue appears or is solved, or something succeeds. |

@@ -78,24 +78,25 @@ P1, P7 and P10 were confirmed on 13 Dec 2026 and are now L18, L14 and L15.
 
 ## 3. How we work together
 
-Every chunk follows the same six steps, so you always know where we are and what the AI is doing.
-`docs/workflow/WORKFLOW.md` describes each step in full; this is the short version.
+Every chunk follows the same five steps, so you always know where we are and what the AI is doing.
+`docs/workflow/WORKFLOW.md` describes them in full; this is the short version.
 
-1. **Brief.** A short recall check on earlier chunks, then the concept. I ask the design questions before showing my design, and you answer in writing. Nothing is coded yet.
-2. **Your turn.** You write the files reserved for you. These are always application code, never the workflow's own tooling. A hook stops the AI from editing them. My review gives questions and hints before answers.
-3. **Build.** I write the remaining code in small commits you can read in a few minutes.
-4. **Verify.** The automated checks pass, an independent read-only agent tests the chunk against its "done when" list, and you run the demo and write a short explain-back that includes one debugging exercise.
-5. **Record.** Decision records, the patterns file, diagrams, and your learning notes.
-6. **Improve.** A short retro on the workflow itself. A task done for the third time becomes a skill.
+1. **Plan.** A short plan in chat: what we build, the idea behind it, the real choices, and who writes what. You say yes or change it. Nothing is coded yet.
+2. **Build.** You write the part worth learning, always application code. I write the rest in small commits.
+3. **Check.** The automated checks run, and an independent read-only agent tests the chunk against its "done" list. You only hear about problems.
+4. **Walkthrough.** I take you through what was built, file by file, and end with a few interview-style questions for you to study on your own.
+5. **Note.** One short file on what was built and the key decisions.
+
+Changed on 16 Dec 2026: the first version had six steps, stored your answers and asked you to explain each chunk back. It made the work too slow.
 
 In the AI chunks of the product (5A, 6A, 11A, 12A, 18, 19) the balance shifts: you write the code and I teach, as described in section 8 under "AI inside the product".
 
-Each step leaves a file in `docs/chunks/NN-name/`, and `docs/chunks/STATUS.md` shows where every chunk stands.
-A gate is passed by something written or run, never by a yes.
+Each chunk leaves one note in `docs/chunks/`, and `docs/chunks/STATUS.md` shows where every chunk stands.
+What you say in chat is not stored.
 
 Rules for the AI:
 
-- No code before the brief is agreed.
+- No code before the plan is agreed.
 - One chunk at a time. No work from a later chunk sneaks in.
 - Every commit is small and uses conventional-commit style (`feat:`, `fix:`, `test:`, `refactor:`, `docs:`).
 - If something needs your account, a secret, or a decision, I stop and ask.
@@ -179,7 +180,7 @@ Exact tools and versions are chosen and verified in chunk 1, not from memory.
 - `docs/decisions/` - one short page per important decision: the situation, the options, the choice, what we gave up. These are called architecture decision records.
 - `docs/patterns.md` - every design pattern used: the problem that appeared, the pattern, where it lives in the code, and what the code would look like without it.
 - `docs/diagrams/` - the database diagram and the class diagrams for the engine and importer, in the UML style from LLD 2.
-- `docs/learning-log.md` - your own notes per chunk.
+- `docs/learning-log.md` - a place for your own notes, if you want to keep them here.
 
 ### The rule for patterns
 
@@ -282,7 +283,7 @@ Each one teaches one clear topic, so you can stop after any chunk and still have
 |---|---|---|---|
 | W0 | The building blocks: instruction file, skill, subagent, hook, permission rule | `skill-creator` | the `chunk` loop itself |
 | 0 | What belongs in project instructions, and why short beats long | `init` | - |
-| 1 | Hooks as guarantees; the built-in "Learning" output style compared with our loop; the first retro | `engineering:testing-strategy`, `code-review` | - |
+| 1 | Hooks as guarantees; the built-in "Learning" output style compared with our loop | `engineering:testing-strategy`, `code-review` | - |
 | 2 | Subagents and fresh context; why an independent checker finds more | `engineering:architecture`, `senior-technical-advisor` | new migration (on the third one) |
 | 3 | Keeping secrets away from an agent | `neon`, `neon-postgres`, `engineering:deploy-checklist` | deploy |
 | 4 | AI-assisted security review | `security-review` | - |
@@ -369,7 +370,7 @@ Because the repository is public from the first commit:
 - `HANDOFF-full.md` stays out of the repository. It holds your personal context and your own progress history. It is listed in `.gitignore` before the first commit.
 - Commits use GitHub's private "noreply" email address, so your real address is not published in the history.
 - GitHub's secret scanning and push protection are switched on, so a secret pushed by mistake is blocked.
-- The chunk folders (briefs, your answers, your explain-backs) are public too. That is the worked example of the workflow, and you can still keep any file out if you prefer.
+- The chunk notes are public too. Older process notes are still in the git history, so what to do about them is decided before the repository goes public.
 
 ### Chunk 1 - First API slice, tests and the quality guards
 
@@ -731,7 +732,7 @@ Animation library rules:
 ### The workflow as its own project, after the product
 
 The AI workflow is developed inside this repository and is used for every chunk.
-Since 14 Dec 2026 a clean copy of its generic pieces is also kept in its own private GitHub repository, `xlr8`, and synced after each chunk's retro.
+Since 14 Dec 2026 a clean copy of its generic pieces is also kept in its own private GitHub repository, `xlr8`, and synced whenever one of them changes.
 It is released as a public project only after the product is finished and you judge the workflow good enough.
 `docs/workflow/WORKFLOW.md` section 7 has the detail.
 
