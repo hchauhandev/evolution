@@ -1,0 +1,17 @@
+# Design decisions
+
+One short page per important decision, also called an architecture decision record.
+
+Each page is named `NNNN-short-title.md`, numbered in order, and answers four questions:
+
+1. **Situation:** what had to be decided, and why now.
+2. **Options:** what could have been chosen.
+3. **Choice:** what was chosen, and the reason.
+4. **Cost:** what was given up.
+
+A page is not rewritten when a decision changes.
+A new page replaces it, and the old page links to the new one.
+
+## Pages
+
+None yet.
