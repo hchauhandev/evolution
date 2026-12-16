@@ -7,7 +7,7 @@ A row changes in the same change as the step's file.
 | Chunk | Lane | Step | Gate | Waiting on | Verifier rounds | Last commit |
 |---|---|---|---|---|---|---|
 | W0 - workflow foundation | full | **Done** (closed 14 Dec 2026) | Closed by the developer with gates open: no single verifier PASS, no explain-back, no learning notes. 13 of 16 acceptance checks met. See `W0-workflow-foundation/record.md`. | Nobody | 3 on the toy chunk | see `git log` |
-| 0 - project skeleton | full | 3 - Build | The full check, `./mvnw verify`, passes | **AI**: its share of the split in `00-project-skeleton/brief.md` | 0 | Build starts from `0f21fc4`. The generated project is `9be6f49`. |
+| 0 - project skeleton | full | 4 - Verify | PASS from the independent verifier, and your explain-back in writing | **You**: paste the line `./mvnw verify` into `docs/workflow/verifier-commands.txt` and commit it, so the verifier may run the build. Then answer the explain-back questions. **AI**, after the paste: launch the verifier. | 0 | Build starts from `0f21fc4`. The generated project is `9be6f49`. |
 
 ## Log
 
@@ -31,3 +31,4 @@ A row changes in the same change as the step's file.
 - 16 Dec 2026 - The developer committed the generated project (`9be6f49`) and moved the toy chunk to `tools/toy-chunk/`. The build tracker moved to `tools/build-tracker/`. The folder on disk is still to be renamed to `evolution`.
 - 16 Dec 2026 - The developer had filled in the name and description in `pom.xml`, but in the separate `evolution-generated` folder. At the developer's request the AI copied that file in; those two lines are the only change. `./mvnw verify` passes with it. The folder on disk is now named `evolution`.
 - 16 Dec 2026 - Chunk 0 steps 1 and 2 passed. The developer ran the app, saw the status `UP` at the health address, and committed `pom.xml` (`125e700`). Doing this part counts as agreeing to the design, the split and the acceptance checks. Step 3 (Build) opened.
+- 16 Dec 2026 - Chunk 0 step 3 (Build) passed: `./mvnw verify` reports 3 tests, 3 passed. The closed-address test was also run with every Actuator address opened on purpose, and it failed as it should. Step 4 (Verify) opened.

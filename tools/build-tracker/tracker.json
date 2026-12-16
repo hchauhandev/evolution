@@ -122,29 +122,29 @@
               "id": "s2",
               "by": "you",
               "text": "Reserve pom.xml and src/, then generate the project on start.spring.io",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-16"
             },
             {
               "id": "s3",
               "by": "you",
               "text": "Copy it into this folder, run it, and open the health address",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-16"
             },
             {
               "id": "s4",
               "by": "you",
               "text": "Commit the generated project in a commit of your own",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-16"
             },
             {
               "id": "s5",
               "by": "ai",
               "text": "Add the ignore rules, health-only settings, the health test, README, licence and docs folders",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-16"
             },
             {
               "id": "s6",
