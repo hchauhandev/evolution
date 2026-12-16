@@ -6,8 +6,8 @@ The workflow's own files never name this project; they read this file.
 ## The project
 
 A free community web app for tracking a long-term plan as a themed journey.
-`PLAN.md` says what is built and in which chunks.
-`WORKFLOW.md` explains the workflow.
+`docs/plan/PLAN.md` says what is built and in which chunks.
+`docs/workflow/WORKFLOW.md` explains the workflow.
 
 ## The developer
 
@@ -23,7 +23,7 @@ The files reserved for the developer are application code only.
 The workflow's own tooling (skills, agents, hooks, scripts) is written by the AI and read by the developer.
 A chunk with no application code has no "your turn" step.
 
-In the chunks that put AI into the product (5A, 6A, 11A, 12A, 17, 18, 19 in `PLAN.md`), the developer is learning how AI is integrated into software systems.
+In the chunks that put AI into the product (5A, 6A, 11A, 12A, 17, 18, 19 in `docs/plan/PLAN.md`), the developer is learning how AI is integrated into software systems.
 He has used AI tools to build for about a year, so the teaching is a fast walkthrough with exact definitions, and he asks when he is stuck.
 That is a learning goal of its own: the concepts matter as much as the code.
 The AI is the mentor there, and follows the `ai-mentor` skill.
@@ -54,8 +54,8 @@ It also performs the "no project words" check on the generic pieces, and copies 
 
 ## Standards
 
-- Code and test standards: `PLAN.md` section 5.
-- Design patterns and when they are allowed: `PLAN.md` section 6.
+- Code and test standards: `docs/plan/PLAN.md` section 5.
+- Design patterns and when they are allowed: `docs/plan/PLAN.md` section 6.
 
 ## Where records live
 
@@ -78,4 +78,4 @@ It also performs the "no project words" check on the generic pieces, and copies 
 
 Whole words that must not appear in the generic pieces listed in `generic-pieces.txt`:
 
-java, spring, maven, star, stars, theme, themes, tracker, astro, nebula
+java, spring, maven, star, stars, theme, themes, tracker, astro, nebula, evolution

@@ -5,8 +5,8 @@ Status: draft, waiting for Harsh's review.
 XLR8 is the name you chose on 13 Dec 2026.
 A proper name check (existing projects and trademarks) is done before it is published, not now.
 
-This file describes how AI is used to build Astro Tracker.
-`PLAN.md` describes what gets built.
+This file describes how AI is used to build Evolution.
+`docs/plan/PLAN.md` describes what gets built.
 The workflow is designed from day one to be lifted out into its own GitHub project that other people can use on any stack.
 
 ## 1. Why this workflow is different
@@ -45,7 +45,7 @@ This workflow reuses what that plugin proved (an independent tester, the plan as
 
 ## 3. The loop
 
-Every chunk in `PLAN.md` runs through six steps.
+Every chunk in `docs/plan/PLAN.md` runs through six steps.
 
 ```
 Brief -> Your turn -> Build -> Verify -> Record -> Improve

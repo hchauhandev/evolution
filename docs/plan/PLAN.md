@@ -1,9 +1,9 @@
-# Astro Tracker - build plan
+# Evolution - build plan
 
 Drafted 13 Dec 2026, reworked the same day around code quality, the Scaler backend curriculum, and an AI workflow that is built alongside the product.
 Status: draft, waiting for Harsh's review.
 Background and history live in `HANDOFF-full.md`.
-How AI is used to build this is described in `WORKFLOW.md`; this file describes what gets built.
+How AI is used to build this is described in `docs/workflow/WORKFLOW.md`; this file describes what gets built.
 
 ## 1. What we are building
 
@@ -79,7 +79,7 @@ P1, P7 and P10 were confirmed on 13 Dec 2026 and are now L18, L14 and L15.
 ## 3. How we work together
 
 Every chunk follows the same six steps, so you always know where we are and what the AI is doing.
-`WORKFLOW.md` describes each step in full; this is the short version.
+`docs/workflow/WORKFLOW.md` describes each step in full; this is the short version.
 
 1. **Brief.** A short recall check on earlier chunks, then the concept. I ask the design questions before showing my design, and you answer in writing. Nothing is coded yet.
 2. **Your turn.** You write the files reserved for you. These are always application code, never the workflow's own tooling. A hook stops the AI from editing them. My review gives questions and hints before answers.
@@ -733,7 +733,7 @@ Animation library rules:
 The AI workflow is developed inside this repository and is used for every chunk.
 Since 14 Dec 2026 a clean copy of its generic pieces is also kept in its own private GitHub repository, `xlr8`, and synced after each chunk's retro.
 It is released as a public project only after the product is finished and you judge the workflow good enough.
-`WORKFLOW.md` section 7 has the detail.
+`docs/workflow/WORKFLOW.md` section 7 has the detail.
 
 | Stage | Result |
 |---|---|

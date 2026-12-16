@@ -130,18 +130,21 @@ Which would you pick for this chunk, and why?
 Decided by the AI on 14 Dec 2026, because you delegated all four questions and both confirmations (see `answers.md`).
 Change any of them before you generate the project; after that, Q1 and Q2 become costly to change.
 
+**Changed by you on 16 Dec 2026:** the project and the product are named **Evolution**.
+You generated the project under that name on 15 Dec 2026, so Q2 below is now your choice, and the old name `astro-tracker` is gone from this brief.
+
 | Question | Choice | Whose |
 |---|---|---|
 | P5 | Maven with the Maven Wrapper | AI, delegated |
 | P6 | Java 17 now, Java 25 at the deploy chunk | AI, delegated |
 | Q1 | The app sits at the top of the repository | AI, delegated |
-| Q2 | Base package `io.github.hchauhandev.astrotracker` | AI, delegated |
+| Q2 | Base package `io.github.hchauhandev.evolution` | The form is the AI's, delegated; the name is the developer's |
 | Q3 | Only the starters chunk 0 needs: Spring Web and Actuator | AI, delegated |
 | Q4 | Actuator's ready-made health address | AI, delegated |
 
 ### Q1 - Where the app sits: at the top
 
-`pom.xml` goes next to `PLAN.md`.
+`pom.xml` goes next to `README.md` and `CLAUDE.md`.
 
 - The plan has one app that serves both the API and the front end, so there is one thing to build.
 - Every tool looks at the top first: your editor, `./mvnw`, GitHub Actions in chunk 1, and Cloud Run in chunk 3. With an `app/` folder, each of them needs an extra setting.
@@ -149,13 +152,13 @@ Change any of them before you generate the project; after that, Q1 and Q2 become
 
 What the other choice costs: an `app/` folder would only pay off if a second app joined the repository, and the plan has none.
 
-### Q2 - Base package: `io.github.hchauhandev.astrotracker`
+### Q2 - Base package: `io.github.hchauhandev.evolution`
 
-Maven group: `io.github.hchauhandev`. Artifact: `astro-tracker`.
+Maven group: `io.github.hchauhandev`. Artifact: `evolution`.
 
 Java's convention is a web address you control, written backwards.
 GitHub gives every account the address `<name>.github.io`, so `io.github.<name>` is the accepted choice for people without their own domain, and it matches where the code lives.
-A package name cannot contain a dash, so the artifact `astro-tracker` becomes `astrotracker` in the package.
+A package name cannot contain a dash, so a one-word name such as `evolution` can be the same in the artifact and in the package.
 
 Why it is costly to change later: the package is written at the top of every Java file and in every import, it is the folder path under `src/main/java`, and the architecture test in chunk 1 and the logging settings will name it.
 Renaming it later touches every file in the project in one commit, which makes the history hard to read.
@@ -214,6 +217,11 @@ Only `health` will be open over the web, set explicitly in `application.properti
 
 ### Your part, step by step
 
+Steps 2 to 5 are done.
+You generated the project on 15 Dec 2026, and at your request the AI copied it into this folder, unchanged, on 16 Dec 2026.
+What is left is steps 1, 6 and 7.
+Your generated `pom.xml` has an empty `<name/>` and `<description/>`; fill them in with the values from the table before you commit.
+
 Run the commands in PowerShell, where the prompt starts with `PS`.
 In a Command Prompt window, type `powershell` first.
 
@@ -231,17 +239,17 @@ In a Command Prompt window, type `powershell` first.
    | Language | Java |
    | Spring Boot | 4.2.0 |
    | Group | `io.github.hchauhandev` |
-   | Artifact | `astro-tracker` |
-   | Name | `astro-tracker` |
+   | Artifact | `evolution` |
+   | Name | `evolution` |
    | Description | `A free community web app for tracking a long-term plan as a themed journey` |
-   | Package name | `io.github.hchauhandev.astrotracker` (the page fills this in by itself with a different spelling; correct it) |
+   | Package name | `io.github.hchauhandev.evolution` |
    | Packaging | Jar |
    | Configuration | Properties |
    | Java | 17 |
    | Dependencies | **Spring Web** and **Spring Boot Actuator**, nothing else |
 
 3. Press Generate. A zip file downloads.
-4. Extract the zip anywhere. Inside is a folder named `astro-tracker`.
+4. Extract the zip anywhere. Inside is a folder named `evolution`.
 5. Copy everything **inside** that folder into this project folder. When Windows asks about `.gitignore` and `.gitattributes`, choose **Skip**: this project already has its own, and I add the Java lines to them.
 6. Start the app from this folder:
 
@@ -276,9 +284,9 @@ The independent verifier tests this list.
 1. `./mvnw verify` finishes successfully.
 2. A test in the project asserts that `GET /actuator/health` answers with status 200 and a body whose status is `UP`, and it passes in that run.
 3. A test in the project asserts that `GET /actuator/env` answers with status 404, and it passes in that run.
-4. `pom.xml` names `spring-boot-starter-parent` version `4.2.0`, Java version `17`, group `io.github.hchauhandev` and artifact `astro-tracker`.
+4. `pom.xml` names `spring-boot-starter-parent` version `4.2.0`, Java version `17`, group `io.github.hchauhandev` and artifact `evolution`.
 5. The only Spring Boot starters in `pom.xml` are the web one, the Actuator one and their test partners.
-6. The class with the `main` method is in the package `io.github.hchauhandev.astrotracker`.
+6. The class with the `main` method is in the package `io.github.hchauhandev.evolution`.
 7. `application.properties` sets `management.endpoints.web.exposure.include=health`.
 8. After `./mvnw verify`, `git status` shows no build output as changed or untracked.
 9. `pom.xml` and the class with the `main` method arrive in a commit that holds only generated files, made before the builder's commits.
