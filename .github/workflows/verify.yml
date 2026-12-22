@@ -1,0 +1,22 @@
+# The same check as on a developer's machine, run on every push.
+# "main" accepts a change only when the job below has passed, so renaming the job
+# means changing the branch protection rule too.
+name: Verify
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - run: ./mvnw --batch-mode --no-transfer-progress verify
