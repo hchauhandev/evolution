@@ -18,23 +18,22 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc
 class ActuatorExposureTests {
 
-	private final MockMvc mockMvc;
+    private final MockMvc mockMvc;
 
-	@Autowired
-	ActuatorExposureTests(MockMvc mockMvc) {
-		this.mockMvc = mockMvc;
-	}
+    @Autowired
+    ActuatorExposureTests(MockMvc mockMvc) {
+        this.mockMvc = mockMvc;
+    }
 
-	@Test
-	void healthAddressReportsUp() throws Exception {
-		mockMvc.perform(get("/actuator/health"))
-			.andExpect(status().isOk())
-			.andExpect(jsonPath("$.status").value("UP"));
-	}
+    @Test
+    void healthAddressReportsUp() throws Exception {
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+    }
 
-	@Test
-	void environmentAddressIsClosed() throws Exception {
-		mockMvc.perform(get("/actuator/env")).andExpect(status().isNotFound());
-	}
-
+    @Test
+    void environmentAddressIsClosed() throws Exception {
+        mockMvc.perform(get("/actuator/env")).andExpect(status().isNotFound());
+    }
 }

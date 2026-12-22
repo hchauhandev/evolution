@@ -108,8 +108,8 @@
           "days": "1",
           "outcome": "The first commit is pushed and you know what each top-level file is for.",
           "source": "docs/plan/PLAN.md, Chunk 0, and docs/chunks/00-project-skeleton.md",
-          "done": false,
-          "doneOn": null,
+          "done": true,
+          "doneOn": "2026-12-16",
           "steps": [
             {
               "id": "s1",
@@ -150,8 +150,8 @@
               "id": "s6",
               "by": "both",
               "text": "Verify: the app starts with mvnw spring-boot:run, and you read the walkthrough",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-16"
             }
           ],
           "log": [
@@ -180,50 +180,64 @@
           "days": "2 to 3",
           "outcome": "A push with a failing test or a broken architecture rule is rejected automatically.",
           "source": "docs/plan/PLAN.md, Chunk 1",
-          "done": false,
-          "doneOn": null,
+          "done": true,
+          "doneOn": "2026-12-22",
           "steps": [
             {
               "id": "s1",
               "by": "you",
               "text": "Agree the brief: the endpoint, and how controller, service and error format fit together",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-22"
             },
             {
               "id": "s2",
-              "by": "you",
+              "by": "ai",
               "text": "Write the service class and its unit test",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-22"
             },
             {
               "id": "s3",
               "by": "ai",
               "text": "Add the API-wide error format, produced in one place",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-22"
             },
             {
               "id": "s4",
               "by": "ai",
               "text": "Set up the formatter, coverage, the architecture test and static analysis",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-22"
             },
             {
               "id": "s5",
               "by": "ai",
               "text": "Add the GitHub Actions pipeline that runs them on every push",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-22"
             },
             {
               "id": "s6",
               "by": "you",
               "text": "Verify: mvnw verify is green, then break a rule on purpose and watch the right guard fail",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-22"
+            }
+          ],
+          "log": [
+            {
+              "id": "e9",
+              "date": "2026-12-22",
+              "type": "decision",
+              "text": "Changes reach main only through a pull request with a green pipeline. The planned format-after-edit hook was dropped, because it would start Maven after every edit."
+            },
+            {
+              "id": "e10",
+              "date": "2026-12-22",
+              "type": "decision",
+              "text": "The split is reversed: the AI writes the application code, and you do the engineering around it, such as the build, the guards, the pipeline, containers and deployment."
             }
           ]
         },

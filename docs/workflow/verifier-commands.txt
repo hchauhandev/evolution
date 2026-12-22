@@ -9,3 +9,5 @@ node --test .claude/hooks/guard-rules.test.js
 node --test tools/toy-chunk/slugify.test.js
 ./mvnw verify
 git ls-files HANDOFF-full.md
+gh run list --limit 5
+gh api repos/hchauhandev/evolution/branches/main/protection
