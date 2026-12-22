@@ -7,6 +7,6 @@ Each chunk has one short note in this folder; everything older is in the git his
 |---|---|---|---|---|
 | W0 - workflow foundation | **Done**, 14 Dec 2026 | Nothing | - | [W0-workflow-foundation.md](W0-workflow-foundation.md) |
 | 0 - project skeleton | **Done**, 16 Dec 2026 | Nothing | `0f21fc4` | [00-project-skeleton.md](00-project-skeleton.md) |
-| 1 - first API slice and the quality guards | 2 - Build | The developer adds two verifier commands and does the guard drill | `7d7ecdd` | [01-first-api-slice.md](01-first-api-slice.md) |
+| 1 - first API slice and the quality guards | 3 - Check | The independent verifier | `7d7ecdd` | [01-first-api-slice.md](01-first-api-slice.md) |
 
 Next: chunk 2, the database and migrations.
