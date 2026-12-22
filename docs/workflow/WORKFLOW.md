@@ -60,7 +60,8 @@ A small fix skips the loop: the change is made, the full check runs, and you are
 
 Why you paste lines into the two lists yourself: a guard that the AI could switch off would protect nothing.
 
-The format-after-edit hook is added in chunk 1, once the formatter exists.
+There is no hook that formats after each edit: it would start the build tool every time.
+The format command is run before each commit, and the full check fails if it was forgotten.
 
 ## 5. Other skills, and where they help
 

@@ -33,6 +33,12 @@ Stop it with Ctrl+C.
 ./mvnw verify
 ```
 
+If it fails on the code style, this fixes it:
+
+```sh
+./mvnw spotless:apply
+```
+
 ## Built with
 
 Java and Spring Boot, with plain HTML, CSS and JavaScript for the front end.
