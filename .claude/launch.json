@@ -9,7 +9,7 @@
     },
     {
       "name": "evolution",
-      "runtimeExecutable": "mvnw.cmd",
+      "runtimeExecutable": ".\\mvnw.cmd",
       "runtimeArgs": ["spring-boot:run"],
       "port": 8080
     }
