@@ -11,7 +11,6 @@ import com.tngtech.archunit.lang.ArchRule;
 @AnalyzeClasses(packages = "io.github.hchauhandev.evolution", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArchitectureTests {
 
-    // The empty layers are allowed only until chunk 1's first classes exist.
     @ArchTest
     static final ArchRule domainIsPlainJava = noClasses()
             .that()
@@ -19,8 +18,7 @@ class ArchitectureTests {
             .should()
             .dependOnClassesThat()
             .resideInAnyPackage("org.springframework..", "jakarta..", "java.sql..", "javax.sql..", "org.hibernate..")
-            .because("the rules of the product must be testable without a framework, a database or the web")
-            .allowEmptyShould(true);
+            .because("the rules of the product must be testable without a framework, a database or the web");
 
     @ArchTest
     static final ArchRule domainKnowsNoOtherLayer = noClasses()
@@ -29,8 +27,7 @@ class ArchitectureTests {
             .should()
             .dependOnClassesThat()
             .resideInAnyPackage("..evolution.web..", "..evolution.application..", "..evolution.adapters..")
-            .because("everything may depend on the domain, never the other way round")
-            .allowEmptyShould(true);
+            .because("everything may depend on the domain, never the other way round");
 
     @ArchTest
     static final ArchRule applicationDoesNotKnowTheWeb = noClasses()
@@ -39,6 +36,5 @@ class ArchitectureTests {
             .should()
             .dependOnClassesThat()
             .resideInAPackage("..evolution.web..")
-            .because("a use case must not care who calls it")
-            .allowEmptyShould(true);
+            .because("a use case must not care who calls it");
 }
