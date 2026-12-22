@@ -7,8 +7,8 @@ Started 22 Dec 2026.
 One endpoint, built the way every later one will be: `GET /api/days-to-go?minutesLeft=540&minutesPerDay=45` returns `{"daysToGo": 12}`.
 It is the gentle "to go" number that chunk 7 describes, and it needs no database.
 
-- The developer writes `DailyPace`, `DaysToGoService` and their unit tests.
-- The AI writes the controller and its test, the error format, the guards and the pipeline.
+- The AI writes the application code, the guards and the pipeline.
+- The developer breaks the guards on purpose, locally and on GitHub. The split was reversed partway through this chunk (L26 in the plan).
 
 ## Done when
 

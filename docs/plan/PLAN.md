@@ -56,6 +56,7 @@ The plan is built so the code can be shown with pride: the same concepts your LL
 | L23 | You are learning how AI is integrated into software systems, starting from no knowledge of it. This is a learning goal of its own, not only a matter of who types the code. In the AI chunks the AI is your mentor, not your builder: it teaches each concept from the ground up, points to good documentation and articles, and reviews the code you write. The concepts and their order are in `docs/ai-learning/concept-map.md`, and the mentoring rules are in the `ai-mentor` skill. Decided 15 Dec 2026. |
 | L24 | The chunks stay in the order written. The database, the deploy and sign-in come before the AI chunks 5A and 6A. Decided 15 Dec 2026. |
 | L25 | The Spring Boot 4 version is chosen so that Spring AI supports it. The exact version is checked against Spring AI's documentation in chunk 0's brief, before the project is generated, and the newest supported one is used. Decided 15 Dec 2026. |
+| L26 | The split is reversed. The AI writes the application code. You do the engineering around it: the build, the quality guards, the pipeline, containers, migrations, deployment, monitoring and security settings. You have written application code for years, and this side is new to you. In the chunks that put AI into the product, L23 still holds. Decided 22 Dec 2026. |
 
 ### Proposed by me (please confirm or change)
 
@@ -82,7 +83,7 @@ Every chunk follows the same five steps, so you always know where we are and wha
 `docs/workflow/WORKFLOW.md` describes them in full; this is the short version.
 
 1. **Plan.** A short plan in chat: what we build, the idea behind it, the real choices, and who writes what. You say yes or change it. Nothing is coded yet.
-2. **Build.** You write the part worth learning, always application code. I write the rest in small commits.
+2. **Build.** You do the engineering around the code, with me guiding you one step at a time. I write the application code in small commits (L26).
 3. **Check.** The automated checks run, and an independent read-only agent tests the chunk against its "done" list. You only hear about problems.
 4. **Walkthrough.** I take you through what was built, file by file, and end with a few interview-style questions for you to study on your own.
 5. **Note.** One short file on what was built and the key decisions.
@@ -277,6 +278,9 @@ Knowing why not to use something is as strong in an interview as knowing how to 
 Each chunk ends in something you can run and see.
 Each one teaches one clear topic, so you can stop after any chunk and still have learned something complete.
 
+The "You" and "AI" lines of chunks 2 to 16 were written before the split was reversed (L26).
+Where they disagree with L26, L26 wins, and each chunk's plan states the split again.
+
 ### The AI side of each chunk
 
 | Chunk | AI topic you learn | Existing skills used | Skill likely to be extracted |
@@ -378,8 +382,8 @@ Because the repository is public from the first commit:
 - **You learn:** controllers, services, dependency injection, records, JUnit 5, the test pyramid, continuous integration.
 - **Course topics:** Spring MVC, exception handling, SOLID (single responsibility, dependency inversion).
 - **Pattern:** Singleton, through how Spring manages beans.
-- **You:** write the service class and its unit test yourself.
-- **AI:** sets up the formatter, coverage, architecture test, static analysis and the GitHub Actions pipeline, and adds the API-wide error format.
+- **You:** break each guard on purpose, locally and on GitHub, and see what stops it.
+- **AI:** writes the application code. Also sets up the guards and the pipeline, because the split changed (L26) after they were built.
 - **Verify:** `./mvnw verify` is green. You break a rule on purpose and watch the right guard fail.
 - **Done when:** a push with a failing test or a broken architecture rule is rejected automatically.
 

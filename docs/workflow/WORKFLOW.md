@@ -24,7 +24,7 @@ Every chunk in the plan goes through the same five steps.
 | Step | What happens | Your part |
 |---|---|---|
 | 1. Plan | A short plan in chat: what we build, the idea behind it, the real choices, and who writes what | Say yes, or change it |
-| 2. Build | You write the part worth learning. The AI writes the rest, in small commits. | Write your part |
+| 2. Build | You do the part worth learning; the profile says which part that is. The AI does the rest, in small commits. | Do your part |
 | 3. Check | The tests run, and a separate AI checks the work against the "done" list | Nothing, unless something fails |
 | 4. Walkthrough | The AI takes you through the files: what each one does and why. It ends with a few interview-style questions for you to study alone. | Read it, and ask anything |
 | 5. Note | One short file: what was built and the key decisions | Nothing |

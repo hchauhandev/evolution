@@ -12,16 +12,20 @@ A free community web app for tracking a long-term plan as a themed journey.
 ## The developer
 
 Backend developer.
-Strong in core Java and in .NET.
+Strong in core Java and in .NET, with years of writing application code.
+New to the engineering around the code: build tooling, pipelines, containers and deployment.
 Knows Spring Boot from coursework, and is building a full project in it from scratch for the first time.
 Writes plain JavaScript.
 New to building skills, agents and hooks beyond one published plugin.
 
 ## The split
 
-The files reserved for the developer are application code only.
-The workflow's own tooling (skills, agents, hooks, scripts) is written by the AI and read by the developer.
-A chunk with no application code has no part for the developer to write.
+The AI writes the application code and its tests.
+The developer does the engineering around it: the build file, the quality guards, the pipeline, containers, migrations, deployment, monitoring and security settings.
+This side is new to the developer, so the AI guides it: what the piece is for, one small step at a time, and what to expect after each step.
+The AI does not write these files unless asked.
+The workflow's own tooling (skills, agents, hooks, scripts) is still written by the AI and read by the developer.
+The chunks that put AI into the product keep their own split, described below.
 
 ## How the developer learns
 
