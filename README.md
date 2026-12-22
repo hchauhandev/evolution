@@ -2,7 +2,7 @@
 
 A free community web app for tracking a long-term plan as a themed journey.
 
-The project is at its start: the app runs and answers on one health address.
+The project is at its start: the app runs and has its first endpoint, which works out how many days of work are left.
 What comes next is in [the plan](docs/plan/PLAN.md).
 
 ## Start the app
@@ -25,6 +25,7 @@ On macOS or Linux:
 The first run downloads the libraries, so it takes a few minutes.
 Then open <http://localhost:8080/actuator/health>.
 The app is running when the reply contains `"status":"UP"`.
+The first endpoint is <http://localhost:8080/api/days-to-go?minutesLeft=540&minutesPerDay=45>.
 Stop it with Ctrl+C.
 
 ## Build and test

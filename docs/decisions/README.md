@@ -14,4 +14,4 @@ A new page replaces it, and the old page links to the new one.
 
 ## Pages
 
-None yet.
+- [0001 - Changes reach main only through a green pull request](0001-main-only-through-a-green-pull-request.md)
