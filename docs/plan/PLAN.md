@@ -393,12 +393,13 @@ Because the repository is public from the first commit:
 - **You learn:** Docker Compose, migration scripts, JPA entities, repositories, indexes, testing against a real database.
 - **Course topics:** Spring Data JPA, UUIDs, SQL vs NoSQL, unique IDs, schema design as in LLD 3.
 - **Patterns:** Repository, Builder (for test data).
-- **You:** design the tables on paper before I show mine. Write one entity and one repository.
-- **AI:** draws the database diagram, writes the migration scripts and repository tests, and drafts the decision record on PostgreSQL.
+- **You:** write the Compose file, the database part of the build and the settings, and the first migration.
+- **AI:** writes the entities, repositories and their tests, the sample row, the database diagram and the decision record on PostgreSQL.
 - **Verify:** you open the database, see the tables, and see a row the app wrote.
 - **Done when:** the app starts from an empty database and creates its own tables.
 
-Planned tables, to be challenged in this chunk:
+Planned tables.
+Changed on 22 Dec 2026: this chunk creates only `app_user` and `plan`, and each other table is added by the chunk that first uses it:
 
 | Table | Holds |
 |---|---|
