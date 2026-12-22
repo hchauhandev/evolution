@@ -108,8 +108,8 @@
           "days": "1",
           "outcome": "The first commit is pushed and you know what each top-level file is for.",
           "source": "docs/plan/PLAN.md, Chunk 0, and docs/chunks/00-project-skeleton.md",
-          "done": false,
-          "doneOn": null,
+          "done": true,
+          "doneOn": "2026-12-16",
           "steps": [
             {
               "id": "s1",
@@ -150,8 +150,8 @@
               "id": "s6",
               "by": "both",
               "text": "Verify: the app starts with mvnw spring-boot:run, and you read the walkthrough",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-16"
             }
           ],
           "log": [
