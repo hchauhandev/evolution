@@ -11,3 +11,5 @@ node --test tools/toy-chunk/slugify.test.js
 git ls-files HANDOFF-full.md
 gh run list --limit 5
 gh api repos/hchauhandev/evolution/branches/main/protection
+curl -s https://evolution-dlu0.onrender.com/actuator/health
+curl -s "https://evolution-dlu0.onrender.com/api/days-to-go?minutesLeft=540&minutesPerDay=45"
