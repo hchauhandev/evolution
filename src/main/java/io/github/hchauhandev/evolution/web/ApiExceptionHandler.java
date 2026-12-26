@@ -1,5 +1,6 @@
 package io.github.hchauhandev.evolution.web;
 
+import io.github.hchauhandev.evolution.application.PlanNotFoundException;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -8,7 +9,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.method.ParameterValidationResult;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
@@ -33,6 +37,36 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail problem = ex.getBody();
         problem.setProperty("errors", invalidValues(ex));
         return handleExceptionInternal(ex, problem, headers, status, request);
+    }
+
+    /** The same addition for values sent in the body. */
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        ProblemDetail problem = ex.getBody();
+        problem.setProperty(
+                "errors",
+                ex.getBindingResult().getFieldErrors().stream()
+                        .map(error -> new InvalidValue(error.getField(), error.getDefaultMessage()))
+                        .toList());
+        return handleExceptionInternal(ex, problem, headers, status, request);
+    }
+
+    @ExceptionHandler(PlanNotFoundException.class)
+    ProblemDetail handlePlanNotFound(PlanNotFoundException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+    /** Nobody is signed in. The security rules send their refusals here too. */
+    @ExceptionHandler(AuthenticationException.class)
+    ProblemDetail handleNotSignedIn() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Please sign in first.");
+    }
+
+    /** Most often a request that did not come from this app's own page. */
+    @ExceptionHandler(AccessDeniedException.class)
+    ProblemDetail handleNotAllowed() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "This request is not allowed.");
     }
 
     /** Anything nobody planned for. The log gets the cause; the caller must not, because it can reveal internals. */

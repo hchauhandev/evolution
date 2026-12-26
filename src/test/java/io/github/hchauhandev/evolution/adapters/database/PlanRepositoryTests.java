@@ -40,7 +40,7 @@ class PlanRepositoryTests {
 
     @BeforeEach
     void saveAnOwner() {
-        ownerId = users.saveAndFlush(new AppUserEntity()).getId();
+        ownerId = users.saveAndFlush(new AppUserEntity("google-owner")).getId();
     }
 
     @Test
@@ -59,12 +59,12 @@ class PlanRepositoryTests {
 
     @Test
     void findsOnlyThePlansOfTheGivenOwner() {
-        UUID otherOwnerId = users.save(new AppUserEntity()).getId();
+        UUID otherOwnerId = users.save(new AppUserEntity("google-other")).getId();
         plans.save(new PlanEntity(ownerId, "Mine", "star", 1));
         plans.save(new PlanEntity(otherOwnerId, "Not mine", "star", 1));
         writeAndForget();
 
-        assertThat(plans.findByOwnerId(ownerId))
+        assertThat(plans.findByOwnerIdOrderById(ownerId))
                 .extracting(PlanEntity::getTitle)
                 .containsExactly("Mine");
     }
@@ -93,6 +93,13 @@ class PlanRepositoryTests {
         assertThatExceptionOfType(DataIntegrityViolationException.class)
                 .isThrownBy(() -> jdbc.update(INSERT_PLAN, ownerId, 0))
                 .withMessageContaining("highest_stage");
+    }
+
+    @Test
+    void databaseRefusesASecondPersonWithTheSameGoogleAccount() {
+        assertThatExceptionOfType(DataIntegrityViolationException.class)
+                .isThrownBy(() -> jdbc.update("insert into app_user (google_subject) values ('google-owner')"))
+                .withMessageContaining("app_user_google_subject_key");
     }
 
     /** Without this, Hibernate would hand back the object it still remembers and never ask the database. */

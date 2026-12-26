@@ -33,3 +33,10 @@ services:
         sync: false
       - key: DATABASE_PASSWORD
         sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      # Personal addresses, separated by commas.
+      - key: ALLOWED_EMAILS
+        sync: false

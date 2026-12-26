@@ -2,12 +2,11 @@ package io.github.hchauhandev.evolution;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.hchauhandev.evolution.application.PlanService;
+import io.github.hchauhandev.evolution.application.SignInService;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.WebApplicationType;
-import org.springframework.boot.builder.SpringApplicationBuilder;
-import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
@@ -19,36 +18,32 @@ class RestartTests {
         try (PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:18")) {
             postgres.start();
 
-            DatabaseContent afterFirstStart = startAppAndReadDatabase(postgres);
-            DatabaseContent afterSecondStart = startAppAndReadDatabase(postgres);
+            DatabaseContent beforeTheRestart;
+            try (RunningApp app = RunningApp.on(postgres)) {
+                app.bean(PlanService.class)
+                        .addPlan(app.bean(SignInService.class).personFor("google-ada"), "Learn the piano");
+                beforeTheRestart = read(app);
+            }
+            DatabaseContent afterTheRestart;
+            try (RunningApp app = RunningApp.on(postgres)) {
+                afterTheRestart = read(app);
+            }
 
-            assertThat(afterFirstStart.migrations()).hasSize(1);
-            assertThat(afterFirstStart.plans())
-                    .singleElement()
-                    .extracting(plan -> plan.get("title"))
-                    .isEqualTo("Learn the piano");
-            assertThat(afterSecondStart).isEqualTo(afterFirstStart);
+            assertThat(beforeTheRestart.migrations()).isNotEmpty();
+            assertThat(beforeTheRestart.plans()).hasSize(1);
+            assertThat(afterTheRestart).isEqualTo(beforeTheRestart);
         }
     }
 
-    /** Uses the "local" profile, so the sample plan has a chance to be added twice. */
-    private static DatabaseContent startAppAndReadDatabase(PostgreSQLContainer postgres) {
-        try (ConfigurableApplicationContext app = new SpringApplicationBuilder(EvolutionApplication.class)
-                .web(WebApplicationType.NONE)
-                .profiles("local")
-                .run(
-                        "--spring.datasource.url=" + postgres.getJdbcUrl(),
-                        "--spring.datasource.username=" + postgres.getUsername(),
-                        "--spring.datasource.password=" + postgres.getPassword())) {
-            JdbcTemplate jdbc = app.getBean(JdbcTemplate.class);
-            return new DatabaseContent(
-                    jdbc.queryForList("select table_name, column_name, data_type, is_nullable, column_default"
-                            + " from information_schema.columns where table_schema = 'public'"
-                            + " order by table_name, ordinal_position"),
-                    jdbc.queryForList("select * from flyway_schema_history order by installed_rank"),
-                    jdbc.queryForList("select * from app_user order by id"),
-                    jdbc.queryForList("select * from plan order by id"));
-        }
+    private static DatabaseContent read(RunningApp app) {
+        JdbcTemplate jdbc = app.bean(JdbcTemplate.class);
+        return new DatabaseContent(
+                jdbc.queryForList("select table_name, column_name, data_type, is_nullable, column_default"
+                        + " from information_schema.columns where table_schema = 'public'"
+                        + " order by table_name, ordinal_position"),
+                jdbc.queryForList("select * from flyway_schema_history order by installed_rank"),
+                jdbc.queryForList("select * from app_user order by id"),
+                jdbc.queryForList("select * from plan order by id"));
     }
 
     private record DatabaseContent(
