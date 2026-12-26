@@ -329,8 +329,8 @@
               "id": "s1",
               "by": "you",
               "text": "Create the Neon database",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s2",
@@ -341,10 +341,10 @@
             },
             {
               "id": "s3",
-              "by": "you",
+              "by": "ai",
               "text": "Write the Dockerfile",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s4",

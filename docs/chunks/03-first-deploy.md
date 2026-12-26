@@ -6,8 +6,8 @@ Started 26 Dec 2026.
 
 The app online for free, on Render, with its database on Neon. Both are in Singapore.
 
-- The developer creates the Neon database, writes the `Dockerfile`, creates the Render service and enters the password there.
-- The AI makes the app ready for Render (`render.yaml`, the port, the fast start), measures the wake-up time and writes the decision page.
+- The developer creates the Neon database and the Render service, and enters the password there.
+- The AI writes the `Dockerfile`, makes the app ready for Render (`render.yaml`, the port, the fast start), measures the wake-up time and writes the decision page.
 
 ## Done when
 
@@ -23,5 +23,5 @@ The app online for free, on Render, with its database on Neon. Both are in Singa
 | Decision | Reason | Cost |
 |---|---|---|
 | Render and Neon, not Google Cloud Run | Nothing may be spent until the app is complete, and Google needs a card | The app takes about a minute to wake after 15 quiet minutes |
-| The image runs Java 25 with a prepared start-up cache | Under Render's limits the app started in 285 seconds on Java 17, and in 77 seconds this way. Single runs, measured locally. | The image is larger |
+| The image runs Java 25 with a prepared start-up cache | Under Render's limits the app started in 285 seconds on Java 17, and in 39 to 77 seconds this way. A few single runs, measured locally. | The image is larger |
 | The code still targets Java 17 | The developer needs nothing new installed, and GitHub runs the full check on Java 25, as online | Features newer than Java 17 are not available |
