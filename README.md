@@ -7,8 +7,16 @@ What comes next is in [the plan](docs/plan/PLAN.md).
 
 ## Start the app
 
-You need Java 17.
+You need Java 17 and Docker.
 Maven is not needed, because the wrapper in this repository downloads it.
+
+Start the database first, with Docker running:
+
+```sh
+docker compose up -d
+```
+
+Then start the app.
 
 On Windows, in PowerShell:
 
@@ -27,8 +35,11 @@ Then open <http://localhost:8080/actuator/health>.
 The app is running when the reply contains `"status":"UP"`.
 The first endpoint is <http://localhost:8080/api/days-to-go?minutesLeft=540&minutesPerDay=45>.
 Stop it with Ctrl+C.
+Stop the database with `docker compose stop`; its data is kept.
 
 ## Build and test
+
+The database must be running.
 
 ```sh
 ./mvnw verify
