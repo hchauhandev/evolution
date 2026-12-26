@@ -44,7 +44,7 @@ The plan is built so the code can be shown with pride: the same concepts your LL
 | L11 | Code quality is a first-class goal. Design patterns and backend concepts from the Scaler curriculum are used wherever they are relevant, and never forced. |
 | L12 | The project is built with an AI workflow of skills, agents and hooks. A skill is created whenever a task repeats. Skills you already have are reused. Learning to work with AI is a goal alongside learning Java. |
 | L13 | The AI workflow is built to a standard where it can become its own GitHub project that other people use on any stack. Its name is XLR8. |
-| L14 | Hosting is Google Cloud Run (Mumbai), with your card on file and cost guards set. Render stays as the fallback if the measured wake-up wait is too long. |
+| L14 | Changed on 26 Dec 2026. Was: Google Cloud Run with a card on file. Now: nothing is spent and no card is given until the app is complete. Hosting is Render (free), and the database is Neon (free), both in Singapore. Google Cloud Run is looked at again once the app is finished. |
 | L15 | The code lives in a public GitHub repository. |
 | L16 | A plan supports parallel tracks from the start: at least one, at most three. |
 | L17 | The journey's stage follows the share of work done. Each theme's storyline decides how many stages it has, so the number differs between themes (seven for the star's life). Our prompt has the user's work divided into that many stages, and the user may name the stages themselves. |
@@ -66,7 +66,7 @@ The plan is built so the code can be shown with pride: the same concepts your LL
 | P3 | Sign-in is Google only, through Spring Security, with a server-side session. | No passwords to store, no emails to send. Section 7 explains where JWT fits. |
 | P4 | PostgreSQL everywhere: Docker on your laptop, Neon (free) in production. | Same database in both places means fewer surprises. |
 | P5 | Maven with the Maven Wrapper (`mvnw`). | Most common build tool in Java interviews. Nothing extra to install. |
-| P6 | Start on the installed Java 17. Move to Java 25 in the deploy chunk. | Spring Boot 4 runs on Java 17. Java 25 is only needed for faster startup. |
+| P6 | The code targets the installed Java 17. The deployed image and the pipeline run on Java 25, from chunk 3. | Spring Boot 4 runs on both. Java 25 is only needed for faster startup. |
 | P8 | The plan engine is plain Java with no Spring inside it. | It is the heart of the product and must be easy to test and explain. |
 | P9 | No "working days" setting. Whenever the user opens the app, Today shows the next piece of work. | You said no weekday is a rest day. |
 
@@ -106,7 +106,7 @@ Rules for the AI:
 
 Things only you can do:
 
-- Create and own the accounts: GitHub repository, Google Cloud, Neon, the Google sign-in client.
+- Create and own the accounts: GitHub repository, Render, Neon, the Google sign-in client.
 - Put secrets into your local file and the host.
 - Create theme content with AI and check it reads well.
 
@@ -419,19 +419,13 @@ A day has a star if it has a task completion or a day entry.
 - **Goal:** the nearly empty app running on the internet for free, with its database.
 - **You learn:** Dockerfiles, container images, environment variables and secrets, how a sleeping service wakes, reading production logs.
 - **Course topics:** Docker, cloud deployment basics.
-- **You:** create the Google Cloud and Neon accounts, set the cost guards, enter the secrets.
-- **AI:** writes the Dockerfile and the deploy steps, and walks you through each command.
-- **Verify:** you open the public address on your phone. We measure the wait after the app has been idle for an hour.
-- **Done when:** we have a real number for the wake-up wait and have decided: stay on Cloud Run, or switch to Render.
+- **You:** create the Neon database and the Render service, write the Dockerfile, enter the secrets.
+- **AI:** makes the app ready for the host, measures the wake-up time, and walks you through each step.
+- **Verify:** you open the public address on your phone. We measure the wait after the app has been idle.
+- **Done when:** the app answers at a public address, nothing has been paid, and we have a real number for the wake-up wait.
 
-This is early on purpose.
-The wake-up wait is the one unmeasured risk of the whole stack.
-
-Cost guards, since a card is on file:
-
-- A budget alert only sends an email. It does not stop spending.
-- The real cap is in the service settings: at most one running copy, and zero copies when idle.
-- Both are set before the first deploy, and the exact settings are checked against Google's documentation in this chunk's brief.
+Changed on 26 Dec 2026: Render replaces Google Cloud Run, because nothing may be spent until the app is complete (L14).
+The host is looked at again when the app is finished and used every day.
 
 ### Chunk 4 - Sign-in and who may do what
 
@@ -752,11 +746,10 @@ It is released as a public project only after the product is finished and you ju
 
 | Tool | Found | Needed for |
 |---|---|---|
-| Java | 17 (Amazon Corretto) | all chunks; Java 25 added at chunk 3 if we use faster startup |
+| Java | 17 (Amazon Corretto) | all chunks; Java 25 is used only inside the image and the pipeline |
 | Git | 2.49 | all chunks |
 | Docker | 29.4 | chunk 2 onward |
 | Maven | not installed | not needed, the project carries its own wrapper |
-| Google Cloud command-line tool | not installed | chunk 3 |
 | Git repository in this folder | not yet | chunk 0 |
 
 ## 10. Risks I am watching
@@ -772,7 +765,7 @@ It is released as a public project only after the product is finished and you ju
 | Gates turn into reflex approvals. | Every gate needs something written or run, and small work takes the fast lane. |
 | The front end grows messy without a framework. | Small modules from chunk 8, one per screen section. |
 | Something private or secret lands in the public repository. | Chunk 0: the handoff file is ignored, a private commit email, and push protection. |
-| A card on file leads to an unexpected bill. | Chunk 3: one running copy at most, zero when idle, plus the budget alert. |
+| Hosting leads to an unexpected bill. | Chunk 3: no card is given to any host until the app is complete (L14). |
 | The AI builds stages of very unequal size, so the journey feels uneven. | Chunk 5: the prompt asks for similar sizes. Chunk 6: the import shows a gentle note, and never refuses for this. |
 | Three tracks make the plan file harder for AI tools to get right. | Chunk 5: a three-track goal is part of the prompt test set. |
 | AI calls run up a bill on a free tool. | Chunk 5A: cost measured before a provider is chosen. Chunk 6A: a daily limit per user and a monthly ceiling, enforced in our code. |
