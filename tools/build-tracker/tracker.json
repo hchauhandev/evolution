@@ -399,8 +399,8 @@
               "id": "s1",
               "by": "you",
               "text": "Create the Google sign-in client",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s2",
@@ -413,15 +413,15 @@
               "id": "s3",
               "by": "ai",
               "text": "Write the security configuration, with a session that survives restarts",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s4",
               "by": "ai",
               "text": "Write the tests proving user A cannot read user B's data",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s5",
@@ -434,8 +434,8 @@
               "id": "s6",
               "by": "ai",
               "text": "Write the decision record on sessions vs our own JWTs",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s7",
@@ -443,6 +443,14 @@
               "text": "Verify: sign in on two browsers as two people and see separate data",
               "done": false,
               "doneOn": null
+            }
+          ],
+          "log": [
+            {
+              "id": "e15",
+              "date": "2026-12-26",
+              "type": "decision",
+              "text": "Sessions live in the database, and only invited addresses may sign in."
             }
           ]
         }
