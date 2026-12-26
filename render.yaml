@@ -1,0 +1,22 @@
+# How Render runs the app. Render reads this file from the main branch.
+services:
+  - type: web
+    name: evolution
+    runtime: docker
+    # "free" must stay: without this line Render would pick a paid plan.
+    plan: free
+    # The same region as the database, because one page can need several trips to it.
+    region: singapore
+    branch: main
+    # A change goes online only after GitHub's check on main has passed.
+    autoDeployTrigger: checksPass
+    # Says whether the app itself is alive, without asking the database every few seconds.
+    healthCheckPath: /actuator/health/liveness
+    # "sync: false" makes Render ask for the value, so it never appears in this repository.
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false

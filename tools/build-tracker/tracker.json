@@ -320,7 +320,7 @@
           "name": "First deploy",
           "about": "The nearly empty app running on the internet for free, with its database.",
           "days": "2 to 3",
-          "outcome": "A real number for the wake-up wait, and a decision: stay on Cloud Run or switch to Render.",
+          "outcome": "The app answers at a public address, nothing is paid, and the wake-up wait is a real number.",
           "source": "docs/plan/PLAN.md, Chunk 3",
           "done": false,
           "doneOn": null,
@@ -328,28 +328,28 @@
             {
               "id": "s1",
               "by": "you",
-              "text": "Create the Google Cloud and Neon accounts",
-              "done": false,
-              "doneOn": null
+              "text": "Create the Neon database",
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s2",
-              "by": "you",
-              "text": "Set the cost guards before the first deploy: one copy at most, zero when idle, a budget alert",
-              "done": false,
-              "doneOn": null
+              "by": "ai",
+              "text": "Make the app ready for Render: settings, port and fast start",
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s3",
               "by": "ai",
-              "text": "Write the Dockerfile and the deploy steps",
-              "done": false,
-              "doneOn": null
+              "text": "Write the Dockerfile",
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s4",
               "by": "you",
-              "text": "Enter the secrets and run the deploy, one command at a time",
+              "text": "Create the Render service and enter the database password there",
               "done": false,
               "doneOn": null
             },
@@ -362,10 +362,18 @@
             },
             {
               "id": "s6",
-              "by": "both",
-              "text": "Measure the wait after an idle hour, and decide: Cloud Run or Render",
+              "by": "ai",
+              "text": "Measure the wake-up wait three times and write it down",
               "done": false,
               "doneOn": null
+            }
+          ],
+          "log": [
+            {
+              "id": "e13",
+              "date": "2026-12-26",
+              "type": "decision",
+              "text": "Render instead of Google Cloud Run: nothing is spent and no card is given until the app is complete."
             }
           ]
         },
