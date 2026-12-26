@@ -33,6 +33,7 @@ The image therefore runs Java 25 and prepares a start-up cache while it is built
 
 ## Cost
 
-The app sleeps after 15 minutes without a visit, and the next visitor waits for it to wake.
+The app sleeps after 15 minutes without a visit, and the next visitor waits about 40 seconds for it to wake.
+Some of those visits get an error first and have to be repeated.
 The app's address carries Render's name.
 The choice is looked at again when the app is complete and used every day.

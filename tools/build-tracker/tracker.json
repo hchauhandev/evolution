@@ -322,8 +322,8 @@
           "days": "2 to 3",
           "outcome": "The app answers at a public address, nothing is paid, and the wake-up wait is a real number.",
           "source": "docs/plan/PLAN.md, Chunk 3",
-          "done": false,
-          "doneOn": null,
+          "done": true,
+          "doneOn": "2026-12-26",
           "steps": [
             {
               "id": "s1",
@@ -350,22 +350,22 @@
               "id": "s4",
               "by": "you",
               "text": "Create the Render service and enter the database password there",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s5",
               "by": "you",
               "text": "Verify: open the public address on your phone",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s6",
               "by": "ai",
               "text": "Measure the wake-up wait three times and write it down",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
             }
           ],
           "log": [
@@ -374,6 +374,12 @@
               "date": "2026-12-26",
               "type": "decision",
               "text": "Render instead of Google Cloud Run: nothing is spent and no card is given until the app is complete."
+            },
+            {
+              "id": "e14",
+              "date": "2026-12-26",
+              "type": "issue",
+              "text": "Some first visits after the app has slept get an error 502 at once. Asking again works."
             }
           ]
         },

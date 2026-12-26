@@ -4,7 +4,8 @@ A free community web app for tracking a long-term plan as a themed journey.
 
 The project is at its start: the app runs and has its first endpoint, which works out how many days of work are left.
 It is online at <https://evolution-dlu0.onrender.com/api/days-to-go?minutesLeft=540&minutesPerDay=45>.
-The free host puts it to sleep when nobody visits, so the first reply can take a minute or more.
+The free host puts it to sleep when nobody visits, so the first reply can take about 40 seconds.
+If it shows an error instead, load it again.
 What comes next is in [the plan](docs/plan/PLAN.md).
 
 ## Start the app

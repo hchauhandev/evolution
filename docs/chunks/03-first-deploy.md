@@ -25,3 +25,23 @@ The app online for free, on Render, with its database on Neon. Both are in Singa
 | Render and Neon, not Google Cloud Run | Nothing may be spent until the app is complete, and Google needs a card | The app takes about a minute to wake after 15 quiet minutes |
 | The image runs Java 25 with a prepared start-up cache | Under Render's limits the app started in 285 seconds on Java 17, and in 39 to 77 seconds this way. A few single runs, measured locally. | The image is larger |
 | The code still targets Java 17 | The developer needs nothing new installed, and GitHub runs the full check on Java 25, as online | Features newer than Java 17 are not available |
+| Files that cannot affect the app do not start a Render build | Free build minutes are limited | A new kind of file has to be added to the list by hand |
+
+Why Render and Neon: [decision 0003](../decisions/0003-free-hosting-on-render-and-neon.md).
+
+## Wake-up time
+
+Measured on the online app on 26 Dec 2026, from a computer in India.
+
+| Asleep since | First reply | Healthy reply |
+|---|---|---|
+| about 7 minutes after a failed visit | the healthy one | 39 seconds |
+| 25 quiet minutes | error 502 after 1 second | 38 seconds after asking again |
+| 25 quiet minutes | the healthy one | 39 seconds |
+
+While awake, the app answers in 0.1 to 0.3 seconds.
+
+## Not done or not checked
+
+- Some first visits after a sleep get an error 502 at once: 3 of the 5 that were made. Asking again works. The cause is not known. One lead: Render asks an app to stop with exit code 0, and Java stops with 143. What a browser shows in that case has not been looked at.
+- The first deploy failed on a typing mistake in `DATABASE_URL`. The app stopped with a clear message, as it should.
