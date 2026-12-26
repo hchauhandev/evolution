@@ -8,6 +8,19 @@ services:
     # The same region as the database, because one page can need several trips to it.
     region: singapore
     branch: main
+    # Changes to only these files do not affect the running app, so they do not use build minutes.
+    buildFilter:
+      ignoredPaths:
+        - docs/**
+        - tools/**
+        - .claude/**
+        - .github/**
+        - src/test/**
+        - compose.yaml
+        - mvnw.cmd
+        - LICENSE
+        - .gitignore
+        - "*.md"
     # A change goes online only after GitHub's check on main has passed.
     autoDeployTrigger: checksPass
     # Says whether the app itself is alive, without asking the database every few seconds.
