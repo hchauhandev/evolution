@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "17"
+          # The Java version the deployed app runs on. The code itself still targets 17.
+          java-version: "25"
           cache: maven
       - run: ./mvnw --batch-mode --no-transfer-progress verify
