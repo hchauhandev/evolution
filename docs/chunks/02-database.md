@@ -6,8 +6,8 @@ Started 22 Dec 2026.
 
 PostgreSQL in Docker, two tables created by a migration, and a plan saved and read back.
 
-- The developer writes `compose.yaml` and the first migration.
-- The AI writes the database part of `pom.xml` and the settings, the Java classes that save and load a plan, their tests, a sample row for local use, and the decision page on PostgreSQL.
+- The developer writes `compose.yaml`.
+- The AI writes the database part of `pom.xml`, the settings and the first migration, the Java classes that save and load a plan, their tests, a sample row for local use, and the decision page on PostgreSQL.
 
 ## Done when
 
@@ -25,4 +25,8 @@ PostgreSQL in Docker, two tables created by a migration, and a plan saved and re
 | Only `app_user` and `plan` now; each other table comes with the chunk that first uses it | A later table is one more migration, and unused tables would be guesses | The full design is not seen up front |
 | PostgreSQL 18, not 19 | It is the default at Neon, the production host, which still lists limits for 19. Checked 22 Dec 2026. | None |
 | Tests use a real PostgreSQL in a container | A fake database hides mistakes the real one catches | Docker must be running for `./mvnw verify` |
+| The app always runs in UTC | PostgreSQL refused the old zone name that Java reports on the developer's machine, and dates must not depend on a computer's setting | "Today" for a user must later come from the user's own zone |
+| The sample row is written only under the `local` profile | A deployed app must never get a made-up user | One more word when starting the app |
 | The local database uses port 5433 | Another PostgreSQL already uses 5432 on the developer's machine | None |
+
+Why PostgreSQL and Flyway: [decision 0002](../decisions/0002-postgresql-and-migrations.md).
