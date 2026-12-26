@@ -10,5 +10,6 @@ Each chunk has one short note in this folder; everything older is in the git his
 | 1 - first API slice and the quality guards | **Done**, 22 Dec 2026 | Nothing | `7d7ecdd` | [01-first-api-slice.md](01-first-api-slice.md) |
 | 2 - database and migrations | **Done**, 26 Dec 2026 | Nothing | `3998221` | [02-database.md](02-database.md) |
 | 3 - first deploy | **Done**, 26 Dec 2026 | Nothing | `02b1e74` | [03-first-deploy.md](03-first-deploy.md) |
+| 4 - sign-in | 2 - Build | The developer creates the Google sign-in client | `e6b6bc2` | [04-sign-in.md](04-sign-in.md) |
 
-Next: chunk 4, sign-in.
+Active: chunk 4, sign-in.
