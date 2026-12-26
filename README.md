@@ -3,6 +3,9 @@
 A free community web app for tracking a long-term plan as a themed journey.
 
 The project is at its start: the app runs and has its first endpoint, which works out how many days of work are left.
+It is online at <https://evolution-dlu0.onrender.com/api/days-to-go?minutesLeft=540&minutesPerDay=45>.
+The free host puts it to sleep when nobody visits, so the first reply can take about 40 seconds.
+If it shows an error instead, load it again.
 What comes next is in [the plan](docs/plan/PLAN.md).
 
 ## Start the app
@@ -58,6 +61,12 @@ If it fails on the code style, this fixes it:
 ```sh
 ./mvnw spotless:apply
 ```
+
+## Put it online
+
+Render builds the `Dockerfile` and runs the app as `render.yaml` describes.
+A change goes online after it is merged into `main` and the check there has passed.
+Render holds the three database values, `DATABASE_URL`, `DATABASE_USERNAME` and `DATABASE_PASSWORD`; they are never in this repository.
 
 ## Built with
 
