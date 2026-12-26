@@ -7,8 +7,16 @@ What comes next is in [the plan](docs/plan/PLAN.md).
 
 ## Start the app
 
-You need Java 17.
+You need Java 17 and Docker.
 Maven is not needed, because the wrapper in this repository downloads it.
+
+Start the database first, with Docker running:
+
+```sh
+docker compose up -d
+```
+
+Then start the app.
 
 On Windows, in PowerShell:
 
@@ -28,7 +36,18 @@ The app is running when the reply contains `"status":"UP"`.
 The first endpoint is <http://localhost:8080/api/days-to-go?minutesLeft=540&minutesPerDay=45>.
 Stop it with Ctrl+C.
 
+To have a sample plan in your local database, start the app with the `local` profile:
+
+```sh
+./mvnw spring-boot:run "-Dspring-boot.run.profiles=local"
+```
+
+Stop the database with `docker compose stop`; its data is kept.
+
 ## Build and test
+
+Docker must be running, because the tests start a PostgreSQL of their own.
+They never touch your local database.
 
 ```sh
 ./mvnw verify

@@ -250,50 +250,66 @@
           "days": "2 to 3",
           "outcome": "The app starts from an empty database and creates its own tables.",
           "source": "docs/plan/PLAN.md, Chunk 2",
-          "done": false,
-          "doneOn": null,
+          "done": true,
+          "doneOn": "2026-12-26",
           "steps": [
             {
               "id": "s1",
               "by": "you",
-              "text": "Design the tables on paper before seeing the AI's design",
-              "done": false,
-              "doneOn": null
+              "text": "Write the Compose file that runs PostgreSQL in Docker",
+              "done": true,
+              "doneOn": "2026-12-23"
             },
             {
               "id": "s2",
               "by": "ai",
-              "text": "Draw the database diagram and draft the decision record on PostgreSQL",
-              "done": false,
-              "doneOn": null
+              "text": "Add the database libraries, the settings and the first migration",
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s3",
               "by": "ai",
-              "text": "Set up PostgreSQL in Docker and write the migration scripts",
-              "done": false,
-              "doneOn": null
+              "text": "Write the classes that save and load a plan",
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s4",
-              "by": "you",
-              "text": "Write one entity and one repository",
-              "done": false,
-              "doneOn": null
+              "by": "ai",
+              "text": "Write the tests against a real database",
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s5",
               "by": "ai",
-              "text": "Write the repository tests against a real database",
-              "done": false,
-              "doneOn": null
+              "text": "Draw the database diagram and write the decision record on PostgreSQL",
+              "done": true,
+              "doneOn": "2026-12-26"
             },
             {
               "id": "s6",
               "by": "you",
               "text": "Verify: open the database, see the tables, and see a row the app wrote",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
+            }
+          ],
+          "log": [
+            {
+              "id": "e11",
+              "date": "2026-12-23",
+              "type": "issue",
+              "text": "PostgreSQL refused the app's connection, because Java on this machine reports the old time zone name Asia/Calcutta.",
+              "resolvedOn": "2026-12-23",
+              "resolution": "The app now runs in UTC on every computer."
+            },
+            {
+              "id": "e12",
+              "date": "2026-12-26",
+              "type": "decision",
+              "text": "PostgreSQL 18 everywhere, with tables changed only by migrations. The page is docs/decisions/0002."
             }
           ]
         },
