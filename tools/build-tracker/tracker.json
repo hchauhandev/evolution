@@ -250,8 +250,8 @@
           "days": "2 to 3",
           "outcome": "The app starts from an empty database and creates its own tables.",
           "source": "docs/plan/PLAN.md, Chunk 2",
-          "done": false,
-          "doneOn": null,
+          "done": true,
+          "doneOn": "2026-12-26",
           "steps": [
             {
               "id": "s1",
@@ -292,8 +292,8 @@
               "id": "s6",
               "by": "you",
               "text": "Verify: open the database, see the tables, and see a row the app wrote",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-26"
             }
           ],
           "log": [

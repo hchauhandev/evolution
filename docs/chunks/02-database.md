@@ -1,22 +1,13 @@
 # Chunk 2 - Database and migrations
 
-Started 22 Dec 2026.
+22 to 26 Dec 2026.
 
-## The plan
+## What was built
 
-PostgreSQL in Docker, two tables created by a migration, and a plan saved and read back.
-
-- The developer writes `compose.yaml`.
-- The AI writes the database part of `pom.xml`, the settings and the first migration, the Java classes that save and load a plan, their tests, a sample row for local use, and the decision page on PostgreSQL.
-
-## Done when
-
-1. `./mvnw verify` passes here and on GitHub, and its database tests run against a real PostgreSQL 18 in a throwaway container.
-2. Starting from an empty database, the app creates its own tables through the migration. Starting it again changes nothing.
-3. Hibernate never creates or changes a table; it only checks that the tables match the classes.
-4. A saved plan reads back with the same values.
-5. The database itself refuses a plan that has no owner.
-6. The developer saw the sample row in the local database.
+- PostgreSQL 18 in Docker for local work, through the developer's `compose.yaml`.
+- A Flyway migration that creates `app_user` and `plan`. The [diagram](../diagrams/database.md) shows them.
+- Classes that save and load a plan, with tests against a throwaway PostgreSQL 18.
+- A `local` profile that adds one sample plan to an empty database.
 
 ## Key decisions
 
@@ -30,3 +21,17 @@ PostgreSQL in Docker, two tables created by a migration, and a plan saved and re
 | The local database uses port 5433 | Another PostgreSQL already uses 5432 on the developer's machine | None |
 
 Why PostgreSQL and Flyway: [decision 0002](../decisions/0002-postgresql-and-migrations.md).
+
+## Result
+
+The verifier needed three rounds.
+Round 1 asked for proof that a second start changes nothing, so a test now starts the app twice on one database.
+Round 2 failed on Windows line endings in one local file; the committed file was correct.
+Round 3 passed all 5 checks it could judge, and the developer confirmed the sixth, seeing the sample plan in the local database.
+
+## Not done or not checked
+
+- No kept test shows the app refusing to start when a table and its class differ. It was seen once, on a throwaway copy.
+- No use case or web address saves a plan yet. Nothing can be written from outside until sign-in exists.
+- A person who still has plans cannot be deleted. Deleting an account will need a decision.
+- The local database password is in the repository on purpose. A deployed app must get its own through `DATABASE_PASSWORD`.
