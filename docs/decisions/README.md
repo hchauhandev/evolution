@@ -15,3 +15,4 @@ A new page replaces it, and the old page links to the new one.
 ## Pages
 
 - [0001 - Changes reach main only through a green pull request](0001-main-only-through-a-green-pull-request.md)
+- [0002 - PostgreSQL, with tables changed only by migrations](0002-postgresql-and-migrations.md)

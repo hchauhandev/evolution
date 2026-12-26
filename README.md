@@ -35,11 +35,19 @@ Then open <http://localhost:8080/actuator/health>.
 The app is running when the reply contains `"status":"UP"`.
 The first endpoint is <http://localhost:8080/api/days-to-go?minutesLeft=540&minutesPerDay=45>.
 Stop it with Ctrl+C.
+
+To have a sample plan in your local database, start the app with the `local` profile:
+
+```sh
+./mvnw spring-boot:run "-Dspring-boot.run.profiles=local"
+```
+
 Stop the database with `docker compose stop`; its data is kept.
 
 ## Build and test
 
-The database must be running.
+Docker must be running, because the tests start a PostgreSQL of their own.
+They never touch your local database.
 
 ```sh
 ./mvnw verify
