@@ -6,8 +6,8 @@ Started 22 Dec 2026.
 
 PostgreSQL in Docker, two tables created by a migration, and a plan saved and read back.
 
-- The developer writes `compose.yaml`, the database part of `pom.xml` and the settings, and the first migration.
-- The AI writes the Java classes that save and load a plan, their tests, a sample row for local use, and the decision page on PostgreSQL.
+- The developer writes `compose.yaml` and the first migration.
+- The AI writes the database part of `pom.xml` and the settings, the Java classes that save and load a plan, their tests, a sample row for local use, and the decision page on PostgreSQL.
 
 ## Done when
 
