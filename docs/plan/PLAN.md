@@ -419,8 +419,8 @@ A day has a star if it has a task completion or a day entry.
 - **Goal:** the nearly empty app running on the internet for free, with its database.
 - **You learn:** Dockerfiles, container images, environment variables and secrets, how a sleeping service wakes, reading production logs.
 - **Course topics:** Docker, cloud deployment basics.
-- **You:** create the Neon database and the Render service, write the Dockerfile, enter the secrets.
-- **AI:** makes the app ready for the host, measures the wake-up time, and walks you through each step.
+- **You:** create the Neon database and the Render service, enter the secrets.
+- **AI:** writes the Dockerfile, makes the app ready for the host, measures the wake-up time, and walks you through each step.
 - **Verify:** you open the public address on your phone. We measure the wait after the app has been idle.
 - **Done when:** the app answers at a public address, nothing has been paid, and we have a real number for the wake-up wait.
 
