@@ -11,10 +11,14 @@ import java.time.Duration;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 /** The whole sign-in over real requests, with only Google replaced. */
+@ExtendWith(OutputCaptureExtension.class)
 class SignInTests {
 
     private static final Person ADA = new Person("google-ada", "ada@example.com", true);
@@ -111,6 +115,43 @@ class SignInTests {
     void allowedAddressThatGoogleHasNotVerifiedIsRefused() throws Exception {
         assertThat(new TestBrowser().signIn(app, google, new Person("google-mallory", "ada@example.com", false)))
                 .endsWith("/?sign-in=not-invited");
+    }
+
+    /** Google otherwise sends the last account straight back, so a refused person could never pick another one. */
+    @Test
+    void googleAlwaysAsksWhichAccountToUse() throws Exception {
+        String toGoogle = new TestBrowser()
+                .get(app, "/oauth2/authorization/google")
+                .headers()
+                .firstValue("Location")
+                .orElseThrow();
+
+        assertThat(toGoogle).contains("prompt=select_account").contains("code_challenge=");
+    }
+
+    @Test
+    void refusalIsExplainedInTheLogWithoutTheAddress(CapturedOutput output) throws Exception {
+        new TestBrowser().signIn(app, google, new Person("google-eve", "eve@example.com", true));
+        new TestBrowser().signIn(app, google, new Person("google-mallory", "ada@example.com", false));
+
+        assertThat(output)
+                .contains("the address is not one of the 2 allowed addresses")
+                .contains("Google has not verified the address")
+                .doesNotContain("eve@example.com")
+                .doesNotContain("ada@example.com");
+    }
+
+    /** All programs on localhost share their cookies, so a developer's browser can send a lot of them. */
+    @Test
+    void browserWithManyCookiesFromOtherLocalProgramsIsAnswered() throws Exception {
+        var request = HttpRequest.newBuilder(URI.create(app.address() + "/"))
+                .header("Cookie", "from-another-program=" + "x".repeat(20_000))
+                .build();
+
+        assertThat(HttpClient.newHttpClient()
+                        .send(request, BodyHandlers.ofString())
+                        .statusCode())
+                .isEqualTo(200);
     }
 
     @Test

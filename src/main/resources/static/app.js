@@ -1,5 +1,5 @@
 const MESSAGES = {
-  'not-invited': 'Evolution is by invitation for now. If you have an invitation, sign in with the address it was sent to.',
+  'not-invited': 'Evolution is by invitation for now. If another of your Google accounts has the invitation, sign in with that one.',
   failed: 'The sign-in did not finish. Please try once more.',
 };
 

@@ -14,6 +14,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.RequestCacheConfigurer;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
+import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver;
+import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestResolver;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
@@ -46,6 +49,7 @@ class SecurityConfiguration {
     SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             GoogleUserAdapter googleUsers,
+            ClientRegistrationRepository registrations,
             SignInProperties properties,
             @Qualifier("handlerExceptionResolver") HandlerExceptionResolver errors) {
         return http.authorizeHttpRequests(requests -> requests
@@ -57,6 +61,8 @@ class SecurityConfiguration {
                         .anyRequest()
                         .authenticated())
                 .oauth2Login(login -> login.loginPage(LANDING_PAGE)
+                        .authorizationEndpoint(
+                                toGoogle -> toGoogle.authorizationRequestResolver(alwaysAskWhichAccount(registrations)))
                         .userInfoEndpoint(google -> google.oidcUserService(googleUsers))
                         .successHandler(staySignedIn(properties))
                         .failureHandler(backToTheLandingPage()))
@@ -72,6 +78,18 @@ class SecurityConfiguration {
                 // It would create a session, and so a database row, for every refused visitor.
                 .requestCache(RequestCacheConfigurer::disable)
                 .build();
+    }
+
+    /**
+     * Without this, Google sends the last account straight back. A person who was refused would then see nothing happen
+     * on the next click, and could never pick another account.
+     */
+    private static OAuth2AuthorizationRequestResolver alwaysAskWhichAccount(
+            ClientRegistrationRepository registrations) {
+        var resolver = new DefaultOAuth2AuthorizationRequestResolver(registrations);
+        resolver.setAuthorizationRequestCustomizer(
+                request -> request.additionalParameters(parameters -> parameters.put("prompt", "select_account")));
+        return resolver;
     }
 
     /** Only a finished sign-in gets the long session. One that is given up halfway is forgotten within the hour. */

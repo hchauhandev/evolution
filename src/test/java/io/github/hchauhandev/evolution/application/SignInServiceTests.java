@@ -40,12 +40,35 @@ class SignInServiceTests {
     @ParameterizedTest
     @ValueSource(strings = {"", " , "})
     void emptyGuestListStopsTheApp(String allowedEmails) {
-        new ApplicationContextRunner()
+        appWith(allowedEmails).run(context -> assertThat(context).hasFailed());
+    }
+
+    /** Quotes and semicolons are easy to type by mistake. Such an entry could never match anybody. */
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "\"ada@example.com,grace@example.com\"",
+                "ada@example.com;grace@example.com",
+                "ada@example.com grace@example.com",
+                "ada"
+            })
+    void guestListThatIsNotMadeOfAddressesStopsTheApp(String allowedEmails) {
+        appWith(allowedEmails).run(context -> assertThat(context).hasFailed());
+    }
+
+    @Test
+    void wellWrittenGuestListLetsTheAppStart() {
+        appWith("ada@example.com, Grace@Example.com")
+                .run(context -> assertThat(context).hasNotFailed());
+    }
+
+    private static ApplicationContextRunner appWith(String allowedEmails) {
+        return new ApplicationContextRunner()
                 .withConfiguration(AutoConfigurations.of(ValidationAutoConfiguration.class))
                 .withUserConfiguration(OnlyTheSettings.class)
                 .withPropertyValues(
-                        "evolution.sign-in.allowed-emails=" + allowedEmails, "evolution.sign-in.stay-signed-in-for=30d")
-                .run(context -> assertThat(context).hasFailed());
+                        "evolution.sign-in.allowed-emails=" + allowedEmails,
+                        "evolution.sign-in.stay-signed-in-for=30d");
     }
 
     @EnableConfigurationProperties(SignInProperties.class)

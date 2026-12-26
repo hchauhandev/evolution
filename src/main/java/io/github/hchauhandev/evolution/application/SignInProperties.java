@@ -1,5 +1,6 @@
 package io.github.hchauhandev.evolution.application;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import java.time.Duration;
@@ -12,12 +13,13 @@ import org.springframework.validation.annotation.Validated;
 /**
  * Who may sign in, and for how long.
  *
- * <p>An empty list stops the app at start. Otherwise a forgotten setting would look like a sign-in that never works.
+ * <p>A list that is empty, or holds something that is not an address, stops the app at start. Otherwise a mistake in
+ * the setting would look like a sign-in that never works.
  */
 @Validated
 @ConfigurationProperties("evolution.sign-in")
 public record SignInProperties(
-        @NotEmpty Set<String> allowedEmails, @NotNull Duration staySignedInFor) {
+        @NotEmpty Set<@Email String> allowedEmails, @NotNull Duration staySignedInFor) {
 
     public SignInProperties {
         allowedEmails = Set.copyOf(allowedEmails == null ? Set.of() : normalized(allowedEmails));
