@@ -55,6 +55,25 @@ Other providers use different names for the same ideas.
 | Call log | One record per model call: model, input and output tokens, time taken, stop reason, request id, prompt version and outcome. Never the key. |
 | Spring AI | Spring's library for calling models. Its `ChatClient` builds the request, maps a reply to a Java type and streams, across several providers. |
 
+### The same ideas in Groq's API
+
+The app's first provider is Groq, whose API follows the OpenAI format.
+Checked against Groq's documentation on 27 Dec 2026.
+
+| Idea | Anthropic's name | Groq's name |
+|---|---|---|
+| System prompt | its own `system` field | the first entry in `messages`, with the role `system` |
+| Cap on the reply's length | `max_tokens` | `max_completion_tokens`; `max_tokens` is deprecated |
+| Stop reason | `stop_reason` | `finish_reason`, inside `choices[0]` |
+| Where the text is | the text blocks in `content` | `choices[0].message.content` |
+| Token counts | `usage.input_tokens` and `usage.output_tokens` | `usage.prompt_tokens` and `usage.completion_tokens` |
+| Request id | the `request-id` header | `x_groq.id`, in the body |
+
+| Term | Definition |
+|---|---|
+| Strict mode | A setting of structured output in which the provider only lets the model produce tokens that keep the reply valid for the schema. Without it the model tries to follow the schema and may fail. On Groq it needs every field listed as required and `additionalProperties` set to false. |
+| Reasoning model | A model that first writes tokens for itself to work through the task, and then the answer. Those tokens take time and are counted as output. |
+
 ## Part 2 - A reliable feature (15 Dec 2026)
 
 Streaming event names are Anthropic's, checked against its documentation on 15 Dec 2026.

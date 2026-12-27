@@ -35,7 +35,7 @@ It is not machine-learning theory or model training.
 | 1.9 | Logging tokens, time and cost | What do you record on every call, and why from the first day? | walked through 15 Dec 2026 |
 | 1.10 | Hand-written client or a library | What does Spring AI do for you, and when is it worth it? | walked through 15 Dec 2026 |
 
-## Part 2 - A reliable feature (chunk 6A, the plan builder)
+## Part 2 - A reliable feature (chunks 6A and 6B, the plan builder)
 
 | # | Concept | The question it answers | State |
 |---|---|---|---|
