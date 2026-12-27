@@ -16,7 +16,20 @@ public class AppUserEntity {
     @UuidGenerator(style = UuidGenerator.Style.VERSION_7)
     private UUID id;
 
+    private String googleSubject;
+
+    /** For Hibernate only, which creates the object first and fills it afterwards. */
+    protected AppUserEntity() {}
+
+    public AppUserEntity(String googleSubject) {
+        this.googleSubject = googleSubject;
+    }
+
     public UUID getId() {
         return id;
+    }
+
+    public String getGoogleSubject() {
+        return googleSubject;
     }
 }

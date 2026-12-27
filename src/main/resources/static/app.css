@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.button,
+button,
+input {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+}
+
+.button {
+  display: inline-block;
+  border: 1px solid;
+  border-radius: 0.25rem;
+}
+
+label {
+  display: block;
+}
+
+li,
+#email {
+  overflow-wrap: anywhere;
+}

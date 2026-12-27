@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import jakarta.validation.constraints.Min;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
@@ -19,8 +20,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Every error leaves the API in one format, whichever controller it came from. */
+/** Every error leaves the API in one format, whichever controller it came from. Who may call is tested elsewhere. */
 @WebMvcTest(ApiExceptionHandlerTests.SampleController.class)
+@AutoConfigureMockMvc(addFilters = false)
 @Import(ApiExceptionHandlerTests.SampleController.class)
 class ApiExceptionHandlerTests {
 

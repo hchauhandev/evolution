@@ -2,8 +2,8 @@
 
 A free community web app for tracking a long-term plan as a themed journey.
 
-The project is at its start: the app runs and has its first endpoint, which works out how many days of work are left.
-It is online at <https://evolution-dlu0.onrender.com/api/days-to-go?minutesLeft=540&minutesPerDay=45>.
+The project is at its start: the app runs and lets an invited person sign in with Google and list their plans.
+It is online at <https://evolution-dlu0.onrender.com>.
 The free host puts it to sleep when nobody visits, so the first reply can take about 40 seconds.
 If it shows an error instead, load it again.
 What comes next is in [the plan](docs/plan/PLAN.md).
@@ -36,14 +36,9 @@ On macOS or Linux:
 The first run downloads the libraries, so it takes a few minutes.
 Then open <http://localhost:8080/actuator/health>.
 The app is running when the reply contains `"status":"UP"`.
-The first endpoint is <http://localhost:8080/api/days-to-go?minutesLeft=540&minutesPerDay=45>.
+Open <http://localhost:8080> to sign in and add a plan.
+`ALLOWED_EMAILS` says who may sign in: addresses separated by commas, or `*` for everybody with a Google account.
 Stop it with Ctrl+C.
-
-To have a sample plan in your local database, start the app with the `local` profile:
-
-```sh
-./mvnw spring-boot:run "-Dspring-boot.run.profiles=local"
-```
 
 Stop the database with `docker compose stop`; its data is kept.
 
@@ -66,7 +61,9 @@ If it fails on the code style, this fixes it:
 
 Render builds the `Dockerfile` and runs the app as `render.yaml` describes.
 A change goes online after it is merged into `main` and the check there has passed.
-Render holds the three database values, `DATABASE_URL`, `DATABASE_USERNAME` and `DATABASE_PASSWORD`; they are never in this repository.
+Render holds the secrets: `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `ALLOWED_EMAILS`.
+They are never in this repository.
+The app does not start while one of the last three is missing.
 
 ## Built with
 
