@@ -13,3 +13,5 @@ gh run list --limit 5
 gh api repos/hchauhandev/evolution/branches/main/protection
 curl -s https://evolution-dlu0.onrender.com/actuator/health
 curl -s "https://evolution-dlu0.onrender.com/api/days-to-go?minutesLeft=540&minutesPerDay=45"
+git log --all --oneline -G "GOCSPX-[A-Za-z0-9_-]{20}|[0-9]{10}-[a-z0-9]{32}[.]apps|npg_[A-Za-z0-9]{8}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20}|BEGIN [A-Z ]*PRIVATE KEY"
+git log --all --oneline -- .env HANDOFF-full.md
