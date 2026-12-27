@@ -1,6 +1,6 @@
 # Chunk 4 - Sign-in and who may do what
 
-Started 26 Dec 2026.
+Started 26 Dec 2026, finished 27 Dec 2026.
 
 ## The plan
 
@@ -41,10 +41,10 @@ Why sessions and not our own tokens: [decision 0004](../decisions/0004-sessions-
 
 ## Not done or not checked
 
-- Staying signed in after the online app has slept can only be seen after the merge.
 - Nothing limits how many plans a person can add.
+- Taking an address off the list does not end a session that is already open.
 
 ## Verdict
 
 Two verifier rounds: 4 checks PASS, 0 FAIL, 2 NOT VERIFIED.
-The two are number 2, which the developer confirmed locally with two real Google accounts, and number 4, which was confirmed for a local restart only.
+The developer confirmed those two by hand: number 2 locally with two real Google accounts, and number 4 on the online app after it had slept.
