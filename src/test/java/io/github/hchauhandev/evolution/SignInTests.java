@@ -15,6 +15,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.session.jdbc.JdbcIndexedSessionRepository;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 /** The whole sign-in over real requests, with only Google replaced. */
@@ -164,6 +165,17 @@ class SignInTests {
         assertThat(lifetimeOfNewestSession()).isEqualTo(Duration.ofDays(30));
         assertThat(browser.sessionCookie().isHttpOnly()).isTrue();
         assertThat(Duration.ofSeconds(browser.sessionCookie().getMaxAge())).isGreaterThan(Duration.ofDays(30));
+    }
+
+    /** The app does this every 15 minutes. */
+    @Test
+    void cleaningUpOldSessionsKeepsPeopleSignedIn() throws Exception {
+        TestBrowser browser = new TestBrowser();
+        browser.signIn(app, google, ADA);
+
+        app.bean(JdbcIndexedSessionRepository.class).cleanUpExpiredSessions();
+
+        assertThat(browser.get(app, "/api/me").body()).contains("ada@example.com");
     }
 
     /** Otherwise every bot that finds the address would fill the free database. */
