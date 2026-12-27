@@ -441,8 +441,8 @@
               "id": "s7",
               "by": "you",
               "text": "Verify: sign in on two browsers as two people and see separate data",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-27"
             }
           ],
           "log": [
