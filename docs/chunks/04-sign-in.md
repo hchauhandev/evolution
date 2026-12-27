@@ -25,6 +25,7 @@ Google says who the person is, and the app remembers them with a session kept in
 |---|---|---|
 | Sessions are kept in the database | Render stops the app after 15 quiet minutes, and sessions in memory would be lost | Two more tables |
 | Only allowed email addresses can sign in | The address is public, and accounts cannot be deleted before chunk 14 | Each address is added by hand |
+| `ALLOWED_EMAILS=*` lets everybody with a Google account in | Trying the app with several accounts on one computer is easier | Used online, strangers could fill the free database, so the app writes a warning when it starts |
 | A session lasts 30 days after the last visit | It is a personal app that is opened often | A lost phone stays signed in longer |
 | Our own id is the person's name inside the app, and Google's id is stored once | An email address can change or pass to somebody else | - |
 | The app does not start without its three sign-in settings | A forgotten setting would otherwise show up only when somebody tries to sign in | They must be in Render before this chunk is merged |

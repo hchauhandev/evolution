@@ -37,6 +37,7 @@ The first run downloads the libraries, so it takes a few minutes.
 Then open <http://localhost:8080/actuator/health>.
 The app is running when the reply contains `"status":"UP"`.
 Open <http://localhost:8080> to sign in and add a plan.
+`ALLOWED_EMAILS` says who may sign in: addresses separated by commas, or `*` for everybody with a Google account.
 Stop it with Ctrl+C.
 
 Stop the database with `docker compose stop`; its data is kept.

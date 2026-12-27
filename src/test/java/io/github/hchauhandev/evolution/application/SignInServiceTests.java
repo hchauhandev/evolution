@@ -37,6 +37,15 @@ class SignInServiceTests {
         assertThat(service.mayEnter("ada@example.com", false)).isFalse();
     }
 
+    @Test
+    void starLetsEveryVerifiedAddressIn() {
+        SignInService open = new SignInService(null, new SignInProperties(Set.of("*"), Duration.ofDays(30)));
+
+        assertThat(open.mayEnter("anybody@example.com", true)).isTrue();
+        assertThat(open.mayEnter("anybody@example.com", false)).isFalse();
+        assertThat(open.mayEnter(null, true)).isFalse();
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"", " , "})
     void emptyGuestListStopsTheApp(String allowedEmails) {
@@ -56,10 +65,10 @@ class SignInServiceTests {
         appWith(allowedEmails).run(context -> assertThat(context).hasFailed());
     }
 
-    @Test
-    void wellWrittenGuestListLetsTheAppStart() {
-        appWith("ada@example.com, Grace@Example.com")
-                .run(context -> assertThat(context).hasNotFailed());
+    @ParameterizedTest
+    @ValueSource(strings = {"ada@example.com, Grace@Example.com", "*"})
+    void wellWrittenGuestListLetsTheAppStart(String allowedEmails) {
+        appWith(allowedEmails).run(context -> assertThat(context).hasNotFailed());
     }
 
     private static ApplicationContextRunner appWith(String allowedEmails) {

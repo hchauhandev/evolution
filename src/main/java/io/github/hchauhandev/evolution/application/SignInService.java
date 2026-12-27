@@ -20,6 +20,9 @@ public class SignInService {
     public SignInService(AppUserRepository users, SignInProperties properties) {
         this.users = users;
         this.properties = properties;
+        if (properties.allowsEverybody()) {
+            log.warn("Everybody with a Google account can sign in, because the list of allowed addresses holds a *");
+        }
     }
 
     /**

@@ -37,6 +37,6 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_SECRET
         sync: false
-      # Personal addresses, separated by commas.
+      # Personal addresses, separated by commas. A * would let everybody with a Google account in.
       - key: ALLOWED_EMAILS
         sync: false
