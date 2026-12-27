@@ -32,3 +32,19 @@ Google says who the person is, and the app remembers them with a session kept in
 | Java gets fixed memory sizes in the image | The start-up cache grew with the sign-in libraries and no longer fitted the small memory Java chose on a 512 MB host, so the app did not start | The sizes have to be looked at again if the app grows a lot |
 
 Why sessions and not our own tokens: [decision 0004](../decisions/0004-sessions-instead-of-own-tokens.md).
+
+## What was built
+
+- Sign-in with Google, a page that lists a person's plans and adds one by title, and `/api/me` and `/api/plans`.
+- Two migrations: Google's id on `app_user`, and the session tables.
+- The first tries with real Google led to four changes. Google always asks which account to use, the log says why somebody was refused, a badly written guest list stops the app, and requests with many cookies are accepted.
+
+## Not done or not checked
+
+- Staying signed in after the online app has slept can only be seen after the merge.
+- Nothing limits how many plans a person can add.
+
+## Verdict
+
+Two verifier rounds: 4 checks PASS, 0 FAIL, 2 NOT VERIFIED.
+The two are number 2, which the developer confirmed locally with two real Google accounts, and number 4, which was confirmed for a local restart only.
