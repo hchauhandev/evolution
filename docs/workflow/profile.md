@@ -9,36 +9,10 @@ A free community web app for tracking a long-term plan as a themed journey.
 `docs/plan/PLAN.md` says what is built and in which chunks.
 `docs/workflow/WORKFLOW.md` explains the workflow.
 
-## The developer
+## The developer and the split
 
-Backend developer.
-Strong in core Java and in .NET, with years of writing application code.
-New to the engineering around the code: build tooling, pipelines, containers and deployment.
-Knows Spring Boot from coursework, and is building a full project in it from scratch for the first time.
-Writes plain JavaScript.
-New to building skills, agents and hooks beyond one published plugin.
-
-## The split
-
-The AI writes the application code and its tests.
-The developer does the engineering around it: the build file, the quality guards, the pipeline, containers, migrations, deployment, monitoring and security settings.
-This side is new to the developer, so the AI guides it: what the piece is for, one small step at a time, and what to expect after each step.
-The AI does not write these files unless asked.
-The workflow's own tooling (skills, agents, hooks, scripts) is still written by the AI and read by the developer.
-The chunks that put AI into the product keep their own split, described below.
-
-## How the developer learns
-
-By reading through what was built, at least once per chunk, and by studying a few interview-style questions alone.
-The questions cover this project, how Spring Boot works inside, and the tools around it.
-The developer may keep a short note of their own; nobody asks for it.
-
-In the chunks that put AI into the product (5A, 6A, 11A, 12A, 17, 18, 19 in `docs/plan/PLAN.md`), the developer is learning how AI is integrated into software systems.
-He has used AI tools to build for about a year, so the teaching is a fast walkthrough with exact definitions, and he asks when he is stuck.
-That is a learning goal of its own: the concepts matter as much as the code.
-The AI is the mentor there, and follows the `ai-mentor` skill.
-The concepts and their order are in `docs/ai-learning/concept-map.md`.
-The developer writes all the code that touches a model, and the AI writes code in those chunks only when asked.
+Who writes which part, and how the developer learns, is in `docs/plan/developer.md`.
+That file, the plan and the chunk notes stay on the developer's computer and are not in this repository.
 
 ## Commands
 
