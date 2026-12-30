@@ -611,8 +611,8 @@
           "days": "3 to 4",
           "outcome": "With AI switched off, or the provider down, the app still starts and every non-AI feature works.",
           "source": "docs/plan/PLAN.md, Chunk 5A",
-          "done": false,
-          "doneOn": null,
+          "done": true,
+          "doneOn": "2026-12-30",
           "steps": [
             {
               "id": "s1",
@@ -660,8 +660,8 @@
               "id": "s7",
               "by": "you",
               "text": "Verify one real call and its record, then write the decision record: your client compared with Spring AI",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-30"
             }
           ],
           "log": [
@@ -708,6 +708,12 @@
               "date": "2026-12-30",
               "type": "decision",
               "text": "We keep our own client for the model and do not use Spring AI. Both gave the same result in 11 of 12 situations, but Spring AI adds 108 MB and asks Groq again without our records seeing it. Decision 0005."
+            },
+            {
+              "id": "e26",
+              "date": "2026-12-30",
+              "type": "success",
+              "text": "Chunk 5A is finished. The independent check passed 6 of 7 points, and the real questions in the database settled the last one."
             }
           ]
         },

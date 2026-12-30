@@ -1,22 +1,11 @@
 # Chunk 5A - First call to a model
 
-Started 27 Dec 2026.
+Started 27 Dec 2026, finished 30 Dec 2026.
 
 ## The plan
 
 You type a goal on the page and get the names of seven stages for it, written by a model and checked by our code.
-
-- The developer writes all the code (L27 in the plan).
-- The AI explains, sets the steps and reviews.
-
-The steps, in order:
-
-1. Create the key, check the real limits, and make one raw call from the terminal.
-2. Write our own interface, the fake model, and the stage outline with its tests.
-3. Write the Groq adapter with `RestClient`: time-outs, errors and one retry.
-4. Record every call, and add the off switch and the daily limit.
-5. Add the address and the small form on the page.
-6. Compare the client with Spring AI in a decision record.
+The developer decides and owns all of the code (L27 in the plan), and the AI wrote the parts it was asked to write.
 
 ## Done when
 
@@ -42,16 +31,26 @@ The steps, in order:
 | Our own client stays, and Spring AI is not used ([0005](../decisions/0005-our-own-model-client-not-spring-ai.md)) | It would save only the easy part, and would ask Groq again without our records and limit seeing it | We write streaming and tool calls ourselves, or decide again when we need them |
 | AI stays off online until chunk 6A | Anybody with a Google account can sign in, and the laptop and the online app share one Groq limit | It cannot be tried on a phone yet |
 
-## Measured on the first real call, 27 Dec 2026
+## What was built
 
-- The account's limits are 100 requests a day and 8,000 tokens a minute.
-- The request took 179 tokens and the reply 111, of which 18 were the model's thinking. So thinking counts as output.
-- Groq worked on it for 0.17 seconds, after 0.32 seconds of waiting in its queue.
+- `LanguageModel`, our own way to ask any model, and around it the off switch, the daily limit of 80, one row for each question, and one second try.
+- The Groq adapter, the only part that knows Groq. It turns every failure into one of our own two kinds: no answer, or an answer we cannot use.
+- `POST /api/stage-outlines` and a small form on the page. The answer is shown and not saved.
 
-## Learned from the live tests, 28 Dec 2026
+## Learned from the real Groq
 
-- Our own prompt works on the real model: it gave a title and seven stage names of 2 to 5 words.
-- When the output limit is reached before the JSON is whole, Groq does not send `finish_reason: length`.
-  It sends an error 400 with the code `json_validate_failed`, which we did not find in the parts of its documentation we read.
-- That error does not say how many tokens were used, so a call record must allow for unknown token counts.
-- The first real question asked through the page left one row: 191 tokens in, 94 out, 755 milliseconds, and no goal.
+- The account allows 100 requests a day and 8,000 tokens a minute, and the model's thinking counts as output.
+- An answer that reaches the token limit comes back as an error 400 with the code `json_validate_failed`, without token counts.
+- One question takes about 190 tokens in, 94 to 128 out, and 0.4 to 0.8 seconds.
+
+## Not done or not checked
+
+- The live test for a cut-off answer was corrected, but has not run against the real Groq since.
+- Two people who ask at the same moment can both get the last place under the limit. It is 80 and not 100 for that reason.
+- One person can use up the whole day for everybody. The limit per person comes in chunk 6B.
+
+## Verdict
+
+One verifier round: 6 checks PASS, 0 FAIL, 1 NOT VERIFIED.
+The open one was number 4, because the verifier cannot call Groq.
+The developer's own real questions settled it: their rows hold the tokens and the time, and no goal or key.
