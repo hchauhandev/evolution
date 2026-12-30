@@ -38,6 +38,8 @@ Then open <http://localhost:8080/actuator/health>.
 The app is running when the reply contains `"status":"UP"`.
 Open <http://localhost:8080> to sign in and add a plan.
 `ALLOWED_EMAILS` says who may sign in: addresses separated by commas, or `*` for everybody with a Google account.
+The parts that use AI are off, and the app works without them.
+To switch them on, put `AI_ENABLED=true` and a `GROQ_API_KEY` from <https://console.groq.com> in `.env`.
 Stop it with Ctrl+C.
 
 Stop the database with `docker compose stop`; its data is kept.
