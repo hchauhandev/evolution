@@ -89,6 +89,25 @@ class AccessTests {
         assertThat(plans.plansOf(ada)).isEmpty();
     }
 
+    /** Every question uses up part of the day, so a stranger must not be able to ask one. */
+    @Test
+    void somebodyWhoIsNotSignedInCannotAskTheModel() throws Exception {
+        mockMvc.perform(post("/api/stage-outlines")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"goal\": \"Learn the piano\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    /** The page hides what needs AI when it is off, as it is here. */
+    @Test
+    void pageIsToldWhoIsSignedInAndWhetherAiIsOn() throws Exception {
+        mockMvc.perform(get("/api/me").with(signedInAs(signIn.personFor("access-me"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("ada@example.com"))
+                .andExpect(jsonPath("$.aiEnabled").value(false));
+    }
+
     @Test
     void personAddsAPlanAndReadsItBack() throws Exception {
         UUID ada = signIn.personFor("access-add");

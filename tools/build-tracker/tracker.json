@@ -34,6 +34,24 @@
       "date": "2026-12-15",
       "type": "success",
       "text": "This tracker was built, to follow the learning and the build in one place."
+    },
+    {
+      "id": "e16",
+      "date": "2026-12-27",
+      "type": "decision",
+      "text": "Plans are built by AI inside the app. The plan file and the prompt for other AI tools are dropped, and so is chunk 5. Stage 2 is now 5A, 6, 6A and 6B."
+    },
+    {
+      "id": "e17",
+      "date": "2026-12-27",
+      "type": "decision",
+      "text": "In stage 2 you write all the code. The AI explains and reviews, and writes code only when you ask."
+    },
+    {
+      "id": "e18",
+      "date": "2026-12-27",
+      "type": "decision",
+      "text": "Free models only: Groq first, because it allows about 100 calls a day, and Gemini second in chunk 6B."
     }
   ],
   "stages": [
@@ -392,8 +410,8 @@
           "days": "3 to 4",
           "outcome": "Every endpoint except the landing page refuses an anonymous caller.",
           "source": "docs/plan/PLAN.md, Chunk 4",
-          "done": false,
-          "doneOn": null,
+          "done": true,
+          "doneOn": "2026-12-27",
           "steps": [
             {
               "id": "s1",
@@ -406,8 +424,8 @@
               "id": "s2",
               "by": "you",
               "text": "Draw the sign-in flow in your own words",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-27"
             },
             {
               "id": "s3",
@@ -427,8 +445,8 @@
               "id": "s5",
               "by": "you",
               "text": "Decode a real identity token and label its parts",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-27"
             },
             {
               "id": "s6",
@@ -459,7 +477,7 @@
     {
       "id": "stage-2",
       "name": "Plans come in",
-      "outcome": "A plan can enter the app, from a file or built with AI.",
+      "outcome": "You type a goal, and the app builds a plan with AI, checks it and saves it.",
       "units": [
         {
           "id": "learn-ai-1",
@@ -532,7 +550,7 @@
           "name": "A reliable AI feature",
           "about": "Prompts, chained calls, validate and repair, evals, streaming, prompt injection and budgets.",
           "days": "1",
-          "usedIn": "Chunk 6A - AI plan builder",
+          "usedIn": "Chunks 6A and 6B - the plan builder",
           "source": "docs/ai-learning/concept-map.md, Part 2",
           "done": false,
           "doneOn": null,
@@ -585,114 +603,117 @@
           ]
         },
         {
-          "id": "chunk-5",
-          "kind": "build",
-          "label": "Chunk 5",
-          "name": "Plan file format",
-          "about": "The written contract for a plan file, and the prompt that makes any AI tool produce it.",
-          "days": "2 to 3",
-          "outcome": "The format is in docs/plan-format.md and the prompt in docs/prompt.md.",
-          "source": "docs/plan/PLAN.md, Chunk 5",
-          "done": false,
-          "doneOn": null,
-          "steps": [
-            {
-              "id": "s1",
-              "by": "ai",
-              "text": "Draft the plan file format, and settle the limits on stages and tracks",
-              "done": false,
-              "doneOn": null
-            },
-            {
-              "id": "s2",
-              "by": "ai",
-              "text": "Draft the generic prompt, and a set of good and bad example files",
-              "done": false,
-              "doneOn": null
-            },
-            {
-              "id": "s3",
-              "by": "you",
-              "text": "Test the prompt on ChatGPT, Claude and Gemini with three different goals",
-              "done": false,
-              "doneOn": null
-            },
-            {
-              "id": "s4",
-              "by": "you",
-              "text": "Include a three-track goal, and one run where you name the stages yourself",
-              "done": false,
-              "doneOn": null
-            },
-            {
-              "id": "s5",
-              "by": "both",
-              "text": "Change the prompt until all three tools produce a matching file for all three goals",
-              "done": false,
-              "doneOn": null
-            }
-          ]
-        },
-        {
           "id": "chunk-5a",
           "kind": "build",
           "label": "Chunk 5A",
           "name": "First model call",
-          "about": "The app asks an AI model a question and gets a typed answer back, with cost and time recorded.",
+          "about": "Type a goal and get the names of seven stages, written by a model and checked by our code.",
           "days": "3 to 4",
           "outcome": "With AI switched off, or the provider down, the app still starts and every non-AI feature works.",
           "source": "docs/plan/PLAN.md, Chunk 5A",
-          "done": false,
-          "doneOn": null,
+          "done": true,
+          "doneOn": "2026-12-30",
           "steps": [
             {
               "id": "s1",
               "by": "both",
-              "text": "Agree the brief: pick the provider by measuring one plan's cost, and read its data terms",
-              "done": false,
-              "doneOn": null
+              "text": "Agree the plan for this chunk",
+              "done": true,
+              "doneOn": "2026-12-27"
             },
             {
               "id": "s2",
               "by": "you",
-              "text": "Create the API key and keep it in your local secrets file, never in chat or the repository",
-              "done": false,
-              "doneOn": null
+              "text": "Create the Groq key, check your real limits, and make one raw call from the terminal",
+              "done": true,
+              "doneOn": "2026-12-27"
             },
             {
               "id": "s3",
               "by": "you",
-              "text": "Write our own interface, and the first call by hand with RestClient",
-              "done": false,
-              "doneOn": null
+              "text": "Write our own interface, the fake model, and the stage outline with its tests",
+              "done": true,
+              "doneOn": "2026-12-28"
             },
             {
               "id": "s4",
               "by": "you",
-              "text": "Write the fake model that the tests use",
-              "done": false,
-              "doneOn": null
+              "text": "Write the Groq adapter by hand with RestClient: time-outs, errors, one retry",
+              "done": true,
+              "doneOn": "2026-12-28"
             },
             {
               "id": "s5",
               "by": "you",
-              "text": "Log tokens, cost and time on every call, and add the off switch",
-              "done": false,
-              "doneOn": null
+              "text": "Record every call in the database, and add the off switch and the daily limit",
+              "done": true,
+              "doneOn": "2026-12-28"
             },
             {
               "id": "s6",
               "by": "you",
-              "text": "Write the decision record: your hand-written client compared with Spring AI",
-              "done": false,
-              "doneOn": null
+              "text": "Add the address and the small form on the page",
+              "done": true,
+              "doneOn": "2026-12-28"
             },
             {
               "id": "s7",
               "by": "you",
-              "text": "Verify: tests pass with no network, and one real call returns valid JSON for a tiny schema",
-              "done": false,
-              "doneOn": null
+              "text": "Verify one real call and its record, then write the decision record: your client compared with Spring AI",
+              "done": true,
+              "doneOn": "2026-12-30"
+            }
+          ],
+          "log": [
+            {
+              "id": "e19",
+              "date": "2026-12-27",
+              "type": "success",
+              "text": "The first real call to a model worked: seven stage names back in about half a second, for 290 tokens."
+            },
+            {
+              "id": "e20",
+              "date": "2026-12-28",
+              "type": "success",
+              "text": "The app can turn a goal into an outline of stages, tested with a fake model: a reply that is cut off, is not JSON, or has the wrong number of stages is refused."
+            },
+            {
+              "id": "e21",
+              "date": "2026-12-28",
+              "type": "decision",
+              "text": "A failed call to Groq is tried once more after a time-out, a server problem, or a 429 that asks for at most 5 seconds. A wrong key, a wrong question or the daily limit is not tried again."
+            },
+            {
+              "id": "e22",
+              "date": "2026-12-28",
+              "type": "issue",
+              "text": "The first live test showed that Groq answers a cut-off reply with an error 400, which we did not find in its documentation. The app reported it as \"Groq is down\".",
+              "resolvedOn": "2026-12-28",
+              "resolution": "The adapter reads the error code json_validate_failed and reports an unusable answer. Groq's real reply is now a test."
+            },
+            {
+              "id": "e23",
+              "date": "2026-12-28",
+              "type": "decision",
+              "text": "Every question to the model is written down before it is sent, so it counts even if the app stops in the middle. The daily limit is 80 in any 24 hours, below the 100 of Groq."
+            },
+            {
+              "id": "e24",
+              "date": "2026-12-28",
+              "type": "success",
+              "text": "A goal typed on the page comes back as seven stages. It was tried in a browser with a pretend Groq: a good answer, Groq failing, the daily limit and an empty goal."
+            },
+            {
+              "id": "e25",
+              "date": "2026-12-30",
+              "type": "decision",
+              "text": "We keep our own client for the model and do not use Spring AI. Both gave the same result in 11 of 12 situations, but Spring AI adds 108 MB and asks Groq again without our records seeing it. Decision 0005."
+            },
+            {
+              "id": "e26",
+              "date": "2026-12-30",
+              "type": "success",
+              "text": "Chunk 5A is finished. The independent check passed 6 of 7 points, and the real questions in the database settled the last one."
             }
           ]
         },
@@ -700,53 +721,60 @@
           "id": "chunk-6",
           "kind": "build",
           "label": "Chunk 6",
-          "name": "Plan importer",
-          "about": "Paste or upload a plan file and get a saved plan, or a clear message about what is wrong.",
+          "name": "A plan the app can hold",
+          "about": "The app checks, saves and shows a full plan with its tracks, stages and tasks. No AI here.",
           "days": "3 to 4",
-          "outcome": "Adding a new rule or a new file type means adding one class and changing no existing one.",
+          "outcome": "Adding a new rule means adding one class and changing no existing one.",
           "source": "docs/plan/PLAN.md, Chunk 6",
           "done": false,
           "doneOn": null,
           "steps": [
             {
               "id": "s1",
-              "by": "you",
-              "text": "Write the list of validation rules before seeing the AI's list",
+              "by": "both",
+              "text": "Settle the shape of a plan and its limits",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s2",
-              "by": "ai",
-              "text": "Draw the class diagram of the import pipeline",
+              "by": "you",
+              "text": "Write the list of rules a plan must pass",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s3",
               "by": "you",
-              "text": "Write two rule classes and their tests",
+              "text": "Write the migration and the plan's records",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s4",
-              "by": "ai",
-              "text": "Write the pipeline: a reader per file type, the chain of rules, one \"import a plan\" use case",
+              "by": "you",
+              "text": "Write one class per rule, with tests and messages that name the place and the fix",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s5",
-              "by": "ai",
-              "text": "Record each pattern in docs/patterns.md",
+              "by": "you",
+              "text": "Write the \"save a plan\" use case and a simple page that shows a plan",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s6",
+              "by": "ai",
+              "text": "Review, and record each pattern in docs/patterns.md",
+              "done": false,
+              "doneOn": null
+            },
+            {
+              "id": "s7",
               "by": "you",
-              "text": "Verify: the good files import, and each bad file is refused with the place and the fix",
+              "text": "Verify: the good sample is saved and shown, and each bad one is refused with a clear message",
               "done": false,
               "doneOn": null
             }
@@ -757,9 +785,9 @@
           "kind": "build",
           "label": "Chunk 6A",
           "name": "AI plan builder",
-          "about": "State a goal, answer a few questions, and get a plan that passes the same rules as an imported file.",
-          "days": "5 to 7",
-          "outcome": "A prompt change cannot be merged unless the eval run passes, and copy-and-paste works as before.",
+          "about": "State a goal, answer a few questions, and get a full plan to preview and save.",
+          "days": "3 to 4",
+          "outcome": "Nothing is saved without your confirmation, and a plan that still breaks a rule is never shown as finished.",
           "source": "docs/plan/PLAN.md, Chunk 6A",
           "done": false,
           "doneOn": null,
@@ -767,49 +795,105 @@
             {
               "id": "s1",
               "by": "you",
-              "text": "Write the eval cases before any prompt exists: the goals, and what must be true of each result",
+              "text": "Write five test goals, and what must be true of each result, before the first prompt",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s2",
               "by": "you",
-              "text": "Write the prompts and the chain: the stage outline first, then the tasks of each stage",
+              "text": "Write the questions the builder asks: tracks, minutes per day, length, stage names",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s3",
               "by": "you",
-              "text": "Write the validate-and-repair loop, with tests against the fake model",
+              "text": "Write the prompts and the chain: the stage outline first, then the tasks of each stage",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s4",
               "by": "you",
-              "text": "Build the screen: a few questions, streamed progress, preview and save",
+              "text": "Write the validate-and-repair loop, with tests against the fake model",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s5",
               "by": "you",
-              "text": "Add the usage limits: a daily limit per user and a monthly ceiling",
+              "text": "Build the screen: questions, preview and save",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s6",
               "by": "you",
-              "text": "Prove that pasted material carrying an instruction does not change what the builder does",
+              "text": "Verify: all five goals give a plan that passes every rule",
+              "done": false,
+              "doneOn": null
+            }
+          ]
+        },
+        {
+          "id": "chunk-6b",
+          "kind": "build",
+          "label": "Chunk 6B",
+          "name": "A builder you can trust",
+          "about": "Live progress, a score for every prompt version, protection against hidden instructions, and limits.",
+          "days": "3 to 4",
+          "outcome": "Every prompt version in use has a recorded score, and none is lower than the one it replaced.",
+          "source": "docs/plan/PLAN.md, Chunk 6B",
+          "done": false,
+          "doneOn": null,
+          "steps": [
+            {
+              "id": "s1",
+              "by": "you",
+              "text": "Write the eval run that scores a prompt version on the test goals",
+              "done": false,
+              "doneOn": null
+            },
+            {
+              "id": "s2",
+              "by": "you",
+              "text": "Add Gemini as a second provider, and score both on the same goals",
+              "done": false,
+              "doneOn": null
+            },
+            {
+              "id": "s3",
+              "by": "you",
+              "text": "Let the second provider take over when the first is down or used up",
+              "done": false,
+              "doneOn": null
+            },
+            {
+              "id": "s4",
+              "by": "you",
+              "text": "Show progress stage by stage while the plan is being built",
+              "done": false,
+              "doneOn": null
+            },
+            {
+              "id": "s5",
+              "by": "you",
+              "text": "Prove that pasted text carrying an instruction does not change what the builder does",
+              "done": false,
+              "doneOn": null
+            },
+            {
+              "id": "s6",
+              "by": "you",
+              "text": "Add a daily limit per user, with a gentle message",
               "done": false,
               "doneOn": null
             },
             {
               "id": "s7",
               "by": "you",
-              "text": "Verify: every eval case gives a valid plan with the theme's stage count and at most three tracks",
+              "text": "Verify: scores are recorded, and the limit and the switch to the second provider work",
               "done": false,
               "doneOn": null
             }
@@ -1481,7 +1565,7 @@
           "name": "Hardening and launch",
           "about": "Safe to share with other people.",
           "days": "3 to 4",
-          "outcome": "A stranger can sign in, import a plan, tick a task and delete their account.",
+          "outcome": "A stranger can sign in, build a plan, tick a task and delete their account.",
           "source": "docs/plan/PLAN.md, Chunk 14",
           "done": false,
           "doneOn": null,

@@ -37,4 +37,13 @@ class ArchitectureTests {
             .dependOnClassesThat()
             .resideInAPackage("..evolution.web..")
             .because("a use case must not care who calls it");
+
+    @ArchTest
+    static final ArchRule onlyTheGroqAdapterKnowsGroq = noClasses()
+            .that()
+            .resideOutsideOfPackage("..evolution.adapters.groq..")
+            .should()
+            .dependOnClassesThat()
+            .resideInAPackage("..evolution.adapters.groq..")
+            .because("another provider must be able to take its place without a change anywhere else");
 }

@@ -18,3 +18,4 @@ A new page replaces it, and the old page links to the new one.
 - [0002 - PostgreSQL, with tables changed only by migrations](0002-postgresql-and-migrations.md)
 - [0003 - Free hosting on Render and Neon](0003-free-hosting-on-render-and-neon.md)
 - [0004 - Sessions in the database, not our own tokens](0004-sessions-instead-of-own-tokens.md)
+- [0005 - Our own client for the model, not Spring AI](0005-our-own-model-client-not-spring-ai.md)
