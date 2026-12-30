@@ -398,6 +398,12 @@
               "date": "2026-12-26",
               "type": "issue",
               "text": "Some first visits after the app has slept get an error 502 at once. Asking again works."
+            },
+            {
+              "id": "e27",
+              "date": "2026-12-30",
+              "type": "issue",
+              "text": "The deploy of 28 Dec failed: Maven's server answered 429 (too many requests) when ./mvnw downloaded Maven, and ./mvnw tries only once. The image is now built from one that already holds Maven."
             }
           ]
         },
