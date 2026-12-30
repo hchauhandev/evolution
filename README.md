@@ -6,7 +6,20 @@ The project is at its start: the app runs and lets an invited person sign in wit
 It is online at <https://evolution-dlu0.onrender.com>.
 The free host puts it to sleep when nobody visits, so the first reply can take about 40 seconds.
 If it shows an error instead, load it again.
-What comes next is in [the plan](docs/plan/PLAN.md).
+
+## What comes next
+
+The first call to a language model is built: a person types a goal and gets the names of seven stages for it.
+It has time-outs, one retry, a daily limit and a record of every call.
+It is off online for now, and the app works fully without it.
+
+After that, in this order:
+
+1. A plan the app can check, save and show, and then an AI plan builder whose output has to pass the same checks.
+2. An engine in plain Java that works out each day's work, and the screen that shows it.
+3. The calendar of stars and the themed journey.
+4. Changing a plan without losing finished work.
+5. An MCP server, so that a person's own AI tool can read and update their plan.
 
 ## Start the app
 
