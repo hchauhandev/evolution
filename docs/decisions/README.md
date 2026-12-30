@@ -12,6 +12,8 @@ Each page is named `NNNN-short-title.md`, numbered in order, and answers four qu
 A page is not rewritten when a decision changes.
 A new page replaces it, and the old page links to the new one.
 
+Some pages name a "chunk". The app is built in numbered chunks, one piece of work at a time.
+
 ## Pages
 
 - [0001 - Changes reach main only through a green pull request](0001-main-only-through-a-green-pull-request.md)

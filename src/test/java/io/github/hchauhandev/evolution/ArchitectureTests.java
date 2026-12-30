@@ -7,7 +7,7 @@ import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 
-/** Guards the direction of dependencies described in docs/plan/PLAN.md, section 4. */
+/** Guards the direction of dependencies described in docs/architecture.md. */
 @AnalyzeClasses(packages = "io.github.hchauhandev.evolution", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArchitectureTests {
 
