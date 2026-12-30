@@ -1,7 +1,5 @@
 # Only what the build needs goes to Docker, so private notes and local files can never end up in an image.
 *
-!.mvn
-!mvnw
 !pom.xml
 !start.sh
 !src
