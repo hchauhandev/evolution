@@ -1,11 +1,13 @@
 # The recipe for the image that runs online. Two stages: the first has everything needed to build the app,
 # and the second keeps only what is needed to run it.
 
-FROM eclipse-temurin:25-jdk AS build
+# Maven is already in this image. ./mvnw would download it first and try only once, and a "too many requests" answer
+# (429) to that download made a deploy fail. Keep the version equal to .mvn/wrapper/maven-wrapper.properties.
+FROM maven:3.10.2-eclipse-temurin-25 AS build
 WORKDIR /build
 COPY . .
 # No tests here: GitHub runs them on every push, and they need Docker themselves.
-RUN ./mvnw --batch-mode --no-transfer-progress -DskipTests package
+RUN mvn --batch-mode --no-transfer-progress -DskipTests package
 # Unpacks the jar, because the start-up cache below does not work with a jar inside a jar.
 RUN java -Djarmode=tools -jar target/evolution-*.jar extract --destination unpacked \
     && mv unpacked/evolution-*.jar unpacked/app.jar
