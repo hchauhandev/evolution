@@ -11,4 +11,3 @@ All work goes through the `chunk` skill, one chunk at a time.
 Project commands, standards and record locations are in `docs/workflow/profile.md`.
 
 `HANDOFF-full.md` is private and must never be committed.
-The plan and the chunk notes are not in the repository either: `.gitignore` lists them, and they stay on the developer's computer.

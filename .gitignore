@@ -1,15 +1,6 @@
 # Private context. The repository is public; this file must never be in it.
 HANDOFF-full.md
 
-# Working notes: the build plan, a note for each piece of work, and what I am learning along the way.
-# They stay on my computer. What a reader of the code needs is in README.md and docs/.
-docs/plan/
-docs/chunks/
-docs/ai-learning/
-docs/learning-log.md
-tools/build-tracker/
-.claude/skills/ai-mentor/
-
 # Secrets
 .env
 .env.*

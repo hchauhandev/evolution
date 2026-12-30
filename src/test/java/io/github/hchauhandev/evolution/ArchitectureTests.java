@@ -7,7 +7,7 @@ import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 
-/** Guards the direction of dependencies described in docs/architecture.md. */
+/** Guards the direction of dependencies described in docs/plan/PLAN.md, section 4. */
 @AnalyzeClasses(packages = "io.github.hchauhandev.evolution", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArchitectureTests {
 
@@ -37,4 +37,13 @@ class ArchitectureTests {
             .dependOnClassesThat()
             .resideInAPackage("..evolution.web..")
             .because("a use case must not care who calls it");
+
+    @ArchTest
+    static final ArchRule onlyTheGroqAdapterKnowsGroq = noClasses()
+            .that()
+            .resideOutsideOfPackage("..evolution.adapters.groq..")
+            .should()
+            .dependOnClassesThat()
+            .resideInAPackage("..evolution.adapters.groq..")
+            .because("another provider must be able to take its place without a change anywhere else");
 }

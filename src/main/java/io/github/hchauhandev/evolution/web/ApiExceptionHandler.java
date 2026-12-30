@@ -1,6 +1,10 @@
 package io.github.hchauhandev.evolution.web;
 
 import io.github.hchauhandev.evolution.application.PlanNotFoundException;
+import io.github.hchauhandev.evolution.application.ai.AiSwitchedOffException;
+import io.github.hchauhandev.evolution.application.ai.DailyLimitReachedException;
+import io.github.hchauhandev.evolution.application.ai.ModelUnavailableException;
+import io.github.hchauhandev.evolution.application.ai.UnusableReplyException;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -57,6 +61,34 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
+    @ExceptionHandler(AiSwitchedOffException.class)
+    ProblemDetail handleAiSwitchedOff() {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.SERVICE_UNAVAILABLE, "AI features are switched off for now. Everything else works.");
+    }
+
+    @ExceptionHandler(DailyLimitReachedException.class)
+    ProblemDetail handleDailyLimitReached(DailyLimitReachedException ex) {
+        return modelFailure(
+                ex,
+                HttpStatus.SERVICE_UNAVAILABLE,
+                "The AI has answered as many questions as it can for one day. Please come back tomorrow.");
+    }
+
+    @ExceptionHandler(ModelUnavailableException.class)
+    ProblemDetail handleModelUnavailable(ModelUnavailableException ex) {
+        return modelFailure(
+                ex,
+                HttpStatus.SERVICE_UNAVAILABLE,
+                "The AI cannot be reached right now. Please try again in a few minutes.");
+    }
+
+    @ExceptionHandler(UnusableReplyException.class)
+    ProblemDetail handleUnusableReply(UnusableReplyException ex) {
+        return modelFailure(
+                ex, HttpStatus.BAD_GATEWAY, "The AI did not give a complete answer this time. Please ask once more.");
+    }
+
     /** Nobody is signed in. The security rules send their refusals here too. */
     @ExceptionHandler(AuthenticationException.class)
     ProblemDetail handleNotSignedIn() {
@@ -75,6 +107,12 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         log.error("Unexpected failure while answering a request", ex);
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong on our side. Please try again.");
+    }
+
+    /** Logs the reason only. The cause can repeat what the person wrote, and goals are personal. */
+    private static ProblemDetail modelFailure(RuntimeException ex, HttpStatus status, String wordsForThePerson) {
+        log.warn("A question to the model has no usable answer: {}", ex.getMessage());
+        return ProblemDetail.forStatusAndDetail(status, wordsForThePerson);
     }
 
     private static List<InvalidValue> invalidValues(HandlerMethodValidationException ex) {

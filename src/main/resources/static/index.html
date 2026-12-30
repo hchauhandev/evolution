@@ -30,6 +30,24 @@
           <input id="title" name="title" maxlength="120" required autocomplete="off">
           <button type="submit">Add plan</button>
         </form>
+
+        <section id="suggestions" hidden>
+          <h2>Not sure how to start?</h2>
+          <form id="new-outline">
+            <label for="goal">Describe a goal, and AI suggests the stages on the way.</label>
+            <input id="goal" name="goal" maxlength="500" required autocomplete="off" aria-describedby="goal-notice">
+            <button type="submit">Suggest stages</button>
+            <p id="goal-notice">
+              Your goal is sent to Groq, the company that runs the AI, so please leave out anything private.
+              We do not send your name or email address, and we do not keep the goal.
+            </p>
+          </form>
+          <p id="outline-message" role="status"></p>
+          <div id="outline" hidden>
+            <h3 id="outline-title"></h3>
+            <ol id="outline-stages"></ol>
+          </div>
+        </section>
       </section>
     </main>
   </body>

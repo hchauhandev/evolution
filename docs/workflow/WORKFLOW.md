@@ -4,8 +4,7 @@ Drafted 13 Dec 2026.
 Made lighter on 16 Dec 2026, after chunk 0 showed that the first version wrote down too much and stopped too often.
 
 This file describes how AI is used to build Evolution.
-What gets built is in the build plan.
-The plan and the chunk notes stay on the developer's computer and are not in this repository.
+`docs/plan/PLAN.md` describes what gets built.
 The workflow is meant to be lifted out later into its own GitHub project that other people can use on any stack.
 
 ## 1. What it is for
@@ -103,7 +102,7 @@ If yes:
 
 ## 8. What you learn about AI, chunk by chunk
 
-The table is in section 8 of the build plan.
+The table is in `docs/plan/PLAN.md`, section 8.
 
 ## 9. Honest limits
 

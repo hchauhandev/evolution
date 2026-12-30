@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolution - build journey</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --raised: #f7f8fa;
+    --text: #171c28;
+    --muted: #5a6376;
+    --border: #e1e5ec;
+    --track: #e6e9ef;
+    --accent: #3a4bc8;
+    --accent-soft: #eceefb;
+    --on-accent: #ffffff;
+    --done: #1c8757;
+    --done-soft: #edf8f2;
+    --done-border: #b9e2cd;
+    --warn: #96560a;
+    --warn-soft: #fdf4e4;
+    --warn-border: #efd8ab;
+    --shadow: 0 1px 2px rgba(23, 28, 40, 0.05), 0 6px 18px rgba(23, 28, 40, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1117;
+      --surface: #161a23;
+      --raised: #1b202b;
+      --text: #e9ecf2;
+      --muted: #9aa3b6;
+      --border: #272d3a;
+      --track: #232936;
+      --accent: #93a0ff;
+      --accent-soft: #1d2240;
+      --on-accent: #0e1117;
+      --done: #52c794;
+      --done-soft: #13241c;
+      --done-border: #24523d;
+      --warn: #e3b25f;
+      --warn-soft: #2a2113;
+      --warn-border: #57431d;
+      --shadow: none;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body:has(dialog[open]) { overflow: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .page { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  /* Top bar: what this is, the journal, and how far the whole journey has come. */
+  .topbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .brand-name { font-size: 15px; font-weight: 650; letter-spacing: 0.01em; }
+  .brand-sub { color: var(--muted); font-size: 14px; }
+  .topbar-side { display: flex; align-items: flex-end; gap: 20px; }
+  .overall { width: 260px; }
+  .overall-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .overall-label strong { color: var(--text); font-weight: 600; }
+  .bar { height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .bar-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--done); transition: width 0.35s ease; }
+  .journal-button {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 12px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 14px; font-weight: 600;
+    transition: border-color 0.15s ease;
+  }
+  .journal-button:hover { border-color: var(--accent); }
+  .pill-count { padding: 0 7px; border-radius: 999px; background: var(--track); color: var(--muted); font-size: 12px; font-weight: 650; line-height: 20px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); flex: none; }
+
+  /* Stage switcher. */
+  .stepper { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; margin: 28px 0 0; padding: 0; }
+  .step {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px 8px 8px;
+    background: transparent; border: 1px solid var(--border); border-radius: 999px;
+    font-size: 14px; color: var(--muted);
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .step:hover { border-color: var(--accent); color: var(--text); }
+  .step-number {
+    display: grid; place-items: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--track); color: var(--muted);
+    font-size: 12px; font-weight: 650;
+  }
+  .step-number svg { width: 13px; height: 13px; }
+  .step.is-complete .step-number { background: var(--done); color: var(--on-accent); }
+  .step.is-current { background: var(--surface); border-color: var(--accent); color: var(--text); font-weight: 600; box-shadow: var(--shadow); }
+  .step.is-current:not(.is-complete) .step-number { background: var(--accent); color: var(--on-accent); }
+
+  /* Stage heading. */
+  .stage-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin: 36px 0 20px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 4px 0 6px; font-size: 32px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 700; }
+  .outcome { margin: 0; color: var(--muted); max-width: 72ch; }
+  .stage-count { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .stage-count strong { color: var(--text); font-size: 20px; font-weight: 700; }
+
+  /* A stage holds up to two groups of tiles: what to learn, and what to build. */
+  .group + .group { margin-top: 28px; }
+  .group-title, .section-title {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 12px;
+    font-size: 13px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+  }
+  .group-title::after, .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .group-count { font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+  /* Tiles: one per independent piece of work. A tile opens its plan. */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 16px; }
+  .tile {
+    display: flex; flex-direction: column; gap: 8px;
+    min-height: 184px; padding: 18px;
+    text-align: left;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+  .tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .tile-top { display: flex; align-items: center; justify-content: space-between; }
+  .tile-label { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .tile.is-learn:not(.is-done) .tile-label { color: var(--accent); }
+  .check {
+    display: grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--border); color: transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .check svg { width: 14px; height: 14px; }
+  .tile-name { font-size: 18px; font-weight: 650; line-height: 1.25; letter-spacing: -0.005em; }
+  .tile-about { font-size: 14px; color: var(--muted); flex: 1; }
+  .tile-foot { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+  .tile-foot .bar { height: 4px; }
+  .tile-foot .bar-fill { background: var(--accent); }
+  .tile-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .tile-issue { display: inline-flex; align-items: center; gap: 6px; color: var(--warn); font-weight: 600; }
+
+  .tile.is-done { background: var(--done-soft); border-color: var(--done-border); }
+  .tile.is-done .check { background: var(--done); border-color: var(--done); color: var(--on-accent); }
+  .tile.is-done .tile-status { color: var(--done); font-weight: 600; }
+
+  /* Moving between stages. */
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+  .nav-note { flex: 1; text-align: center; font-size: 14px; color: var(--done); font-weight: 600; min-height: 21px; }
+  .button {
+    padding: 9px 16px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 14px; font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .button:hover { border-color: var(--accent); }
+  .button.is-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .button.is-hidden { visibility: hidden; }
+  .button.is-small { padding: 5px 11px; font-size: 13px; border-radius: 8px; }
+  .link-button { padding: 0; background: none; border: 0; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .link-button:hover { color: var(--text); }
+
+  .status { margin-top: 16px; font-size: 14px; color: var(--muted); text-align: center; min-height: 21px; }
+
+  .notice { margin-top: 48px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; max-width: 620px; }
+  .notice h2 { margin: 0 0 8px; font-size: 20px; }
+  .notice p { margin: 0 0 8px; color: var(--muted); }
+  code { background: var(--track); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; color: var(--text); }
+
+  /* The panel that opens over the page: one tile's plan, or the whole journal. */
+  .drawer {
+    position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0;
+    width: min(580px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh;
+    border: 0; border-left: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    box-shadow: -12px 0 40px rgba(10, 12, 18, 0.18);
+  }
+  .drawer[open] { display: flex; flex-direction: column; animation: drawer-in 0.2s ease; }
+  .drawer::backdrop { background: rgba(10, 12, 18, 0.42); }
+  @keyframes drawer-in { from { transform: translateX(24px); opacity: 0; } }
+
+  .drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 18px; border-bottom: 1px solid var(--border); }
+  .drawer-title { margin: 2px 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; }
+  .close {
+    display: grid; place-items: center; flex: none;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+  }
+  .close:hover { border-color: var(--accent); color: var(--text); }
+  .close svg { width: 14px; height: 14px; }
+  .drawer-body { flex: 1; overflow-y: auto; padding: 20px 24px 32px; }
+  .drawer-status { margin: 0 0 12px; font-size: 14px; color: var(--warn); }
+  .drawer-status:empty { display: none; }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--track); color: var(--muted); }
+  .chip.is-done { background: var(--done-soft); color: var(--done); }
+  .chip.is-active { background: var(--accent-soft); color: var(--accent); }
+  .chip.is-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .lead { margin: 0 0 16px; }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0 0 4px; padding: 14px 16px; background: var(--raised); border: 1px solid var(--border); border-radius: 12px; font-size: 14px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .section { margin-top: 28px; }
+  .section-bar { margin: -4px 0 12px; height: 4px; }
+  .section-bar .bar-fill { background: var(--accent); }
+
+  /* A build tile's plan: steps that are ticked one by one. */
+  .steps, .topics, .entries { list-style: none; margin: 0; padding: 0; }
+  .step-row {
+    display: flex; align-items: flex-start; gap: 12px; width: 100%;
+    padding: 10px 10px; margin: 0 -10px; text-align: left;
+    background: transparent; border: 0; border-radius: 10px;
+    transition: background-color 0.15s ease;
+  }
+  .step-row:hover { background: var(--raised); }
+  .box {
+    display: grid; place-items: center; flex: none;
+    width: 22px; height: 22px; margin-top: 1px; border-radius: 6px;
+    border: 2px solid var(--border); color: transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .box svg { width: 13px; height: 13px; }
+  .step-row:hover .box { border-color: var(--accent); }
+  .step-row[aria-checked="true"] .box { background: var(--done); border-color: var(--done); color: var(--on-accent); }
+  .step-row[aria-checked="true"] .step-text { color: var(--muted); }
+  .step-main { display: flex; flex-direction: column; gap: 3px; }
+  .step-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .by { padding: 0 7px; border-radius: 5px; border: 1px solid var(--border); font-weight: 600; letter-spacing: 0.03em; }
+  .by.is-you { border-color: transparent; background: var(--accent-soft); color: var(--accent); }
+
+  /* A learning tile's plan: the concepts, with no boxes to tick. */
+  .topic { display: grid; grid-template-columns: 34px 1fr; gap: 2px 8px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .topic:last-child { border-bottom: 0; }
+  .topic-number { grid-row: span 2; font-size: 13px; font-weight: 650; color: var(--accent); padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .topic-name { font-weight: 600; }
+  .topic-question { font-size: 14px; color: var(--muted); }
+  .learn-action { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .learn-done { color: var(--done); font-weight: 600; font-size: 14px; }
+
+  /* The journal: decisions, issues, successes and notes. */
+  .entry { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--raised); }
+  .entry + .entry { margin-top: 10px; }
+  .entry.is-open { border-color: var(--warn-border); background: var(--warn-soft); }
+  .entry-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .entry-top .spacer { flex: 1; }
+  .badge { padding: 1px 8px; border-radius: 6px; font-size: 12px; font-weight: 650; letter-spacing: 0.03em; background: var(--track); color: var(--muted); }
+  .badge.is-decision { background: var(--accent-soft); color: var(--accent); }
+  .badge.is-success, .badge.is-solved { background: var(--done-soft); color: var(--done); }
+  .badge.is-issue { background: var(--warn-border); color: var(--warn); }
+  .entry-where { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .entry-text { margin: 6px 0 0; font-size: 15px; overflow-wrap: anywhere; }
+  .entry-resolution { margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--done); font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .entry-resolution strong { color: var(--done); font-weight: 600; }
+  .entry-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .entry-actions input { flex: 1; min-width: 180px; }
+  .empty { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+
+  textarea, input[type="text"] {
+    width: 100%; padding: 9px 11px;
+    font: inherit; font-size: 15px; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  }
+  textarea { display: block; resize: vertical; min-height: 64px; }
+  .add { margin-top: 14px; }
+  .choices { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .choice { padding: 4px 11px; border-radius: 999px; background: transparent; border: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--muted); }
+  .choice:hover { border-color: var(--accent); color: var(--text); }
+  .choice[aria-checked="true"], .choice[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .add-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .source { margin: 28px 0 0; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 560px) {
+    .page { padding: 24px 16px 48px; }
+    h1 { font-size: 26px; }
+    .step-name { display: none; }
+    .step { padding: 8px; }
+    .topbar-side { width: 100%; }
+    .overall { flex: 1; width: auto; }
+    .drawer-head { padding: 18px 16px 14px; }
+    .drawer-body { padding: 16px 16px 28px; }
+    .facts { grid-template-columns: 1fr; gap: 2px; }
+    .facts dd { margin-bottom: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    .tile:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div>
+      <div class="brand-name" id="brand-name">Evolution</div>
+      <div class="brand-sub" id="brand-sub">Build journey</div>
+    </div>
+    <div class="topbar-side" id="topbar-side" hidden>
+      <button type="button" class="journal-button" id="journal-button"></button>
+      <div class="overall">
+        <div class="overall-label"><span>Whole journey</span><span id="overall-count"></span></div>
+        <div class="bar" role="progressbar" aria-label="Whole journey" aria-valuemin="0" id="overall-bar"><span class="bar-fill" id="overall-fill"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" hidden>
+    <nav aria-label="Stages">
+      <ol class="stepper" id="stepper"></ol>
+    </nav>
+
+    <section aria-labelledby="stage-name">
+      <div class="stage-head">
+        <div>
+          <div class="eyebrow" id="stage-eyebrow"></div>
+          <h1 id="stage-name"></h1>
+          <p class="outcome" id="stage-outcome"></p>
+        </div>
+        <div class="stage-count" id="stage-count"></div>
+      </div>
+
+      <div id="groups"></div>
+
+      <div class="nav">
+        <button type="button" class="button" id="previous"></button>
+        <div class="nav-note" id="nav-note"></div>
+        <button type="button" class="button" id="next"></button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <section class="notice" id="notice" hidden>
+    <h2 id="notice-title"></h2>
+    <p id="notice-text"></p>
+    <p id="notice-how"></p>
+  </section>
+
+</div>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <header class="drawer-head">
+    <div>
+      <div class="eyebrow" id="drawer-eyebrow"></div>
+      <h2 class="drawer-title" id="drawer-title"></h2>
+      <div id="drawer-chips"></div>
+    </div>
+    <button type="button" class="close" id="drawer-close" aria-label="Close">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <div class="drawer-body">
+    <p class="drawer-status" id="drawer-status" role="status" aria-live="polite"></p>
+    <div id="drawer-content"></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  const CHECK_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.6l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // The order here is the order on the page: learning comes before the building it prepares for.
+  const GROUPS = [
+    { kind: 'learn', title: 'Learn' },
+    { kind: 'build', title: 'Build' },
+  ];
+
+  const STEP_OWNERS = { you: 'You', ai: 'AI', both: 'Together' };
+
+  const ENTRY_TYPES = [
+    { type: 'decision', label: 'Decision', many: 'Decisions', prompt: 'What was decided, and why' },
+    { type: 'issue', label: 'Issue', many: 'Issues', prompt: 'What went wrong, or where the work got stuck' },
+    { type: 'success', label: 'Success', many: 'Successes', prompt: 'What worked' },
+    { type: 'note', label: 'Note', many: 'Notes', prompt: 'Anything worth remembering' },
+  ];
+  const MAX_ENTRY_LENGTH = 500;
+
+  // "view" is what the panel shows: nothing, one tile ({ kind: 'unit', unitId }) or the whole journal ({ kind: 'journal' }).
+  // "draft", "solving" and "removing" hold what is half-typed or half-confirmed, so a redraw does not lose it.
+  const state = {
+    tracker: null,
+    stageIndex: 0,
+    view: null,
+    busy: false,
+    filter: 'all',
+    draft: { type: 'decision', text: '' },
+    solving: null,
+    removing: null,
+  };
+
+  const byId = (id) => document.getElementById(id);
+  const drawer = byId('drawer');
+
+  function make(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function makeButton(className, text, key, onClick) {
+    const button = make('button', className, text);
+    button.type = 'button';
+    if (key) button.dataset.key = key;
+    button.addEventListener('click', onClick);
+    return button;
+  }
+
+  // ----- Reading the data -----
+
+  function allUnits() {
+    return state.tracker.stages.flatMap((stage) => stage.units);
+  }
+
+  function findUnit(unitId) {
+    return allUnits().find((unit) => unit.id === unitId) || null;
+  }
+
+  function stageIndexOf(unitId) {
+    return state.tracker.stages.findIndex((stage) => stage.units.some((unit) => unit.id === unitId));
+  }
+
+  function doneCount(items) {
+    return items.filter((item) => item.done).length;
+  }
+
+  function isComplete(stage) {
+    return doneCount(stage.units) === stage.units.length;
+  }
+
+  function isOpenIssue(entry) {
+    return entry.type === 'issue' && !entry.resolvedOn;
+  }
+
+  /** Every journal entry with where it belongs: a unit, or null for the project itself. */
+  function allEntries() {
+    const project = (state.tracker.log || []).map((entry) => ({ entry, unit: null }));
+    const units = allUnits().flatMap((unit) => (unit.log || []).map((entry) => ({ entry, unit })));
+    return [...project, ...units];
+  }
+
+  function plural(count, one, many) {
+    return count + ' ' + (count === 1 ? one : many || one + 's');
+  }
+
+  function formatDay(isoDate) {
+    const [year, month, day] = isoDate.split('-').map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  // ----- The address decides what is on screen -----
+  // "#stage-2" shows a stage, "#stage-2/chunk-5a" opens a tile on it, and "#journal" opens the journal.
+  // Going through the address makes the browser's back button close the panel and step between stages.
+
+  function stageAddress(index) {
+    return '#stage-' + (index + 1);
+  }
+
+  function readAddress() {
+    const hash = window.location.hash;
+    if (hash === '#journal') return { stageIndex: null, view: { kind: 'journal' } };
+
+    const match = /^#stage-(\d+)(?:\/([A-Za-z0-9-]+))?$/.exec(hash);
+    const index = match ? Number(match[1]) - 1 : -1;
+    if (index < 0 || index >= state.tracker.stages.length) return { stageIndex: null, view: null };
+
+    const onStage = match[2] && state.tracker.stages[index].units.some((unit) => unit.id === match[2]);
+    return { stageIndex: index, view: onStage ? { kind: 'unit', unitId: match[2] } : null };
+  }
+
+  // With no stage in the address, open where the work is: the first stage that still has something to do.
+  function firstOpenStage() {
+    const index = state.tracker.stages.findIndex((stage) => !isComplete(stage));
+    return index === -1 ? state.tracker.stages.length - 1 : index;
+  }
+
+  function viewKey(view) {
+    return view === null ? '' : view.kind + ':' + (view.unitId || '');
+  }
+
+  function applyAddress(isFirstLoad) {
+    const address = readAddress();
+    const previousStage = state.stageIndex;
+    const previousView = state.view;
+
+    if (address.stageIndex !== null) {
+      state.stageIndex = address.stageIndex;
+    } else if (isFirstLoad || address.view === null) {
+      state.stageIndex = firstOpenStage();
+    }
+    if (viewKey(address.view) !== viewKey(previousView)) {
+      state.draft = { type: 'decision', text: '' };
+      state.solving = null;
+      state.removing = null;
+      setStatus('');
+    }
+    state.view = address.view;
+    render();
+
+    if (!isFirstLoad && state.stageIndex !== previousStage) {
+      window.scrollTo({ top: 0 });
+    }
+    // Closing a tile's panel puts the keyboard back on that tile.
+    if (state.view === null && previousView && previousView.kind === 'unit') {
+      const tile = document.querySelector('[data-unit-id="' + previousView.unitId + '"]');
+      if (tile) tile.focus({ preventScroll: true });
+    }
+  }
+
+  function goTo(address) {
+    if (window.location.hash === address) {
+      applyAddress(false);
+    } else {
+      window.location.hash = address;
+    }
+  }
+
+  const goToStage = (index) => goTo(stageAddress(index));
+  const openUnit = (unitId) => goTo(stageAddress(stageIndexOf(unitId)) + '/' + unitId);
+  const openJournal = () => goTo('#journal');
+  const closePanel = () => goTo(stageAddress(state.stageIndex));
+
+  // ----- Drawing the page -----
+
+  function renderTopbar() {
+    const units = allUnits();
+    const done = doneCount(units);
+    byId('overall-count').replaceChildren(make('strong', '', String(done)), ' of ' + units.length + ' done');
+    byId('overall-fill').style.width = (units.length ? (done / units.length) * 100 : 0) + '%';
+    const bar = byId('overall-bar');
+    bar.setAttribute('aria-valuemax', String(units.length));
+    bar.setAttribute('aria-valuenow', String(done));
+
+    const entries = allEntries();
+    const open = entries.filter(({ entry }) => isOpenIssue(entry)).length;
+    const button = byId('journal-button');
+    button.replaceChildren('Journal', make('span', 'pill-count', String(entries.length)));
+    if (open > 0) button.append(make('span', 'dot'));
+    button.setAttribute('aria-label', 'Journal, ' + plural(entries.length, 'entry', 'entries') + (open ? ', ' + plural(open, 'open issue') : ''));
+    byId('topbar-side').hidden = false;
+  }
+
+  function renderStepper() {
+    const items = state.tracker.stages.map((stage, index) => {
+      const button = makeButton('step', undefined, null, () => goToStage(index));
+      if (index === state.stageIndex) {
+        button.classList.add('is-current');
+        button.setAttribute('aria-current', 'step');
+      }
+      const number = make('span', 'step-number');
+      if (isComplete(stage)) {
+        button.classList.add('is-complete');
+        number.innerHTML = CHECK_ICON;
+      } else {
+        number.textContent = String(index + 1);
+      }
+      button.append(number, make('span', 'step-name', stage.name));
+      button.setAttribute('aria-label', 'Stage ' + (index + 1) + ': ' + stage.name + (isComplete(stage) ? ', complete' : ''));
+      const item = make('li');
+      item.append(button);
+      return item;
+    });
+    byId('stepper').replaceChildren(...items);
+  }
+
+  function progressBar(done, total, className) {
+    const bar = make('div', 'bar' + (className ? ' ' + className : ''));
+    const fill = make('span', 'bar-fill');
+    fill.style.width = (total ? (done / total) * 100 : 0) + '%';
+    bar.append(fill);
+    return bar;
+  }
+
+  function tileStatus(unit) {
+    if (unit.done) return 'Completed' + (unit.doneOn ? ' on ' + formatDay(unit.doneOn) : '');
+    const days = 'about ' + unit.days + (unit.days === '1' ? ' day' : ' days');
+    if (unit.kind === 'learn') return plural((unit.topics || []).length, 'concept') + ', ' + days;
+    const steps = unit.steps || [];
+    const ticked = doneCount(steps);
+    return ticked > 0 ? ticked + ' of ' + steps.length + ' steps done' : plural(steps.length, 'step') + ', ' + days;
+  }
+
+  function renderTile(unit) {
+    const tile = makeButton('tile is-' + unit.kind + (unit.done ? ' is-done' : ''), undefined, null, () => openUnit(unit.id));
+    tile.dataset.unitId = unit.id;
+    tile.setAttribute('aria-haspopup', 'dialog');
+
+    const top = make('div', 'tile-top');
+    const check = make('span', 'check');
+    check.innerHTML = CHECK_ICON;
+    top.append(make('span', 'tile-label', unit.label || ''), check);
+
+    const foot = make('div', 'tile-foot');
+    const steps = unit.steps || [];
+    if (!unit.done && doneCount(steps) > 0) {
+      foot.append(progressBar(doneCount(steps), steps.length));
+    }
+    const line = make('div', 'tile-line');
+    line.append(make('span', 'tile-status', tileStatus(unit)));
+    const openIssues = (unit.log || []).filter(isOpenIssue).length;
+    if (openIssues > 0) {
+      const issue = make('span', 'tile-issue');
+      issue.append(make('span', 'dot'), plural(openIssues, 'open issue'));
+      line.append(issue);
+    }
+    foot.append(line);
+
+    tile.append(top, make('div', 'tile-name', unit.name), make('div', 'tile-about', unit.about), foot);
+    return tile;
+  }
+
+  function renderGroup(group, units) {
+    const section = make('div', 'group');
+    const title = make('h2', 'group-title', group.title);
+    title.append(make('span', 'group-count', doneCount(units) + ' of ' + units.length));
+    const tiles = make('div', 'tiles');
+    tiles.append(...units.map(renderTile));
+    section.append(title, tiles);
+    return section;
+  }
+
+  function renderStage() {
+    const stages = state.tracker.stages;
+    const stage = stages[state.stageIndex];
+    const complete = isComplete(stage);
+    const isFirst = state.stageIndex === 0;
+    const isLast = state.stageIndex === stages.length - 1;
+
+    byId('stage-eyebrow').textContent = 'Stage ' + (state.stageIndex + 1) + ' of ' + stages.length;
+    byId('stage-name').textContent = stage.name;
+    byId('stage-outcome').textContent = stage.outcome || '';
+    byId('stage-count').replaceChildren(make('strong', '', String(doneCount(stage.units))), ' of ' + stage.units.length + ' done');
+    const groups = GROUPS
+      .map((group) => ({ group, units: stage.units.filter((unit) => unit.kind === group.kind) }))
+      .filter((entry) => entry.units.length > 0)
+      .map((entry) => renderGroup(entry.group, entry.units));
+    byId('groups').replaceChildren(...groups);
+
+    const previous = byId('previous');
+    previous.textContent = isFirst ? '' : '← ' + stages[state.stageIndex - 1].name;
+    previous.classList.toggle('is-hidden', isFirst);
+    previous.disabled = isFirst;
+
+    const next = byId('next');
+    next.textContent = isLast ? '' : (complete ? 'Go to stage ' + (state.stageIndex + 2) : stages[state.stageIndex + 1].name) + ' →';
+    next.classList.toggle('is-hidden', isLast);
+    next.classList.toggle('is-primary', complete && !isLast);
+    next.disabled = isLast;
+
+    const everythingDone = stages.every(isComplete);
+    byId('nav-note').textContent = everythingDone ? 'The whole journey is complete.' : complete ? 'Stage complete.' : '';
+  }
+
+  // ----- Drawing the panel -----
+
+  function sectionTitle(text, count) {
+    const title = make('h3', 'section-title', text);
+    if (count !== undefined) title.append(make('span', 'group-count', count));
+    return title;
+  }
+
+  function renderFacts(rows) {
+    const list = make('dl', 'facts');
+    for (const [term, value] of rows) {
+      if (value) list.append(make('dt', '', term), make('dd', '', value));
+    }
+    return list;
+  }
+
+  function renderSteps(unit) {
+    const steps = unit.steps || [];
+    const section = make('section', 'section');
+    const list = make('ol', 'steps');
+    for (const step of steps) {
+      const row = makeButton('step-row', undefined, 'step-' + step.id, () =>
+        saveAndDraw('/api/units/' + unit.id + '/steps/' + step.id, { done: !step.done }));
+      row.setAttribute('role', 'checkbox');
+      row.setAttribute('aria-checked', String(step.done));
+
+      const box = make('span', 'box');
+      box.innerHTML = CHECK_ICON;
+      const meta = make('span', 'step-meta');
+      if (step.by) meta.append(make('span', 'by is-' + step.by, STEP_OWNERS[step.by] || step.by));
+      if (step.done && step.doneOn) meta.append('Done ' + formatDay(step.doneOn));
+      const main = make('span', 'step-main');
+      main.append(make('span', 'step-text', step.text), meta);
+
+      row.append(box, main);
+      const item = make('li');
+      item.append(row);
+      list.append(item);
+    }
+    section.append(sectionTitle('Plan', doneCount(steps) + ' of ' + steps.length), progressBar(doneCount(steps), steps.length, 'section-bar'), list);
+    return section;
+  }
+
+  function renderTopics(unit) {
+    const topics = unit.topics || [];
+    const section = make('section', 'section');
+    const list = make('ol', 'topics');
+    for (const topic of topics) {
+      const item = make('li', 'topic');
+      item.append(make('span', 'topic-number', topic.id || ''), make('span', 'topic-name', topic.name), make('span', 'topic-question', topic.question || ''));
+      list.append(item);
+    }
+
+    // Learning has no boxes to tick: the whole part is marked once, when it is understood.
+    const action = make('div', 'learn-action');
+    if (unit.done) {
+      action.append(
+        make('span', 'learn-done', 'Learned' + (unit.doneOn ? ' on ' + formatDay(unit.doneOn) : '')),
+        makeButton('link-button', 'Mark as not learned', 'learn-toggle', () => saveAndDraw('/api/units/' + unit.id, { done: false }))
+      );
+    } else {
+      action.append(makeButton('button is-primary', 'Mark this part as learned', 'learn-toggle', () => saveAndDraw('/api/units/' + unit.id, { done: true })));
+    }
+    section.append(sectionTitle('What you learn', plural(topics.length, 'concept')), list, action);
+    return section;
+  }
+
+  function renderEntry(entry, unit, showWhere) {
+    const open = isOpenIssue(entry);
+    const item = make('li', 'entry' + (open ? ' is-open' : ''));
+
+    const top = make('div', 'entry-top');
+    const type = ENTRY_TYPES.find((candidate) => candidate.type === entry.type);
+    const badge = entry.type === 'issue'
+      ? make('span', 'badge ' + (open ? 'is-issue' : 'is-solved'), open ? 'Open issue' : 'Issue, solved')
+      : make('span', 'badge is-' + entry.type, type ? type.label : entry.type);
+    top.append(badge, make('span', '', formatDay(entry.date)), make('span', 'spacer'));
+    const confirming = state.removing === entry.id;
+    top.append(makeButton('link-button', confirming ? 'Remove for good?' : 'Remove', 'remove-' + entry.id, () => {
+      if (!confirming) {
+        state.removing = entry.id;
+        return renderPanel();
+      }
+      state.removing = null;
+      return saveAndDraw('/api/log/' + entry.id, { remove: true });
+    }));
+    item.append(top);
+    if (showWhere) {
+      // In the whole journal, each entry says which tile it belongs to, and that name opens the tile.
+      const where = make('div', 'entry-where');
+      where.append(unit
+        ? makeButton('link-button', unit.label + ' - ' + unit.name, 'where-' + entry.id, () => openUnit(unit.id))
+        : 'Whole project');
+      item.append(where);
+    }
+    item.append(make('p', 'entry-text', entry.text));
+
+    if (entry.resolvedOn) {
+      const resolution = make('p', 'entry-resolution');
+      resolution.append(make('strong', '', 'Solved on ' + formatDay(entry.resolvedOn) + '. '), entry.resolution || '');
+      item.append(resolution);
+    } else if (open && state.solving && state.solving.entryId === entry.id) {
+      const form = make('form', 'entry-actions');
+      const input = make('input');
+      input.type = 'text';
+      input.maxLength = MAX_ENTRY_LENGTH;
+      input.placeholder = 'How it was solved';
+      input.value = state.solving.text;
+      input.dataset.key = 'solve-input-' + entry.id;
+      input.setAttribute('aria-label', 'How it was solved');
+      input.addEventListener('input', () => { state.solving.text = input.value; });
+      const saveButton = make('button', 'button is-small is-primary', 'Save');
+      saveButton.type = 'submit';
+      form.append(input, saveButton, makeButton('link-button', 'Cancel', 'solve-cancel-' + entry.id, () => {
+        state.solving = null;
+        renderPanel();
+      }));
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!input.value.trim()) return input.focus();
+        if (await save('/api/log/' + entry.id, { resolution: input.value })) state.solving = null;
+        render();
+      });
+      item.append(form);
+    } else if (open) {
+      const actions = make('div', 'entry-actions');
+      actions.append(makeButton('button is-small', 'Mark as solved', 'solve-' + entry.id, () => {
+        state.solving = { entryId: entry.id, text: '' };
+        renderPanel();
+        const input = drawer.querySelector('[data-key="solve-input-' + entry.id + '"]');
+        if (input) input.focus();
+      }));
+      item.append(actions);
+    }
+    return item;
+  }
+
+  /** The form that adds an entry: to one tile's journal, or to the project's when unitId is null. */
+  function renderAddForm(unitId) {
+    const form = make('form', 'add');
+    const choices = make('div', 'choices');
+    choices.setAttribute('role', 'radiogroup');
+    choices.setAttribute('aria-label', 'Kind of entry');
+    for (const { type, label } of ENTRY_TYPES) {
+      const choice = makeButton('choice', label, 'type-' + type, () => {
+        state.draft.type = type;
+        renderPanel();
+      });
+      choice.setAttribute('role', 'radio');
+      choice.setAttribute('aria-checked', String(state.draft.type === type));
+      choices.append(choice);
+    }
+
+    const text = make('textarea');
+    text.rows = 2;
+    text.maxLength = MAX_ENTRY_LENGTH;
+    text.value = state.draft.text;
+    text.dataset.key = 'draft';
+    text.placeholder = ENTRY_TYPES.find((candidate) => candidate.type === state.draft.type).prompt;
+    text.setAttribute('aria-label', 'New journal entry');
+    text.addEventListener('input', () => { state.draft.text = text.value; });
+    text.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) form.requestSubmit();
+    });
+
+    const foot = make('div', 'add-foot');
+    const submit = make('button', 'button is-primary', 'Add to journal');
+    submit.type = 'submit';
+    foot.append(make('span', 'hint', 'Ctrl + Enter adds it'), submit);
+
+    form.append(choices, text, foot);
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!text.value.trim()) return text.focus();
+      if (await save('/api/log', { unitId, type: state.draft.type, text: text.value })) state.draft.text = '';
+      render();
+    });
+    return form;
+  }
+
+  function renderUnitJournal(unit) {
+    const entries = unit.log || [];
+    const section = make('section', 'section');
+    section.append(sectionTitle('Journal', entries.length ? String(entries.length) : undefined));
+    if (entries.length === 0) {
+      section.append(make('p', 'empty', 'Nothing recorded yet. Add decisions, issues and successes as they happen.'));
+    } else {
+      const list = make('ol', 'entries');
+      list.append(...entries.map((entry) => renderEntry(entry, unit, false)));
+      section.append(list);
+    }
+    section.append(renderAddForm(unit.id));
+    return section;
+  }
+
+  function renderUnitView(unit) {
+    const steps = unit.steps || [];
+    byId('drawer-eyebrow').textContent = unit.label || (unit.kind === 'learn' ? 'Learn' : 'Build');
+    byId('drawer-title').textContent = unit.name;
+
+    let chip;
+    if (unit.done) {
+      chip = make('span', 'chip is-done', 'Completed' + (unit.doneOn ? ' on ' + formatDay(unit.doneOn) : ''));
+    } else if (doneCount(steps) > 0) {
+      chip = make('span', 'chip is-active', 'In progress');
+    } else {
+      chip = make('span', 'chip', 'Not started');
+    }
+    byId('drawer-chips').replaceChildren(chip);
+
+    const days = unit.days ? 'About ' + unit.days + (unit.days === '1' ? ' day' : ' days') : '';
+    const facts = unit.kind === 'learn'
+      ? renderFacts([['Used in', unit.usedIn], ['Time', days]])
+      : renderFacts([['Done when', unit.outcome], ['Time', days]]);
+
+    const content = [make('p', 'lead', unit.about || ''), facts, unit.kind === 'learn' ? renderTopics(unit) : renderSteps(unit), renderUnitJournal(unit)];
+    if (unit.source) {
+      const source = make('p', 'source');
+      source.append('Full text: ', make('code', '', unit.source));
+      content.push(source);
+    }
+    byId('drawer-content').replaceChildren(...content);
+  }
+
+  function renderJournalView() {
+    const entries = allEntries();
+    const open = entries.filter(({ entry }) => isOpenIssue(entry)).length;
+    byId('drawer-eyebrow').textContent = 'Whole project';
+    byId('drawer-title').textContent = 'Journal';
+    const chips = [make('span', 'chip', plural(entries.length, 'entry', 'entries'))];
+    if (open > 0) chips.push(' ', make('span', 'chip is-warn', plural(open, 'open issue')));
+    byId('drawer-chips').replaceChildren(...chips);
+
+    const filters = make('div', 'choices');
+    const options = [{ type: 'all', label: 'All' }, ...ENTRY_TYPES.map(({ type, many }) => ({ type, label: many }))];
+    for (const { type, label } of options) {
+      const count = type === 'all' ? entries.length : entries.filter(({ entry }) => entry.type === type).length;
+      const choice = makeButton('choice', label + ' ' + count, 'filter-' + type, () => {
+        state.filter = type;
+        renderPanel();
+      });
+      choice.setAttribute('aria-pressed', String(state.filter === type));
+      filters.append(choice);
+    }
+
+    // Newest first: the journal is opened most often to see what just happened.
+    const number = (entry) => Number(entry.id.replace(/\D/g, '')) || 0;
+    const shown = entries
+      .filter(({ entry }) => state.filter === 'all' || entry.type === state.filter)
+      .sort((a, b) => b.entry.date.localeCompare(a.entry.date) || number(b.entry) - number(a.entry));
+
+    const list = make('ol', 'entries');
+    list.append(...shown.map(({ entry, unit }) => renderEntry(entry, unit, true)));
+
+    const add = make('section', 'section');
+    add.append(sectionTitle('Add to the whole project'), make('p', 'empty', 'For something about one tile, open that tile and add it there.'), renderAddForm(null));
+
+    byId('drawer-content').replaceChildren(
+      make('p', 'lead', 'Every decision, issue and success on the way, newest first.'),
+      filters,
+      shown.length ? list : make('p', 'empty', 'Nothing of this kind yet.'),
+      add
+    );
+  }
+
+  function renderPanel() {
+    if (state.view === null) return;
+    // A redraw replaces every element, so remember which control had the keyboard and give it back.
+    const active = document.activeElement;
+    const focusKey = active && drawer.contains(active) ? active.dataset.key : null;
+
+    const unit = state.view.kind === 'unit' ? findUnit(state.view.unitId) : null;
+    if (state.view.kind === 'unit' && unit === null) return closePanel();
+    if (unit) renderUnitView(unit); else renderJournalView();
+
+    const target = focusKey ? drawer.querySelector('[data-key="' + focusKey + '"]') : null;
+    if (target) target.focus({ preventScroll: true });
+  }
+
+  function render() {
+    const tracker = state.tracker;
+    byId('brand-name').textContent = tracker.title || 'Build tracker';
+    byId('brand-sub').textContent = tracker.subtitle || '';
+    document.title = (tracker.title || 'Build tracker') + ' - ' + tracker.stages[state.stageIndex].name;
+    renderTopbar();
+    renderStepper();
+    renderStage();
+    byId('notice').hidden = true;
+    byId('app').hidden = false;
+
+    if (state.view !== null) {
+      renderPanel();
+      if (!drawer.open) {
+        drawer.showModal();
+        drawer.querySelector('.drawer-body').scrollTop = 0;
+      }
+    } else if (drawer.open) {
+      drawer.close();
+    }
+  }
+
+  function showNotice(title, text, how) {
+    byId('app').hidden = true;
+    byId('topbar-side').hidden = true;
+    byId('notice-title').textContent = title;
+    byId('notice-text').textContent = text;
+    byId('notice-how').replaceChildren(...how);
+    byId('notice').hidden = false;
+  }
+
+  // ----- Talking to the local server -----
+
+  function setStatus(text) {
+    byId('status').textContent = text;
+    byId('drawer-status').textContent = text;
+  }
+
+  async function readProblem(response) {
+    try {
+      return (await response.json()).error || '';
+    } catch (error) {
+      return '';
+    }
+  }
+
+  // The page shows a change only after the file has been written, so what is on screen is always what is saved.
+  // Returns true when it was saved. The caller draws the page afterwards.
+  async function save(address, change) {
+    if (state.busy) return false;
+    state.busy = true;
+    setStatus('');
+    try {
+      const response = await fetch(address, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(change),
+      });
+      if (!response.ok) {
+        setStatus('That change was not saved. ' + (await readProblem(response)));
+        return false;
+      }
+      state.tracker = await response.json();
+      state.removing = null;
+      return true;
+    } catch (error) {
+      setStatus('That change was not saved. Check that the tracker is still running, then try again.');
+      return false;
+    } finally {
+      state.busy = false;
+    }
+  }
+
+  async function saveAndDraw(address, change) {
+    await save(address, change);
+    render();
+  }
+
+  async function start() {
+    let response;
+    try {
+      response = await fetch('/api/tracker', { cache: 'no-store' });
+    } catch (error) {
+      showNotice(
+        'The tracker is not running',
+        'This page saves your progress into tracker.json, and it needs its small local server to do that.',
+        ['Double-click ', make('code', '', 'start-tracker.cmd'), ' in the ', make('code', '', 'tools/build-tracker'), ' folder. It opens this page for you.']
+      );
+      return;
+    }
+    if (!response.ok) {
+      showNotice('The tracker file could not be read', await readProblem(response), ['Fix ', make('code', '', 'tracker.json'), ', then reload this page.']);
+      return;
+    }
+    state.tracker = await response.json();
+    applyAddress(true);
+  }
+
+  // ----- Wiring -----
+
+  byId('previous').addEventListener('click', () => goToStage(state.stageIndex - 1));
+  byId('next').addEventListener('click', () => goToStage(state.stageIndex + 1));
+  byId('journal-button').addEventListener('click', openJournal);
+  byId('drawer-close').addEventListener('click', closePanel);
+
+  // Escape closes a dialog by itself. This keeps the address in step with it.
+  drawer.addEventListener('close', () => {
+    if (state.view !== null) closePanel();
+  });
+  // A click on the dimmed area beside the panel lands on the dialog element itself.
+  drawer.addEventListener('click', (event) => {
+    if (event.target === drawer) closePanel();
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (state.tracker) applyAddress(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!state.tracker || state.view !== null || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft' && state.stageIndex > 0) goToStage(state.stageIndex - 1);
+    if (event.key === 'ArrowRight' && state.stageIndex < state.tracker.stages.length - 1) goToStage(state.stageIndex + 1);
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>

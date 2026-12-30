@@ -9,8 +9,9 @@ If it shows an error instead, load it again.
 
 ## What comes next
 
-Now: a small layer for calling a language model, with time-outs, one retry, a daily limit and a record of every call.
-The app works fully with it switched off.
+The first call to a language model is built: a person types a goal and gets the names of seven stages for it.
+It has time-outs, one retry, a daily limit and a record of every call.
+It is off online for now, and the app works fully without it.
 
 After that, in this order:
 
@@ -19,24 +20,6 @@ After that, in this order:
 3. The calendar of stars and the themed journey.
 4. Changing a plan without losing finished work.
 5. An MCP server, so that a person's own AI tool can read and update their plan.
-
-## How AI is used to build it
-
-I build this with Claude Code, and it has written most of the code and tests so far.
-My part is to decide what gets built, agree how, and check the result before it goes online.
-
-- **Before the code:** I choose the product, the stack and the scope, and agree a short plan for each piece of work.
-- **Design decisions:** the options, the choice and its cost are written down in [docs/decisions](docs/decisions/README.md).
-- **After the code:** I go through what was built and try it myself, for example by signing in with two Google accounts to see that each one gets only its own plans.
-- **Accounts and secrets:** the hosting, the database, the Google sign-in client and their secrets are set up by me, and the secrets stay out of the repository.
-
-AI does not get to approve its own work:
-
-- Every change passes the same check: code style, tests against a real PostgreSQL, architecture rules and a search for common bugs. `main` accepts nothing that fails it.
-- A second AI agent that did not write the code tests it against an agreed list. It has no tools for editing files.
-- A guard script refuses AI edits to files I have reserved, and to the guard itself.
-
-[docs/workflow/WORKFLOW.md](docs/workflow/WORKFLOW.md) describes the steps.
 
 ## Start the app
 
@@ -68,6 +51,8 @@ Then open <http://localhost:8080/actuator/health>.
 The app is running when the reply contains `"status":"UP"`.
 Open <http://localhost:8080> to sign in and add a plan.
 `ALLOWED_EMAILS` says who may sign in: addresses separated by commas, or `*` for everybody with a Google account.
+The parts that use AI are off, and the app works without them.
+To switch them on, put `AI_ENABLED=true` and a `GROQ_API_KEY` from <https://console.groq.com> in `.env`.
 Stop it with Ctrl+C.
 
 Stop the database with `docker compose stop`; its data is kept.

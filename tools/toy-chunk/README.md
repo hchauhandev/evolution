@@ -9,3 +9,5 @@ It was made so the first version of the chunk loop could be run end to end on so
 - the guard refusing an AI edit to a reserved file;
 - the verifier failing a deliberately broken version;
 - the verifier passing the fixed version.
+
+What came out of it is in `docs/chunks/W0-workflow-foundation.md`.
