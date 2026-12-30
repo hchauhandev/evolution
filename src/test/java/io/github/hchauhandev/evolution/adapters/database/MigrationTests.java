@@ -31,7 +31,12 @@ class MigrationTests {
     void emptyDatabaseGetsItsTables() {
         assertThat(jdbc.queryForList("select tablename from pg_tables where schemaname = 'public'", String.class))
                 .containsExactlyInAnyOrder(
-                        "app_user", "plan", "spring_session", "spring_session_attributes", "flyway_schema_history");
+                        "app_user",
+                        "plan",
+                        "model_call",
+                        "spring_session",
+                        "spring_session_attributes",
+                        "flyway_schema_history");
     }
 
     /** Rows from before sign-in exist in local databases. This runs in a schema of its own, on the same server. */
