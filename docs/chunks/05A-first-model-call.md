@@ -34,6 +34,12 @@ The steps, in order:
 |---|---|---|
 | One general "ask the model" interface | Limits, records and the off switch live in one place for every later AI feature | The interface has to carry the schema of the answer |
 | Every call is a row in the database | The free host puts the app to sleep, and a count in memory would be lost | One migration |
+| The row is written before the question is sent | It counts even if the app stops while the model is thinking | Two short writes for each question |
+| The limit counts the last 24 hours, not a calendar day | A burst before midnight and one after it cannot add up to more than Groq allows | A person cannot be told one fixed time when it is free again |
+| The retry is outside the limit and the records | The second try reaches Groq too, so it needs its own row and its own place in the limit | One more small class |
+| The page hides the form while AI is off | A button that can only fail is worse than none | `/api/me` also says whether AI is on |
+| The log gets the reason of a failure, never its cause | The cause can repeat what the person wrote | Groq's own explanation is not in the log, so an odd failure takes longer to investigate |
+| Our own client stays, and Spring AI is not used ([0005](../decisions/0005-our-own-model-client-not-spring-ai.md)) | It would save only the easy part, and would ask Groq again without our records and limit seeing it | We write streaming and tool calls ourselves, or decide again when we need them |
 | AI stays off online until chunk 6A | Anybody with a Google account can sign in, and the laptop and the online app share one Groq limit | It cannot be tried on a phone yet |
 
 ## Measured on the first real call, 27 Dec 2026
@@ -41,3 +47,11 @@ The steps, in order:
 - The account's limits are 100 requests a day and 8,000 tokens a minute.
 - The request took 179 tokens and the reply 111, of which 18 were the model's thinking. So thinking counts as output.
 - Groq worked on it for 0.17 seconds, after 0.32 seconds of waiting in its queue.
+
+## Learned from the live tests, 28 Dec 2026
+
+- Our own prompt works on the real model: it gave a title and seven stage names of 2 to 5 words.
+- When the output limit is reached before the JSON is whole, Groq does not send `finish_reason: length`.
+  It sends an error 400 with the code `json_validate_failed`, which we did not find in the parts of its documentation we read.
+- That error does not say how many tokens were used, so a call record must allow for unknown token counts.
+- The first real question asked through the page left one row: 191 tokens in, 94 out, 755 milliseconds, and no goal.

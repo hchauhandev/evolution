@@ -632,29 +632,29 @@
               "id": "s3",
               "by": "you",
               "text": "Write our own interface, the fake model, and the stage outline with its tests",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-28"
             },
             {
               "id": "s4",
               "by": "you",
               "text": "Write the Groq adapter by hand with RestClient: time-outs, errors, one retry",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-28"
             },
             {
               "id": "s5",
               "by": "you",
               "text": "Record every call in the database, and add the off switch and the daily limit",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-28"
             },
             {
               "id": "s6",
               "by": "you",
               "text": "Add the address and the small form on the page",
-              "done": false,
-              "doneOn": null
+              "done": true,
+              "doneOn": "2026-12-28"
             },
             {
               "id": "s7",
@@ -670,6 +670,44 @@
               "date": "2026-12-27",
               "type": "success",
               "text": "The first real call to a model worked: seven stage names back in about half a second, for 290 tokens."
+            },
+            {
+              "id": "e20",
+              "date": "2026-12-28",
+              "type": "success",
+              "text": "The app can turn a goal into an outline of stages, tested with a fake model: a reply that is cut off, is not JSON, or has the wrong number of stages is refused."
+            },
+            {
+              "id": "e21",
+              "date": "2026-12-28",
+              "type": "decision",
+              "text": "A failed call to Groq is tried once more after a time-out, a server problem, or a 429 that asks for at most 5 seconds. A wrong key, a wrong question or the daily limit is not tried again."
+            },
+            {
+              "id": "e22",
+              "date": "2026-12-28",
+              "type": "issue",
+              "text": "The first live test showed that Groq answers a cut-off reply with an error 400, which we did not find in its documentation. The app reported it as \"Groq is down\".",
+              "resolvedOn": "2026-12-28",
+              "resolution": "The adapter reads the error code json_validate_failed and reports an unusable answer. Groq's real reply is now a test."
+            },
+            {
+              "id": "e23",
+              "date": "2026-12-28",
+              "type": "decision",
+              "text": "Every question to the model is written down before it is sent, so it counts even if the app stops in the middle. The daily limit is 80 in any 24 hours, below the 100 of Groq."
+            },
+            {
+              "id": "e24",
+              "date": "2026-12-28",
+              "type": "success",
+              "text": "A goal typed on the page comes back as seven stages. It was tried in a browser with a pretend Groq: a good answer, Groq failing, the daily limit and an empty goal."
+            },
+            {
+              "id": "e25",
+              "date": "2026-12-30",
+              "type": "decision",
+              "text": "We keep our own client for the model and do not use Spring AI. Both gave the same result in 11 of 12 situations, but Spring AI adds 108 MB and asks Groq again without our records seeing it. Decision 0005."
             }
           ]
         },
